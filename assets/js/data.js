@@ -8,23 +8,6 @@
  *  - note   → 額外說明（原樣字串，例如 '×2'、'5–12'）
  */
 
-/** 大門與鑰匙 */
-export const GATES = {
-  bronze: [
-    { no: 1, island: 2, scene: 'arch', cost: 2, rewards: [{ id: 'chest', qty: 3 }, { id: 'diamondCard' }, { id: 'seasonCard' }] },
-    { no: 2, island: 3, scene: 'waterfall', cost: 5, rewards: [{ id: 'bomb', qty: 3, note: '×2' }, { id: 'cannon', qty: 3 }] },
-    { no: 3, island: 4, scene: 'waterfall', cost: 15, rewards: [{ id: 'lightningChest', qty: 2 }, { id: 'energy', amount: 10_000, qty: 2 }, { id: 'goldKey', qty: 1 }] },
-    { no: 4, island: 4, scene: 'waterfall', cost: 10, rewards: [{ id: 'bunnyCoin', amount: 600, qty: 2 }, { id: 'lightningChest', qty: 2 }, { id: 'purpleChest', qty: 1 }] },
-  ],
-  gold: [
-    { no: 1, island: 2, scene: 'arch', cost: 3, rewards: [{ id: 'purpleChest', qty: 3 }, { id: 'thunderCoin', qty: 3 }] },
-    { no: 2, island: 3, scene: 'waterfall', cost: 2, rewards: [{ id: 'redCrownChest', qty: 4 }, { id: 'jesterChest', qty: 1 }] },
-    { no: 3, island: 4, scene: 'waterfall', cost: 5, rewards: [{ id: 'purpleChest', qty: 4 }, { id: 'energy', amount: 10_000 }] },
-    { no: 4, island: 5, scene: 'lava', cost: 7, rewards: [{ id: 'bunnyCoin', amount: 400, qty: 2 }, { id: 'mystery', qty: 3 }] },
-    { no: 5, island: 5, scene: 'lava', cost: 10, rewards: [{ id: 'lightningChest', qty: 5 }] },
-  ],
-};
-
 /** 怪物（14 怪物版・兔子幣版本；不含第一區共 13 隻） */
 export const MONSTERS = [
   {
@@ -180,7 +163,7 @@ export const LANGUAGES = [
 ];
 
 /* =========================================================
-   區域門檻與鑰匙藥水（來源：「魔法王國各區域門檻獎勵表」打怪一般版本）
+   區域門檻獎勵（來源：「魔法王國各區域門檻獎勵表」打怪一般版本）
    ========================================================= */
 
 /** 各區域門檻獎勵：place 為 i18n key（areas.places.*），keys 為開啟需要的鑰匙 */
@@ -202,31 +185,6 @@ export const AREA_THRESHOLDS = [
   { zone: 5, rows: [
     { place: 'thunderZone', keys: { id: 'goldKey', qty: 10 } },
     { place: 'mysteryEnergy', keys: { id: 'goldKey', qty: 7 } },
-  ] },
-];
-
-/** 各區域鑰匙所需藥水：走完 300K 紅旗並撿完低門檻炸彈後，各地剩下的鑰匙門檻 */
-export const KEY_POTIONS = [
-  { zone: 2, rows: [
-    { spot: 'octopus', potion: '50K', reward: { id: 'rustyKey', qty: 1 } },
-    { spot: 'lizard', potion: '45K', reward: { id: 'rustyKey', qty: 1 } },
-    { spot: 'octopus', potion: '110K', reward: { id: 'goldKey', qty: 1 } },
-    { spot: 'obstacleLizard', potion: '20K+90K', reward: { id: 'goldKey', qty: 1 } },
-    { spot: 'octopusLizard', potion: '20K+90K', reward: { id: 'goldKey', qty: 1 } },
-  ] },
-  { zone: 3, rows: [
-    ...Array.from({ length: 4 }, () => ({ spot: 'trapLion', potion: '5K+50K', reward: { id: 'rustyKey', qty: 1 } })),
-    ...Array.from({ length: 2 }, () => ({ spot: 'trapLion', potion: '30K+200K', reward: { id: 'goldKey', qty: 1 } })),
-  ] },
-  { zone: 4, rows: [
-    { spot: 'fencePig', potion: '55K+55K', reward: { id: 'rustyKey', qty: '1+1' } },
-    { spot: 'fencePig', potion: '55K+110K', reward: { id: 'rustyKey', qty: '1+2' } },
-    { spot: 'fencePig', potion: '55K+110K', reward: { id: 'rustyKey', qty: '1+2' } },
-    { spot: 'fencePig', potion: '10K+220K', reward: { id: 'goldKey', qty: 1 } },
-  ] },
-  { zone: 5, rows: [
-    { spot: 'blackCart', potion: '240K', reward: { id: 'goldKey', qty: 1 } },
-    { spot: 'woodFence', potion: '850K', reward: { id: 'goldKey', qty: 4 } },
   ] },
 ];
 

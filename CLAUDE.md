@@ -9,8 +9,8 @@ index.html            單頁入口（HTML 骨架 + data-i18n 標記）
 assets/css/style.css  全部樣式（@layer 分層）
 assets/js/app.js      主程式：繪製各區塊、事件委派
 assets/js/i18n.js     i18n：語言偵測、載入 JSON、t()、套用 data-i18n
-assets/js/data.js     所有遊戲資料（藥水、大門、怪物、語言清單）
-assets/js/icons.js    SVG sprite：道具圖示（#i-{id}）、怪物造型（#m-{name}）、大門場景（#g-{scene}：arch／waterfall／lava）、網站 Logo 城堡（#i-castle，與 favicon.svg 相同造型），原創繪製
+assets/js/data.js     所有遊戲資料（藥水、怪物、隱藏旅程、區域門檻、攻略重點、語言清單）
+assets/js/icons.js    SVG sprite：道具圖示（#i-{id}）、怪物造型（#m-{name}）、瀑布大門場景（#g-waterfall，首頁路線圖使用）、攻略重點小場景（#s-*）、網站 Logo 城堡（#i-castle，與 favicon.svg 相同造型），原創繪製
 locales/*.json        9 種語言的翻譯字串
 favicon.svg
 .nojekyll             讓 GitHub Pages 跳過 Jekyll
@@ -41,7 +41,7 @@ python -m http.server 8000
    - 可以當加分：Popover API（`app.js` 有 `hidden` 屬性 fallback）、`@starting-style`、scroll-driven animation、View Transitions API（都包在 `@supports` 或功能偵測裡）。
    - 其他：原生 ES Modules、SVG sprite（`<use>` + CSS 自訂屬性換色）。不要引入框架或打包工具。
    - 改完要在 320 / 375 / 768px 寬、9 種語言檢查沒有橫向捲動。
-6. **區塊順序**：攻略重點 → 第四區藥水 → 第五區藥水 → 隱藏旅程 → 大門與鑰匙（含區域門檻、鑰匙所需藥水，兩者是同一件事，不要再拆開）→ 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
+6. **區塊順序**：攻略重點 → 第四區藥水 → 第五區藥水 → 隱藏旅程 → 大門與鑰匙（**只放「各區域門檻獎勵」表**；島嶼大門卡片與各區域鑰匙所需藥水已依使用者要求移除，不要加回）→ 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
 7. **只有深色主題**：沒有亮色模式、沒有主題切換按鈕。
 8. **圖示一律用 SVG**（`icons.js`），不要用 emoji 或遊戲官方圖片。
 9. **字型**（Google Fonts 載入 Baloo 2 與 Chiron GoRound TC）：
@@ -81,16 +81,15 @@ python -m http.server 8000
 - `POTIONS.zoneX[].flags` 為三個陣列，分別是 🚩0/3、🚩1/3、🚩2/3 每一格的藥水量。**更新數字後要驗證每欄加總等於來源表的小計**。
 - 第五區 300K 🚩2/3 的最後三格是獨眼怪（`cyclops: { flag: 2, from: 6 }`）。
 - `STRATEGY`：攻略重點的清單只放 i18n key，文字在 `locales/*.json` 的 `strategy.*`。
-- `AREA_THRESHOLDS` / `KEY_POTIONS`：區域門檻與鑰匙所需藥水（地點名稱在 `areas.places.*` / `areas.spots.*`）。
+- `AREA_THRESHOLDS`：大門與鑰匙區塊的「各區域門檻獎勵」表（地點名稱在 `areas.places.*`）。
 - `HIDDEN_QUESTS`：隱藏旅程，步驟型態寫在 `data.js` 註解（進度、障礙物、獎勵、紅旗步驟、路線重疊、額外步驟）。`total` 用來源表的數字；區域總數存精確加總（2,178,000 → 顯示 2.17M）。**水晶任務步驟加總 547K ≠ 來源表 515K，已與使用者確認：顯示來源表的 515K，不要改成 547K**。
 
 ## 資料來源
 
-- 大門與鑰匙：社群整理圖「Gates and Keys」。
 - 怪物：「14 怪物版・兔子幣版本」表（網站上不顯示資料日期）。
 - 藥水需求：`第四區.pdf`、`第五區.pdf`（魔法王國只走紅旗藥水需求・一般版）。
 - 攻略重點：社群整理圖「魔法王國攻略重點」。
-- 區域門檻、鑰匙所需藥水：「魔法王國各區域門檻獎勵表」（打怪一般版本）。
+- 大門與鑰匙（各區域門檻獎勵）：「魔法王國各區域門檻獎勵表」（打怪一般版本）。
 - 隱藏旅程：「若不解紅旗 300K，破隱藏任務」表（第四區、第五區）。
 
 本站不使用遊戲官方圖片素材，怪物與道具皆為原創 SVG。

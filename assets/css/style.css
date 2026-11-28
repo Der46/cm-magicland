@@ -377,9 +377,7 @@ h4 { font-size: 15px; }
 .num--lg { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.1; color: var(--text); }
 .num--strong { font-weight: 600; color: var(--text); font-size: 17px; }
 
-/* ---------- 區域門檻表格 ---------- */
-/* 區域門檻併在「大門與鑰匙」下方 */
-.areas-body { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+/* ---------- 大門與鑰匙：區域門檻表格 ---------- */
 .table-card { padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .table-card > * { min-width: 0; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -390,28 +388,7 @@ h4 { font-size: 15px; }
 .data-table .end .items { justify-content: flex-end; }
 .data-table td.num { white-space: nowrap; color: var(--text); }
 .data-table .zone-cell { font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; }
-.sub-title { margin: 32px 0 4px; font-size: 18px; }
-.sub-intro { font-size: 14px; margin-bottom: 16px; max-width: 64ch; }
-.key-potion-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
-.key-potion-grid h4 { font-size: 15px; }
 
-/* ---------- 大門與鑰匙 ---------- */
-.gate-grid { display: grid; gap: 32px; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.gate-col__title {
-  display: flex; align-items: center; gap: 8px;
-  padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
-  font-family: var(--font-display); font-size: 20px;
-}
-.gate-col__title .ico { width: 28px; height: 28px; }
-.gate-list { display: grid; gap: 12px; }
-.gate { padding: 16px; display: grid; gap: 12px; }
-.gate__head { display: flex; align-items: center; gap: 12px; }
-.gate__no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-ctrl); background: var(--raised); font-family: var(--font-display); font-weight: 600; font-size: 14px; }
-.gate__island { font-weight: 500; }
-.gate__cost { margin-left: auto; font-size: 13px; color: var(--muted); }
-.gate__cost strong { font-size: 18px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-.gate__body { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 12px; }
-.gate__art { width: 120px; height: 96px; border-radius: var(--r-ctrl); }
 
 /* ---------- 怪物 ---------- */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
@@ -477,8 +454,7 @@ h4 { font-size: 15px; }
   .flag-grid { grid-template-columns: 1fr; }
   .potion-panel { padding: 16px; }
   .potion-total strong, .hidden-summary__total strong { font-size: 28px; }
-  .gate-grid { grid-template-columns: 1fr; gap: 24px; }
-  .quest-grid, .quest-extras, .key-potion-grid, .monster-grid { grid-template-columns: 1fr; }
+  .quest-grid, .quest-extras, .monster-grid { grid-template-columns: 1fr; }
 }
 
 /* 手機 */
@@ -494,8 +470,6 @@ h4 { font-size: 15px; }
   .formula__words { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .formula__words li { padding: 8px 2px; font-size: 13px; }
   .formula__icon { width: 28px; height: 28px; }
-  .gate__body { grid-template-columns: 96px 1fr; }
-  .gate__art { width: 96px; height: 77px; }
   .table-card { padding: 14px; }
   .data-table th, .data-table td, .data-table tbody th { padding: 8px 4px; }
   /* 怪物表格改為堆疊 */

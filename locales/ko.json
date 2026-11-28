@@ -25,13 +25,7 @@
   },
   "gates": {
     "title": "관문과 열쇠",
-    "intro": "청동(녹슨) 열쇠와 황금 열쇠로 각 섬의 관문을 열고 보상을 받으세요.",
-    "bronze": "청동 열쇠",
-    "gold": "황금 열쇠",
-    "cost": "비용",
-    "bronzeUnit": "청동 열쇠",
-    "goldUnit": "황금 열쇠",
-    "totalNote": "모든 관문을 열려면 청동 열쇠 {bronze}개, 황금 열쇠 {gold}개가 필요합니다."
+    "intro": "청동(녹슨) 열쇠와 황금 열쇠로 각 섬의 관문을 열고 보상을 받으세요."
   },
   "monsters": {
     "title": "몬스터 도감",
@@ -84,8 +78,6 @@
     "bunnyCoin": "토끼 코인",
     "gems": "보석",
     "mystery": "미스터리 보상",
-    "diamondCard": "새 다이아몬드 카드",
-    "seasonCard": "새 시즌 카드",
     "blueKey": "파란 열쇠",
     "potion": "물약",
     "energyChest": "에너지 상자"
@@ -200,13 +192,9 @@
   },
   "areas": {
     "thresholdTitle": "구역별 조건 보상",
-    "keyPotionTitle": "구역별 열쇠에 필요한 물약",
-    "keyPotionNote": "빨간 깃발 300K를 끝내고 조건 낮은 폭탄을 주운 뒤 각지에 남는 열쇠 조건입니다. 몬스터판 열쇠는 몬스터 도감을 보세요.",
     "zone": "구역",
     "place": "장소",
     "keys": "필요한 열쇠",
-    "potion": "물약",
-    "reward": "보상",
     "places": {
       "bomb": "폭탄",
       "thunderZone": "천둥 코인 구역",
@@ -216,16 +204,6 @@
       "purpleChestZone": "보라 상자 구역",
       "energyGoldKey": "에너지 상자 + 황금 열쇠 ×1 구역",
       "mysteryEnergy": "미스터리 에너지 구역"
-    },
-    "spots": {
-      "octopus": "문어",
-      "lizard": "초록 도마뱀",
-      "obstacleLizard": "장애물 + 초록 도마뱀",
-      "octopusLizard": "문어 + 초록 도마뱀",
-      "trapLion": "함정 항아리 + 사자",
-      "fencePig": "울타리 + 돼지 코치",
-      "blackCart": "검은 돌 수레",
-      "woodFence": "나무 울타리"
     }
   }
 }

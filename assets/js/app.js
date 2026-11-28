@@ -1,7 +1,7 @@
 // 魔法王國資訊站 — 主程式（原生 ES Modules，無需建置）
 import {
-  GATES, MONSTERS, POTIONS, LANGUAGES,
-  STRATEGY, HIDDEN_QUESTS, AREA_THRESHOLDS, KEY_POTIONS,
+  MONSTERS, POTIONS, LANGUAGES,
+  STRATEGY, HIDDEN_QUESTS, AREA_THRESHOLDS,
 } from './data.js';
 import { t, detectLanguage, setLanguage, getLanguage } from './i18n.js';
 import { injectSprite, icon } from './icons.js';
@@ -275,14 +275,14 @@ function renderHidden() {
     </div>`;
 }
 
-/* ---------- 區域門檻 ---------- */
+/* ---------- 大門與鑰匙（只放各區域門檻獎勵） ---------- */
 
-function renderAreas() {
+function renderGates() {
   const zoneCell = (zone, span) =>
     `<th scope="rowgroup" rowspan="${span}" class="zone-cell" data-zone="${zone}">
       <span class="zone-dot" aria-hidden="true"></span>${esc(t('common.zone', { n: zone }))}</th>`;
 
-  const thresholds = `
+  $('#gates-body').innerHTML = `
     <article class="card table-card">
       <h3>${esc(t('areas.thresholdTitle'))}</h3>
       <div class="table-scroll">
@@ -306,68 +306,6 @@ function renderAreas() {
         </table>
       </div>
     </article>`;
-
-  const keyPotions = KEY_POTIONS.map(
-    (z) => `<article class="card table-card" data-zone="${z.zone}">
-      <h4><span class="zone-dot" aria-hidden="true"></span>${esc(t('common.zone', { n: z.zone }))}</h4>
-      <div class="table-scroll">
-      <table class="data-table">
-        <thead><tr>
-          <th scope="col">${esc(t('areas.place'))}</th>
-          <th scope="col" class="end">${esc(t('areas.potion'))}</th>
-          <th scope="col" class="end">${esc(t('areas.reward'))}</th>
-        </tr></thead>
-        <tbody>${z.rows
-          .map(
-            (r) => `<tr>
-              <td>${esc(t(`areas.spots.${r.spot}`))}</td>
-              <td class="end num">${esc(r.potion)}</td>
-              <td class="end">${itemList([r.reward])}</td>
-            </tr>`,
-          )
-          .join('')}</tbody>
-      </table>
-      </div>
-    </article>`,
-  ).join('');
-
-  $('#areas-body').innerHTML = `
-    ${thresholds}
-    <h3 class="sub-title">${esc(t('areas.keyPotionTitle'))}</h3>
-    <p class="muted sub-intro">${esc(t('areas.keyPotionNote'))}</p>
-    <div class="key-potion-grid">${keyPotions}</div>`;
-}
-
-/* ---------- 大門與鑰匙 ---------- */
-
-function renderGates() {
-  const col = (kind) => {
-    const keyIcon = kind === 'bronze' ? 'i-rustyKey' : 'i-goldKey';
-    return `<article class="gate-col gate-col--${kind}">
-      <h3 class="gate-col__title">${icon(keyIcon)} ${esc(t(`gates.${kind}`))}</h3>
-      <ol class="gate-list" role="list">
-        ${GATES[kind]
-          .map(
-            (g) => `<li class="card gate">
-              <header class="gate__head">
-                <span class="gate__no">${g.no}</span>
-                <span class="gate__island">${esc(t('common.island', { n: g.island }))}</span>
-                <span class="gate__cost"><strong>${g.cost}</strong> ${esc(t(`gates.${kind}Unit`))}</span>
-              </header>
-              <div class="gate__body">
-                ${icon(`g-${g.scene}`, 'gate__art')}
-                ${itemList(g.rewards)}
-              </div>
-            </li>`,
-          )
-          .join('')}
-      </ol>
-    </article>`;
-  };
-  const keys = (kind) => sum(GATES[kind].map((g) => g.cost));
-  $('#gates-body').innerHTML = `
-    <div class="gate-grid">${col('bronze')}${col('gold')}</div>
-    <p class="note">${esc(t('gates.totalNote', { bronze: keys('bronze'), gold: keys('gold') }))}</p>`;
 }
 
 /* ---------- 怪物 ---------- */
@@ -465,7 +403,6 @@ function renderAll() {
   renderPotions('zone5');
   renderHidden();
   renderGates();
-  renderAreas(); // 區域門檻併在大門與鑰匙區塊下方
   renderMonsters();
   $('#year').textContent = new Date().getFullYear();
 }

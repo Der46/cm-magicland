@@ -25,13 +25,7 @@
   },
   "gates": {
     "title": "Portões e chaves",
-    "intro": "Abra o portão de cada ilha com Chaves de bronze (enferrujadas) ou Chaves de ouro para ganhar estas recompensas.",
-    "bronze": "Chaves de bronze",
-    "gold": "Chaves de ouro",
-    "cost": "Custo",
-    "bronzeUnit": "chaves de bronze",
-    "goldUnit": "chaves de ouro",
-    "totalNote": "Abrir todos os portões custa {bronze} chaves de bronze e {gold} chaves de ouro no total."
+    "intro": "Abra o portão de cada ilha com Chaves de bronze (enferrujadas) ou Chaves de ouro para ganhar estas recompensas."
   },
   "monsters": {
     "title": "Monstros",
@@ -84,8 +78,6 @@
     "bunnyCoin": "Moedas coelho",
     "gems": "Gemas",
     "mystery": "Prêmio misterioso",
-    "diamondCard": "Nova carta de diamante",
-    "seasonCard": "Nova carta de temporada",
     "blueKey": "Chave azul",
     "potion": "Poções",
     "energyChest": "Baú de energia"
@@ -200,13 +192,9 @@
   },
   "areas": {
     "thresholdTitle": "Recompensas de limiar por área",
-    "keyPotionTitle": "Poções por chave em cada área",
-    "keyPotionNote": "Limiares de chave que sobram em cada lugar depois das bandeiras vermelhas de 300K e das bombas de limiar baixo. Para chaves da edição de monstros, veja Monstros.",
     "zone": "Área",
     "place": "Local",
     "keys": "Chaves",
-    "potion": "Poções",
-    "reward": "Recompensa",
     "places": {
       "bomb": "Bomba",
       "thunderZone": "Área de moedas trovão",
@@ -216,16 +204,6 @@
       "purpleChestZone": "Área de baús roxos",
       "energyGoldKey": "Área de baú de energia + chave de ouro ×1",
       "mysteryEnergy": "Área de energia misteriosa"
-    },
-    "spots": {
-      "octopus": "Polvo",
-      "lizard": "Lagarto verde",
-      "obstacleLizard": "Obstáculo + lagarto verde",
-      "octopusLizard": "Polvo + lagarto verde",
-      "trapLion": "Pote armadilha + leão",
-      "fencePig": "Cerca + porco treinador",
-      "blackCart": "Carrinho de pedra negra",
-      "woodFence": "Cerca de madeira"
     }
   }
 }

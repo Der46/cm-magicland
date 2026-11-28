@@ -25,13 +25,7 @@
   },
   "gates": {
     "title": "Gates & Keys",
-    "intro": "Open each island's gate with Bronze (rusty) Keys or Gold Keys to claim these rewards.",
-    "bronze": "Bronze Keys",
-    "gold": "Gold Keys",
-    "cost": "Cost",
-    "bronzeUnit": "bronze keys",
-    "goldUnit": "gold keys",
-    "totalNote": "Opening every gate takes {bronze} bronze keys and {gold} gold keys in total."
+    "intro": "Open each island's gate with Bronze (rusty) Keys or Gold Keys to claim these rewards."
   },
   "monsters": {
     "title": "Monsters",
@@ -84,8 +78,6 @@
     "bunnyCoin": "Bunny Coins",
     "gems": "Gems",
     "mystery": "Mystery Reward",
-    "diamondCard": "New Diamond Card",
-    "seasonCard": "New Season Card",
     "blueKey": "Blue Key",
     "potion": "Potions",
     "energyChest": "Energy Chest"
@@ -200,13 +192,9 @@
   },
   "areas": {
     "thresholdTitle": "Area threshold rewards",
-    "keyPotionTitle": "Potions per key by area",
-    "keyPotionNote": "Key thresholds left in each area after the 300K red flags and the low-threshold bombs. For keys in the monster edition, see Monsters.",
     "zone": "Area",
     "place": "Spot",
     "keys": "Keys needed",
-    "potion": "Potions",
-    "reward": "Reward",
     "places": {
       "bomb": "Bomb",
       "thunderZone": "Thunder coin area",
@@ -216,16 +204,6 @@
       "purpleChestZone": "Purple chest area",
       "energyGoldKey": "Energy chest + gold key ×1 area",
       "mysteryEnergy": "Mystery energy area"
-    },
-    "spots": {
-      "octopus": "Octopus",
-      "lizard": "Green lizard",
-      "obstacleLizard": "Obstacle + green lizard",
-      "octopusLizard": "Octopus + green lizard",
-      "trapLion": "Trap jar + lion",
-      "fencePig": "Fence + pig coach",
-      "blackCart": "Black stone cart",
-      "woodFence": "Wooden fence"
     }
   }
 }

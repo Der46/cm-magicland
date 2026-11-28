@@ -25,13 +25,7 @@
   },
   "gates": {
     "title": "Gerbang & Kunci",
-    "intro": "Buka gerbang setiap pulau dengan Kunci Perunggu (berkarat) dan Kunci Emas untuk mendapatkan hadiah berikut.",
-    "bronze": "Kunci Perunggu",
-    "gold": "Kunci Emas",
-    "cost": "Biaya",
-    "bronzeUnit": "kunci perunggu",
-    "goldUnit": "kunci emas",
-    "totalNote": "Membuka semua gerbang butuh total {bronze} kunci perunggu dan {gold} kunci emas."
+    "intro": "Buka gerbang setiap pulau dengan Kunci Perunggu (berkarat) dan Kunci Emas untuk mendapatkan hadiah berikut."
   },
   "monsters": {
     "title": "Monster",
@@ -84,8 +78,6 @@
     "bunnyCoin": "Koin Kelinci",
     "gems": "Permata",
     "mystery": "Hadiah Misteri",
-    "diamondCard": "Kartu Berlian Baru",
-    "seasonCard": "Kartu Musim Baru",
     "blueKey": "Kunci Biru",
     "potion": "Ramuan",
     "energyChest": "Peti Energi"
@@ -200,13 +192,9 @@
   },
   "areas": {
     "thresholdTitle": "Hadiah ambang tiap area",
-    "keyPotionTitle": "Ramuan per kunci tiap area",
-    "keyPotionNote": "Ambang kunci yang tersisa di tiap tempat setelah bendera merah 300K dan bom ambang rendah. Untuk kunci di edisi monster, lihat Monster.",
     "zone": "Area",
     "place": "Lokasi",
     "keys": "Kunci",
-    "potion": "Ramuan",
-    "reward": "Hadiah",
     "places": {
       "bomb": "Bom",
       "thunderZone": "Area koin petir",
@@ -216,16 +204,6 @@
       "purpleChestZone": "Area peti ungu",
       "energyGoldKey": "Area peti energi + kunci emas ×1",
       "mysteryEnergy": "Area energi misteri"
-    },
-    "spots": {
-      "octopus": "Gurita",
-      "lizard": "Kadal hijau",
-      "obstacleLizard": "Rintangan + kadal hijau",
-      "octopusLizard": "Gurita + kadal hijau",
-      "trapLion": "Guci jebakan + singa",
-      "fencePig": "Pagar + pelatih babi",
-      "blackCart": "Gerobak batu hitam",
-      "woodFence": "Pagar kayu"
     }
   }
 }

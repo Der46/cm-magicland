@@ -25,13 +25,7 @@
   },
   "gates": {
     "title": "Cổng & Chìa khóa",
-    "intro": "Dùng Chìa khóa đồng (gỉ sét) và Chìa khóa vàng để mở cổng mỗi đảo và nhận các phần thưởng sau.",
-    "bronze": "Chìa khóa đồng",
-    "gold": "Chìa khóa vàng",
-    "cost": "Chi phí",
-    "bronzeUnit": "chìa đồng",
-    "goldUnit": "chìa vàng",
-    "totalNote": "Mở hết tất cả cổng cần tổng cộng {bronze} chìa đồng và {gold} chìa vàng."
+    "intro": "Dùng Chìa khóa đồng (gỉ sét) và Chìa khóa vàng để mở cổng mỗi đảo và nhận các phần thưởng sau."
   },
   "monsters": {
     "title": "Quái vật",
@@ -84,8 +78,6 @@
     "bunnyCoin": "Xu Thỏ",
     "gems": "Đá quý",
     "mystery": "Quà bí ẩn",
-    "diamondCard": "Thẻ Kim cương mới",
-    "seasonCard": "Thẻ Mùa mới",
     "blueKey": "Chìa xanh",
     "potion": "Thuốc",
     "energyChest": "Rương năng lượng"
@@ -200,13 +192,9 @@
   },
   "areas": {
     "thresholdTitle": "Thưởng ngưỡng từng khu",
-    "keyPotionTitle": "Thuốc cần cho chìa từng khu",
-    "keyPotionNote": "Ngưỡng chìa còn lại ở mỗi nơi sau khi xong cờ đỏ 300K và bom ngưỡng thấp. Chìa trong bản đánh quái xem ở mục Quái vật.",
     "zone": "Khu",
     "place": "Địa điểm",
     "keys": "Chìa cần",
-    "potion": "Thuốc",
-    "reward": "Thưởng",
     "places": {
       "bomb": "Bom",
       "thunderZone": "Khu xu sấm",
@@ -216,16 +204,6 @@
       "purpleChestZone": "Khu rương tím",
       "energyGoldKey": "Khu rương năng lượng + chìa vàng ×1",
       "mysteryEnergy": "Khu năng lượng bí ẩn"
-    },
-    "spots": {
-      "octopus": "Bạch tuộc",
-      "lizard": "Thằn lằn xanh",
-      "obstacleLizard": "Chướng ngại + thằn lằn xanh",
-      "octopusLizard": "Bạch tuộc + thằn lằn xanh",
-      "trapLion": "Hũ bẫy + sư tử",
-      "fencePig": "Hàng rào + heo huấn luyện",
-      "blackCart": "Xe đá đen",
-      "woodFence": "Hàng rào gỗ"
     }
   }
 }

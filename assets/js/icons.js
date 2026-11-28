@@ -107,8 +107,6 @@ const items = `
     <path d="M3 13h26M9 5l4 8 3 15M23 5l-4 8-3 15M13 13l3-8 3 8" stroke="#fbcfe8" stroke-width=".9" fill="none"/>
   </symbol>
 
-  ${card('diamondCard', '#1e3a8a', '#93c5fd', `<path d="M11 13h10l3 4-8 9-8-9z" fill="#67e8f9" stroke="#e0f2fe" stroke-width=".8"/><path d="M8 17h16M13 13l3 13 3-13" stroke="#0e7490" stroke-width=".7" fill="none"/>`)}
-  ${card('seasonCard', '#0369a1', '#7dd3fc', `<ellipse cx="16" cy="23" rx="6" ry="2" fill="#fde68a"/><path d="M16 22q-1-6 1-9" stroke="#92400e" stroke-width="1.4" fill="none"/><path d="M17 13q-4-3-7 1 4-1 7-1zM17 13q4-3 7 0-4-1-7 0zM17 13q-2-4-5-4 3 2 5 4zM17 13q3-4 6-3-3 1-6 3z" fill="#22c55e"/>`)}
 
   <!-- 網站 Logo：魔法城堡 -->
   <symbol id="i-castle" viewBox="0 0 32 32">
@@ -384,30 +382,8 @@ const monsters = `
     <path d="M26 46l1.5 3 1.5-2.6M33 46l1.5 3 1.5-2.6" fill="#fff"/>
   </symbol>`;
 
-/* ---------- 大門場景（80×64，原創） ---------- */
+/* ---------- 大門場景（80×64，原創；首頁路線圖使用） ---------- */
 const gates = `
-  <!-- 島嶼 2：石拱門、紅旗幟、火炬、綠色豬徽章 -->
-  <symbol id="g-arch" viewBox="0 0 80 64">
-    <rect width="80" height="64" rx="6" fill="#7dd3fc"/>
-    <path d="M0 44q20-6 40-2t40-4v26H0z" fill="#65a30d"/>
-    <path d="M6 40l6-10 6 10zM62 40l6-12 6 12z" fill="#15803d"/>
-    <path d="M24 58V28q16-16 32 0v30z" fill="#bae6fd"/>
-    <path d="M34 58l3-18h6l3 18z" fill="#fde68a"/>
-    <path d="M38 34v6M38 34h5" stroke="#92400e" stroke-width="1.2"/>
-    <rect x="10" y="18" width="14" height="40" rx="1.5" fill="#b45309" stroke="#451a03" stroke-width="1.2"/>
-    <rect x="56" y="18" width="14" height="40" rx="1.5" fill="#b45309" stroke="#451a03" stroke-width="1.2"/>
-    <path d="M17 22Q40-6 63 22" stroke="#d97706" stroke-width="9" fill="none"/>
-    <path d="M17 22Q40-6 63 22" stroke="#451a03" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
-    <path d="M11.5 26h11v16l-5.5-4-5.5 4zM57.5 26h11v16l-5.5-4-5.5 4z" fill="#dc2626" stroke="#7f1d1d" stroke-width=".8"/>
-    <circle cx="17" cy="32" r="2.6" fill="#fde68a"/><circle cx="63" cy="32" r="2.6" fill="#fde68a"/>
-    <rect x="12" y="13" width="10" height="5" rx="1" fill="#78350f"/><rect x="58" y="13" width="10" height="5" rx="1" fill="#78350f"/>
-    <path d="M17 14q-4-5 0-10 4 5 0 10zM63 14q-4-5 0-10 4 5 0 10z" fill="#f97316"/>
-    <path d="M17 13q-2-3 0-5 2 2 0 5zM63 13q-2-3 0-5 2 2 0 5z" fill="#fde047"/>
-    <circle cx="40" cy="8.5" r="6" fill="#22c55e" stroke="#14532d" stroke-width="1.2"/>
-    <ellipse cx="40" cy="9.5" rx="3" ry="2" fill="#86efac"/>
-    <circle cx="39" cy="9.5" r=".6" fill="#14532d"/><circle cx="41" cy="9.5" r=".6" fill="#14532d"/>
-  </symbol>
-
   <!-- 島嶼 3、4：石雕瀑布門 -->
   <symbol id="g-waterfall" viewBox="0 0 80 64">
     <rect width="80" height="64" rx="6" fill="#14532d"/>
@@ -424,23 +400,6 @@ const gates = `
     <ellipse cx="40" cy="57" rx="14" ry="2" fill="#e0f2fe" fill-opacity=".7"/>
     <path d="M4 60q4-10 10-6M76 60q-4-10-10-6M6 20q4 4 2 10M74 20q-4 4-2 10" stroke="#22c55e" stroke-width="2.2" fill="none"/>
     <circle cx="10" cy="56" r="2" fill="#f472b6"/><circle cx="70" cy="56" r="2" fill="#facc15"/>
-  </symbol>
-
-  <!-- 島嶼 5：綠色石像巨臉、熔岩口 -->
-  <symbol id="g-lava" viewBox="0 0 80 64">
-    <rect width="80" height="64" rx="6" fill="#052e16"/>
-    <path d="M0 18q10-6 14 4M80 18q-10-6-14 4M0 40q8-4 10 6M80 40q-8-4-10 6" stroke="#16a34a" stroke-width="3" fill="none"/>
-    <rect x="12" y="4" width="56" height="56" rx="16" fill="#4d7c0f" stroke="#1a2e05" stroke-width="1.6"/>
-    <path d="M18 12h44" stroke="#3f6212" stroke-width="3"/>
-    <path d="M22 22l12 3M58 22l-12 3" stroke="#1a2e05" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="29" cy="29" rx="5" ry="3.5" fill="#1a2e05"/><ellipse cx="51" cy="29" rx="5" ry="3.5" fill="#1a2e05"/>
-    <circle cx="29" cy="29" r="1.5" fill="#fbbf24"/><circle cx="51" cy="29" r="1.5" fill="#fbbf24"/>
-    <path d="M36 32h8l-1 5h-6z" fill="#3f6212"/>
-    <path d="M26 60V46q14-10 28 0v14z" fill="#ea580c" stroke="#1a2e05" stroke-width="1.4"/>
-    <path d="M31 60V49q9-6 18 0v11z" fill="#fbbf24"/>
-    <path d="M36 60V52q4-3 8 0v8z" fill="#fef3c7"/>
-    <path d="M26 46l3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 2-3" stroke="#f5f5f4" stroke-width="1.4" fill="none"/>
-    <path d="M14 52q-4 4-2 10M66 52q4 4 2 10" stroke="#22c55e" stroke-width="2" fill="none"/>
   </symbol>`;
 
 /** 把 sprite 注入到 <body> 最前面（只執行一次） */

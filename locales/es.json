@@ -25,13 +25,7 @@
   },
   "gates": {
     "title": "Puertas y llaves",
-    "intro": "Abre la puerta de cada isla con Llaves de bronce (oxidadas) o Llaves de oro para obtener estas recompensas.",
-    "bronze": "Llaves de bronce",
-    "gold": "Llaves de oro",
-    "cost": "Coste",
-    "bronzeUnit": "llaves de bronce",
-    "goldUnit": "llaves de oro",
-    "totalNote": "Abrir todas las puertas cuesta {bronze} llaves de bronce y {gold} llaves de oro en total."
+    "intro": "Abre la puerta de cada isla con Llaves de bronce (oxidadas) o Llaves de oro para obtener estas recompensas."
   },
   "monsters": {
     "title": "Monstruos",
@@ -84,8 +78,6 @@
     "bunnyCoin": "Monedas conejo",
     "gems": "Gemas",
     "mystery": "Premio misterioso",
-    "diamondCard": "Nueva carta de diamante",
-    "seasonCard": "Nueva carta de temporada",
     "blueKey": "Llave azul",
     "potion": "Pociones",
     "energyChest": "Cofre de energía"
@@ -200,13 +192,9 @@
   },
   "areas": {
     "thresholdTitle": "Recompensas de umbral por área",
-    "keyPotionTitle": "Pociones por llave en cada área",
-    "keyPotionNote": "Umbrales de llave que quedan en cada lugar tras las banderas rojas de 300K y las bombas de umbral bajo. Para las llaves de la edición de monstruos, mira Monstruos.",
     "zone": "Área",
     "place": "Lugar",
     "keys": "Llaves",
-    "potion": "Pociones",
-    "reward": "Recompensa",
     "places": {
       "bomb": "Bomba",
       "thunderZone": "Zona de monedas trueno",
@@ -216,16 +204,6 @@
       "purpleChestZone": "Zona de cofres morados",
       "energyGoldKey": "Zona de cofre de energía + llave de oro ×1",
       "mysteryEnergy": "Zona de energía misteriosa"
-    },
-    "spots": {
-      "octopus": "Pulpo",
-      "lizard": "Lagarto verde",
-      "obstacleLizard": "Obstáculo + lagarto verde",
-      "octopusLizard": "Pulpo + lagarto verde",
-      "trapLion": "Tarro trampa + león",
-      "fencePig": "Valla + cerdo entrenador",
-      "blackCart": "Carro de piedra negra",
-      "woodFence": "Valla de madera"
     }
   }
 }

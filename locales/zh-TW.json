@@ -25,13 +25,7 @@
   },
   "gates": {
     "title": "大門與鑰匙",
-    "intro": "用生鏽鑰匙（銅鑰匙）與金鑰匙開啟各島嶼的大門，換取下列獎勵。",
-    "bronze": "生鏽鑰匙（銅）",
-    "gold": "金鑰匙",
-    "cost": "花費",
-    "bronzeUnit": "把生鏽鑰匙",
-    "goldUnit": "把金鑰匙",
-    "totalNote": "全部大門開完共需 {bronze} 把生鏽鑰匙、{gold} 把金鑰匙。"
+    "intro": "用生鏽鑰匙（銅鑰匙）與金鑰匙開啟各島嶼的大門，換取下列獎勵。"
   },
   "monsters": {
     "title": "怪物圖鑑",
@@ -84,8 +78,6 @@
     "bunnyCoin": "兔子幣",
     "gems": "寶石",
     "mystery": "神秘獎勵",
-    "diamondCard": "新鑽石卡",
-    "seasonCard": "新季節卡",
     "blueKey": "藍色鑰匙",
     "potion": "藥水",
     "energyChest": "能量寶箱"
@@ -200,13 +192,9 @@
   },
   "areas": {
     "thresholdTitle": "各區域門檻獎勵",
-    "keyPotionTitle": "各區域鑰匙所需藥水",
-    "keyPotionNote": "走完 300K 紅旗並撿完低門檻炸彈後，各地剩下的鑰匙門檻。打怪版裡的鑰匙請看怪物圖鑑。",
     "zone": "區域",
     "place": "地點",
     "keys": "所需鑰匙",
-    "potion": "所需藥水",
-    "reward": "獎勵",
     "places": {
       "bomb": "炸彈",
       "thunderZone": "雷幣區",
@@ -216,16 +204,6 @@
       "purpleChestZone": "紫寶箱區",
       "energyGoldKey": "能量箱＋金鑰匙 ×1 區",
       "mysteryEnergy": "神秘能量區"
-    },
-    "spots": {
-      "octopus": "章魚",
-      "lizard": "綠蜥蜴",
-      "obstacleLizard": "障礙物＋綠蜥蜴",
-      "octopusLizard": "章魚＋綠蜥蜴",
-      "trapLion": "陷阱罐＋獅子",
-      "fencePig": "柵欄＋豬教練",
-      "blackCart": "黑石車",
-      "woodFence": "木柵欄"
     }
   }
 }

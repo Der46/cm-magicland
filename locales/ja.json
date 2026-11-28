@@ -25,13 +25,7 @@
   },
   "gates": {
     "title": "ゲートと鍵",
-    "intro": "ブロンズ（錆びた）鍵とゴールド鍵で各島のゲートを開け、報酬を手に入れよう。",
-    "bronze": "ブロンズ鍵",
-    "gold": "ゴールド鍵",
-    "cost": "コスト",
-    "bronzeUnit": "ブロンズ鍵",
-    "goldUnit": "ゴールド鍵",
-    "totalNote": "全ゲートを開けるには合計 ブロンズ鍵 {bronze} 本・ゴールド鍵 {gold} 本が必要です。"
+    "intro": "ブロンズ（錆びた）鍵とゴールド鍵で各島のゲートを開け、報酬を手に入れよう。"
   },
   "monsters": {
     "title": "モンスター図鑑",
@@ -84,8 +78,6 @@
     "bunnyCoin": "ウサギコイン",
     "gems": "ジェム",
     "mystery": "ミステリー報酬",
-    "diamondCard": "新ダイヤカード",
-    "seasonCard": "新シーズンカード",
     "blueKey": "青い鍵",
     "potion": "ポーション",
     "energyChest": "エネルギー宝箱"
@@ -200,13 +192,9 @@
   },
   "areas": {
     "thresholdTitle": "エリアごとの条件と報酬",
-    "keyPotionTitle": "エリアごとの鍵に必要なポーション",
-    "keyPotionNote": "赤旗 300K と条件の低い爆弾を取ったあと、各地に残る鍵の条件です。モンスター版の鍵はモンスター図鑑を見てください。",
     "zone": "エリア",
     "place": "場所",
     "keys": "必要な鍵",
-    "potion": "ポーション",
-    "reward": "報酬",
     "places": {
       "bomb": "爆弾",
       "thunderZone": "雷コインエリア",
@@ -216,16 +204,6 @@
       "purpleChestZone": "紫宝箱エリア",
       "energyGoldKey": "エネルギー箱＋金の鍵 ×1 エリア",
       "mysteryEnergy": "謎のエネルギーエリア"
-    },
-    "spots": {
-      "octopus": "タコ",
-      "lizard": "緑トカゲ",
-      "obstacleLizard": "障害物＋緑トカゲ",
-      "octopusLizard": "タコ＋緑トカゲ",
-      "trapLion": "罠の壺＋ライオン",
-      "fencePig": "柵＋ブタのコーチ",
-      "blackCart": "黒い石の荷車",
-      "woodFence": "木の柵"
     }
   }
 }
