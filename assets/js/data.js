@@ -320,12 +320,38 @@ export const HIDDEN_QUESTS = {
   },
 };
 
-/** 攻略重點：各清單的 i18n key（文字在 locales 的 strategy.*） */
+/**
+ * 攻略重點：以圖為主、字為輔。
+ *  - key   → 完整說明（locales 的 strategy.*，收在「看說明」裡）
+ *  - short → 圖下方的短標籤（strategy.*s）
+ *  - icon / scene → icons.js 的 SVG
+ */
 export const STRATEGY = {
-  route: ['route1', 'route2', 'route3'],
-  rich: ['rich1', 'rich2', 'rich3', 'rich4', 'rich5', 'rich6', 'rich7'],
-  poor: ['poor1', 'poor2', 'poor3', 'poor4'],
-  tips: ['tip1', 'tip2', 'tip3'],
+  route: [
+    { key: 'route1', scene: 's-route1' },
+    { key: 'route2', scene: 's-route2' },
+    { key: 'route3', scene: 's-route3' },
+  ],
+  rich: [
+    { key: 'rich1', icon: 'i-flag' },
+    { key: 'rich2', icon: 'i-bomb' },
+    { key: 'rich3', icon: 'i-scroll' },
+    { key: 'rich4', icon: 'm-lavaMonster' },
+    { key: 'rich5', icon: 'i-gift' },
+    { key: 'rich6', icon: 'i-goldKey' },
+    { key: 'rich7', icon: 'i-vase' },
+  ],
+  poor: [
+    { key: 'poor1', icon: 'i-flag' },
+    { key: 'poor2', icon: 'i-scroll' },
+    { key: 'poor3', icon: 'i-choose' },
+    { key: 'poor4', icon: 'i-table' },
+  ],
+  tips: [
+    { key: 'tip1', icon: 'i-cannon' },
+    { key: 'tip2', icon: 'i-rustyKey' },
+    { key: 'tip3', icon: 'i-potion' },
+  ],
   legend: [
     { icon: 'i-flag', key: 'legendFlag' },
     { icon: 'i-bomb', key: 'legendBomb' },
@@ -333,5 +359,11 @@ export const STRATEGY = {
     { icon: 'i-tree', key: 'legendTree' },
     { icon: 'i-potion', key: 'legendPotion' },
   ],
-  formula: ['formula1', 'formula2', 'formula3', 'formula4', 'formula5'],
+  formula: [
+    { key: 'formula1', icon: 'i-door' },
+    { key: 'formula2', icon: 'i-chest' },
+    { key: 'formula3', icon: 'i-levelup' },
+    { key: 'formula4', icon: 'i-map' },
+    { key: 'formula5', icon: 'i-swords' },
+  ],
 };

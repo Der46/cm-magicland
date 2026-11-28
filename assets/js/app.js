@@ -75,49 +75,79 @@ function selectTab(group, idx) {
 
 function renderStrategy() {
   const s = (k) => esc(t(`strategy.${k}`));
-  const list = (keys) => `<ul class="bullets" role="list">${keys.map((k) => `<li>${s(k)}</li>`).join('')}</ul>`;
+  // 圖示＋短標籤；完整句子收進「看說明」
+  const more = (html) => `<details class="more"><summary>${s('more')}</summary>${html}</details>`;
+  const bullets = (items) => `<ul class="bullets" role="list">${items.map((it) => `<li>${s(it.key)}</li>`).join('')}</ul>`;
+  const flow = (items) => `<ol class="flow" role="list">
+    ${items.map((it, i) => `<li class="flow__node">
+      <span class="flow__icon">${icon(it.icon, 'ico')}</span>
+      <span class="flow__label"><span class="flow__no">${i + 1}</span>${s(`${it.key}s`)}</span>
+    </li>`).join('')}
+  </ol>`;
 
   $('#strategy-body').innerHTML = `
-    <div class="strategy-grid">
-      <article class="card strategy-route">
-        <h3>${s('routeTitle')}</h3>
-        <ol class="route-steps" role="list">
-          ${STRATEGY.route
-            .map(
-              (k, i) => `<li>
-                <span class="route-steps__no">${i + 1}</span>
-                <div><h4>${s(`${k}Title`)}</h4><p>${s(`${k}Body`)}</p></div>
-              </li>`,
-            )
-            .join('')}
-        </ol>
-      </article>
+    <section class="strategy-block" aria-labelledby="route-title">
+      <h3 id="route-title" class="block-title">${s('routeTitle')}</h3>
+      <ol class="scene-grid" role="list">
+        ${STRATEGY.route
+          .map(
+            (r, i) => `<li class="card scene-card">
+              <svg class="scene" viewBox="0 0 160 100" aria-hidden="true"><use href="#${r.scene}"/></svg>
+              <h4><span class="scene-card__no">${i + 1}</span>${s(`${r.key}Title`)}</h4>
+              ${more(`<p>${s(`${r.key}Body`)}</p>`)}
+            </li>`,
+          )
+          .join('')}
+      </ol>
+    </section>
 
-      <aside class="card strategy-legend">
+    <section class="strategy-block card" aria-labelledby="potion-route-title">
+      <header class="card__head">
+        <h3 id="potion-route-title">${s('potionTitle')}</h3>
+        <p class="muted">${s('potionNote')}</p>
+      </header>
+      <div class="lanes">
+        <div class="lane">
+          <h4 class="lane__title">${icon('i-potion', 'ico')}${icon('i-potion', 'ico')}${s('richTitle')}</h4>
+          ${flow(STRATEGY.rich)}
+          ${more(bullets(STRATEGY.rich))}
+        </div>
+        <div class="lane">
+          <h4 class="lane__title">${icon('i-potion', 'ico')}${s('poorTitle')}</h4>
+          ${flow(STRATEGY.poor)}
+          ${more(bullets(STRATEGY.poor))}
+        </div>
+      </div>
+    </section>
+
+    <div class="strategy-row">
+      <article class="card strategy-legend">
         <h3>${s('legendTitle')}</h3>
         <ul class="legend" role="list">
           ${STRATEGY.legend.map((l) => `<li>${icon(l.icon, 'ico')}<span>${s(l.key)}</span></li>`).join('')}
         </ul>
-      </aside>
-
-      <article class="card strategy-potion">
-        <header class="card__head"><h3>${s('potionTitle')}</h3><p class="muted">${s('potionNote')}</p></header>
-        <div class="split">
-          <section><h4>${s('richTitle')}</h4>${list(STRATEGY.rich)}</section>
-          <section><h4>${s('poorTitle')}</h4>${list(STRATEGY.poor)}</section>
-        </div>
       </article>
-
-      <div class="strategy-side">
-        <article class="card"><h3>${s('tipsTitle')}</h3>${list(STRATEGY.tips)}</article>
-        <article class="card"><h3>${s('monsterTitle')}</h3><p>${s('monsterBody')}</p></article>
-      </div>
+      <article class="card">
+        <h3>${s('tipsTitle')}</h3>
+        <ul class="legend" role="list">
+          ${STRATEGY.tips.map((it) => `<li>${icon(it.icon, 'ico')}<span>${s(`${it.key}s`)}</span></li>`).join('')}
+        </ul>
+        ${more(bullets(STRATEGY.tips))}
+      </article>
+      <article class="card">
+        <h3>${s('monsterTitle')}</h3>
+        <svg class="scene" viewBox="0 0 160 100" aria-hidden="true"><use href="#s-tree-gap"/></svg>
+        <p>${s('monsterShort')}</p>
+        ${more(`<p>${s('monsterBody')}</p>`)}
+      </article>
     </div>
 
     <section class="formula" aria-labelledby="formula-title">
-      <h3 id="formula-title">${s('formulaTitle')}</h3>
+      <h3 id="formula-title" class="block-title">${s('formulaTitle')}</h3>
       <ol class="formula__words" role="list">
-        ${STRATEGY.formula.map((k, i) => `<li><span class="formula__no">${i + 1}</span>${s(k)}</li>`).join('')}
+        ${STRATEGY.formula
+          .map((it) => `<li>${icon(it.icon, 'ico formula__icon')}<span>${s(it.key)}</span></li>`)
+          .join('')}
       </ol>
     </section>`;
 }
@@ -280,6 +310,7 @@ function renderAreas() {
   const keyPotions = KEY_POTIONS.map(
     (z) => `<article class="card table-card" data-zone="${z.zone}">
       <h4><span class="zone-dot" aria-hidden="true"></span>${esc(t('common.zone', { n: z.zone }))}</h4>
+      <div class="table-scroll">
       <table class="data-table">
         <thead><tr>
           <th scope="col">${esc(t('areas.place'))}</th>
@@ -296,6 +327,7 @@ function renderAreas() {
           )
           .join('')}</tbody>
       </table>
+      </div>
     </article>`,
   ).join('');
 
@@ -370,7 +402,7 @@ function monsterCard(m) {
   ].filter(Boolean).join('');
   const final = m.finalKey ? `<p>${esc(t(m.finalKey))}</p>` : itemList(m.final);
 
-  return `<article class="card monster" data-zone="${m.zone}">
+  return `<article class="card monster${m.priority ? ' monster--priority' : ''}" data-zone="${m.zone}">
     <header class="monster__head">
       <div class="monster__avatar">
         ${icon(`m-${m.name}`, 'monster__art')}
@@ -481,8 +513,31 @@ document.addEventListener('keydown', (e) => {
   if (next !== undefined) { e.preventDefault(); selectTab(group, next); }
 });
 
+/* ---------- 舊版手機瀏覽器相容 ---------- */
+
+// Popover API（Safari 17 / Chrome 114 以前沒有）：改用 hidden 屬性切換語言選單
+const langPopover = $('#lang-popover');
+if (!('popover' in HTMLElement.prototype)) {
+  langPopover.removeAttribute('popover');
+  langPopover.hidden = true;
+  langPopover.classList.add('lang-popover--fallback');
+  const langBtn = $('[popovertarget="lang-popover"]');
+  langBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langPopover.hidden = !langPopover.hidden;
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#lang-popover')) langPopover.hidden = true;
+  });
+  langPopover.hidePopover = () => { langPopover.hidden = true; };
+}
+
 /* ---------- 啟動 ---------- */
 
+// 不用 top-level await，讓 iOS 15 以前的 Safari / LINE 內建瀏覽器也能執行
 injectSprite();
-await setLanguage(detectLanguage());
-renderAll();
+setLanguage(detectLanguage()).then(() => {
+  renderAll();
+  // 內容是 JS 產生的，載入後再捲到網址上的區塊（#zone4 等）
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});

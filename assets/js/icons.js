@@ -165,9 +165,118 @@ const items = `
 
   ${chest('energyChest', '#15803d', '#f2c14e', `<path d="M17 13l-3 5h2.5l-1 4 3.5-5.5H16.5z" fill="#ffe14d"/>`)}
 
+  <!-- 攻略重點用的圖示 -->
+  <symbol id="i-scroll" viewBox="0 0 32 32">
+    <rect x="7" y="6" width="18" height="20" rx="1.5" fill="#e8d5b0" stroke="#92400e" stroke-width="1.2"/>
+    <rect x="5" y="4" width="22" height="4" rx="2" fill="#c8a978" stroke="#92400e" stroke-width="1"/>
+    <rect x="5" y="24" width="22" height="4" rx="2" fill="#c8a978" stroke="#92400e" stroke-width="1"/>
+    <path d="M11 12h10M11 16h10M11 20h6" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-gift" viewBox="0 0 32 32">
+    <rect x="5" y="13" width="22" height="15" rx="2" fill="#e5484d"/>
+    <rect x="4" y="9" width="24" height="6" rx="1.5" fill="#f87171"/>
+    <rect x="14.5" y="9" width="3" height="19" fill="#fde047"/>
+    <path d="M16 9c-2-5-8-5-7-1 1 2 5 1 7 1zM16 9c2-5 8-5 7-1-1 2-5 1-7 1z" fill="#fde047"/>
+  </symbol>
+
+  <symbol id="i-vase" viewBox="0 0 32 32">
+    <path d="M12 4h8v3c0 2 6 5 6 12a10 10 0 0 1-20 0c0-7 6-10 6-12z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.2"/>
+    <path d="M8 17h16" stroke="#fde047" stroke-width="2"/>
+    <circle cx="16" cy="23" r="2.2" fill="#fde047"/>
+  </symbol>
+
+  <symbol id="i-choose" viewBox="0 0 32 32" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 28V17L8 7M16 17l8-10"/><path d="M6 12V6h6M26 12V6h-6"/>
+  </symbol>
+
+  <symbol id="i-table" viewBox="0 0 32 32">
+    <rect x="4" y="6" width="24" height="20" rx="2" fill="#e8d5b0" stroke="#92400e" stroke-width="1.2"/>
+    <path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="#92400e" stroke-width="1.2"/>
+    <rect x="4.6" y="6.6" width="22.8" height="5" fill="#c8a978"/>
+  </symbol>
+
+  <symbol id="i-door" viewBox="0 0 32 32">
+    <path d="M7 28V13a9 9 0 0 1 18 0v15z" fill="#92400e" stroke="#451a03" stroke-width="1.2"/>
+    <path d="M16 4v24M7 15h18M7 22h18" stroke="#451a03" stroke-width="1"/>
+    <circle cx="20.5" cy="19" r="3" fill="#1f2937"/><path d="M22 16.5q1.5-2 3-1" stroke="#f59e0b" stroke-width="1.2" fill="none"/>
+  </symbol>
+
+  <symbol id="i-levelup" viewBox="0 0 32 32">
+    <rect x="9" y="20" width="3.5" height="9" rx="1" fill="#92400e"/>
+    <circle cx="10.75" cy="14" r="7" fill="#16a34a"/><circle cx="7" cy="17" r="4.5" fill="#15803d"/><circle cx="14.5" cy="17" r="4.5" fill="#15803d"/>
+    <path d="M25 27V9M20 14l5-5 5 5" stroke="#2dd4bf" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-map" viewBox="0 0 32 32">
+    <path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z" fill="#e8d5b0" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M12 5v19M20 8v19" stroke="#92400e" stroke-width="1"/>
+    <path d="M7 21q4-7 8-4t9-7" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="2 2" fill="none"/>
+    <path d="M23 7v5M23 7h4l-1 1.5 1 1.5h-4" fill="#e5484d" stroke="#e5484d" stroke-width=".8"/>
+  </symbol>
+
+  <symbol id="i-swords" viewBox="0 0 32 32" stroke-linecap="round">
+    <path d="M7 5l15 15M25 5L10 20" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M19 23l4-4M13 23l-4-4" stroke="#f59e0b" stroke-width="3"/>
+    <path d="M22 22l4 4M10 22l-4 4" stroke="#92400e" stroke-width="3"/>
+  </symbol>
+
   <!-- 介面用線條圖示（跟著文字顏色） -->
   <symbol id="u-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+  </symbol>`;
+
+/* ---------- 攻略重點的小場景（160×100；只用數字與符號，不放文字，避免翻譯問題） ---------- */
+const flagPin = (x, y) =>
+  `<path d="M${x} ${y}v-18" stroke="#d6c4a0" stroke-width="2"/><path d="M${x + 1} ${y - 18}h13l-4 5 4 5h-13z" fill="#e5484d"/>`;
+
+const scenes = `
+  <!-- 1. 先走主線紅旗：走到第三區盡頭，銅鑰匙剛好 5 把 = 火藥門 -->
+  <symbol id="s-route1" viewBox="0 0 160 100">
+    <rect width="160" height="100" rx="10" fill="#0f2e2b"/>
+    <path d="M0 78q40-10 80-4t80-6v32H0z" fill="#1c3d2b"/>
+    <path d="M12 80C40 60 60 84 88 66S118 54 128 56" stroke="#e8d5b0" stroke-width="2.5" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+    ${flagPin(34, 70)}${flagPin(66, 74)}${flagPin(96, 62)}
+    <use href="#i-door" x="118" y="30" width="36" height="36"/>
+    <use href="#i-rustyKey" x="104" y="8" width="20" height="20"/>
+    <text x="126" y="23" font-family="Baloo 2, sans-serif" font-size="13" font-weight="600" fill="#fde2df">×5</text>
+  </symbol>
+
+  <!-- 2. 炸彈被門擋住：先跳過，樹升級後再回頭拿 -->
+  <symbol id="s-route2" viewBox="0 0 160 100">
+    <rect width="160" height="100" rx="10" fill="#0f2e2b"/>
+    <path d="M0 80q40-8 80-4t80-6v30H0z" fill="#1c3d2b"/>
+    <use href="#i-door" x="14" y="40" width="34" height="34"/>
+    <use href="#i-bomb" x="48" y="48" width="26" height="26"/>
+    <path d="M30 36Q70 0 112 38" stroke="#e8d5b0" stroke-width="2.5" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <path d="M106 32l7 7-9 2" stroke="#e8d5b0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#i-levelup" x="110" y="40" width="40" height="40"/>
+    <path d="M114 88Q90 98 70 80" stroke="#2dd4bf" stroke-width="2" fill="none" stroke-dasharray="3 4" stroke-linecap="round"/>
+    <path d="M76 78l-7 2 3 7" stroke="#2dd4bf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- 3. 第三區先處理帶銅鑰匙的怪與火藥門，再推主線 -->
+  <symbol id="s-route3" viewBox="0 0 160 100">
+    <rect width="160" height="100" rx="10" fill="#0f2e2b"/>
+    <path d="M0 80q40-8 80-4t80-6v30H0z" fill="#1c3d2b"/>
+    <use href="#m-maskPriest" x="6" y="26" width="48" height="48"/>
+    <use href="#i-rustyKey" x="42" y="20" width="18" height="18"/>
+    <use href="#i-door" x="66" y="36" width="34" height="34"/>
+    <g stroke="#4cc38a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 84l4 4 8-9"/><path d="M76 84l4 4 8-9"/>
+    </g>
+    <path d="M106 58h26" stroke="#e8d5b0" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <path d="M128 52l7 6-7 6" stroke="#e8d5b0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ${flagPin(144, 70)}
+  </symbol>
+
+  <!-- 怪物版提醒：不先解炸彈紅旗，樹會差 2–4 級 -->
+  <symbol id="s-tree-gap" viewBox="0 0 160 100">
+    <rect width="160" height="100" rx="10" fill="#0f2e2b"/>
+    <use href="#i-tree" x="18" y="18" width="64" height="64"/>
+    <path d="M100 30v34M92 56l8 8 8-8" stroke="#e5484d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="118" y="54" font-family="Baloo 2, sans-serif" font-size="16" font-weight="600" fill="#fde2df">2–4</text>
+    <text x="118" y="70" font-family="Baloo 2, sans-serif" font-size="11" fill="#c9a8a5">Lv</text>
   </symbol>`;
 
 /* ---------- 首頁路線圖（夜晚的島嶼、紅旗路線） ---------- */
@@ -338,7 +447,7 @@ const gates = `
 export function injectSprite() {
   if (document.getElementById('icon-sprite')) return;
   const holder = document.createElement('div');
-  holder.innerHTML = `<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inline-size:0;block-size:0;overflow:hidden">${chestBase}${items}${monsters}${gates}${heroMap}</svg>`;
+  holder.innerHTML = `<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inline-size:0;block-size:0;overflow:hidden">${chestBase}${items}${monsters}${gates}${heroMap}${scenes}</svg>`;
   document.body.prepend(holder.firstElementChild);
 }
 

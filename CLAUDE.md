@@ -35,7 +35,12 @@ python -m http.server 8000
    - 署名 `© {year} 大佬群CSL製作`，`{year}` 由 `app.js` 以 `new Date().getFullYear()` 帶入（`#year`）。此文字**不翻譯**。
 4. **浮水印**：`#top` 區塊中 `h1` 右側的縮小版 `.watermark` 斜放圓形印章（`rotate: 18deg`，雙圈框線、半透明，約 3.4–4.4rem），`.hero__title-wrap` 不換行讓印章固定貼在標題旁。文字固定為「大佬群 / CSL / 製作」，**不翻譯、不可刪除**。不要改回緞帶造型。
    - 網頁 `<title>`（`meta.title`）只放站名，**不要**加「大佬群CSL製作」。
-5. **現代寫法**：原生 ES Modules（top-level await）、CSS `@layer`、原生巢狀、`color-mix()`、container queries、`:has()`、scroll-driven animation、Popover API + `@starting-style`、View Transitions API、SVG sprite（`<use>` + CSS 自訂屬性換色）、邏輯屬性、media query range syntax。不要引入框架或打包工具。
+5. **手機相容優先，現代寫法只當加分**（使用者會用 LINE 內建瀏覽器、舊版 iOS Safari 開）：
+   - **不要用** CSS 巢狀、`@layer`、`@media (width < X)` 範圍語法、JS top-level await——舊瀏覽器會整段忽略或整支程式不跑，RWD 就壞掉。media query 一律用 `max-width` / `min-width`（斷點 959 / 767 / 479px）。
+   - 核心顏色用 rgba，不依賴 `color-mix()`；排版不依賴 container queries、`:has()`。
+   - 可以當加分：Popover API（`app.js` 有 `hidden` 屬性 fallback）、`@starting-style`、scroll-driven animation、View Transitions API（都包在 `@supports` 或功能偵測裡）。
+   - 其他：原生 ES Modules、SVG sprite（`<use>` + CSS 自訂屬性換色）。不要引入框架或打包工具。
+   - 改完要在 320 / 375 / 768px 寬、9 種語言檢查沒有橫向捲動。
 6. **區塊順序**：攻略重點 → 第四區藥水 → 第五區藥水 → 隱藏旅程 → 區域門檻 → 大門與鑰匙 → 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
 7. **只有深色主題**：沒有亮色模式、沒有主題切換按鈕。
 8. **圖示一律用 SVG**（`icons.js`），不要用 emoji 或遊戲官方圖片。
@@ -47,6 +52,7 @@ python -m http.server 8000
 ## 設計方向（以 unslop skill 監督）
 
 - **方向**：夜晚叢林島嶼的藏寶路線圖。玩家用來規劃魔法王國路線：每條路要多少藥水、大門／怪物／隱藏任務給什麼。
+- **攻略重點以圖為主**：任務路線用三張 SVG 小場景（`#s-route1/2/3`），藥水路線用「圖示＋短標籤」的流程（`strategy.*s` 短標籤），完整句子收在「看說明」`<details>` 裡。不要再改回大段文字。SVG 場景裡只放數字與符號，不放文字（避免翻譯問題）。
 - **介面安靜**：背景、卡片、邊框、文字都來自 `style.css` tokens 的同一條中性色階；介面只有一個強調色 `--accent`（青綠），用在選取狀態、主要總數。
 - **色彩只留給重點**：紅旗路線（藥水格子、`.flag-mark`、`.step--flag`）與 SVG 插圖（怪物、大門、首頁路線圖 `#hero-map`）。區域只用小色點 `.zone-dot`。
 - **Signature**：紅旗記號只用在「屬於紅旗路線的步驟」，不要拿來當裝飾。
