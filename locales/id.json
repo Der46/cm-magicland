@@ -4,7 +4,6 @@
   },
   "site": {
     "short": "Magical Land",
-    "eyebrow": "Coin Master · Magical Land",
     "title": "Panduan Magical Land"
   },
   "nav": {
@@ -13,7 +12,10 @@
     "gates": "Gerbang & Kunci",
     "monsters": "Monster",
     "zone4": "Ramuan Zona 4",
-    "zone5": "Ramuan Zona 5"
+    "zone5": "Ramuan Zona 5",
+    "strategy": "Strategi",
+    "hidden": "Perjalanan tersembunyi",
+    "areas": "Ambang area"
   },
   "common": {
     "island": "Pulau {n}",
@@ -45,7 +47,7 @@
     "priority": "Prioritas",
     "mustPass": "Wajib dilewati",
     "potionNote": "Ramuan disarankan = total ramuan untuk mengalahkan monster, kira-kira HP × 2.",
-    "cyclopsFinal": "Wajib dilewati di jalur bendera merah 300K (🚩2/3)",
+    "cyclopsFinal": "Wajib dilewati di jalur bendera merah 300K (2/3)",
     "names": {
       "chief": "Kepala Suku",
       "maskPriest": "Pendeta Topeng",
@@ -84,12 +86,132 @@
     "gems": "Permata",
     "mystery": "Hadiah Misteri",
     "diamondCard": "Kartu Berlian Baru",
-    "seasonCard": "Kartu Musim Baru"
+    "seasonCard": "Kartu Musim Baru",
+    "blueKey": "Kunci Biru",
+    "potion": "Ramuan",
+    "energyChest": "Peti Energi"
   },
   "footer": {
     "disclaimer": "Info tidak resmi yang dihimpun komunitas pemain; tidak berafiliasi dengan penerbit game.\nAngka dapat berubah seiring pembaruan.",
     "contactLead": "Hubungi pengembang: ",
     "contactLink": "gabung komunitas LINE",
     "contactAfter": ", lalu tandai @CSL."
+  },
+  "strategy": {
+    "title": "Strategi",
+    "routeTitle": "Rute misi",
+    "route1Title": "Jalani bendera merah utama dulu",
+    "route1Body": "Sampai ujung Zona 3 ditambah kunci perunggu dari monster pas 5 kunci, sama dengan yang dibutuhkan pintu mesiu. Kalau pohon hampir naik level, ambil sekalian bom yang ambangnya rendah.",
+    "route2Title": "Lewati bom yang terhalang pintu atau monster",
+    "route2Body": "Bom seperti ini biasanya ambangnya tinggi. Kembali setelah pohon naik level.",
+    "route3Title": "Di Zona 3, beresi monster dan pintu mesiu dulu",
+    "route3Body": "Di dalamnya ada kunci perunggu dan bom. Ledakkan monster yang membawa kunci perunggu dan buka pintu mesiu, lalu lanjutkan rute utama.",
+    "potionTitle": "Rute ramuan",
+    "potionNote": "Pilih sesuai jumlah ramuan yang kamu dapat tiap hari",
+    "richTitle": "Ramuan banyak tiap ronde",
+    "rich1": "Tuntaskan bendera merah utama (300K)",
+    "rich2": "Kalau pohon hampir naik level, kembali cari bom ambang tinggi",
+    "rich3": "Tuntaskan misi tersembunyi (200K)",
+    "rich4": "Lawan monster tiap area (13/14), sisakan yang paling sulit",
+    "rich5": "Tunggu paket hadiah progres",
+    "rich6": "Mulai kumpulkan kunci emas dan perunggu untuk membuka pintu",
+    "rich7": "Simpan vas kecil untuk misi memanjat",
+    "poorTitle": "Ramuan sedikit tiap ronde",
+    "poor1": "Bendera merah utama",
+    "poor2": "Misi tersembunyi",
+    "poor3": "Kalau ramuan kurang, pilih satu untuk dituntaskan. Mengejar keduanya sering tidak dapat apa-apa",
+    "poor4": "Lihat tabel komunitas sesuai grupmu untuk menentukan ramuan dipakai untuk kunci atau monster, sebagai energi cadangan",
+    "tipsTitle": "Catatan",
+    "tip1": "Bom dan meriam di misi tersembunyi diselesaikan dulu",
+    "tip2": "Buka pintu kunci emas dan perunggu sesuai kebutuhan dan jumlah kunci",
+    "tip3": "Kalau ramuan kurang, timbun lebih banyak di 2 minggu terakhir, lalu tentukan cara melawan monster dan membuka pintu",
+    "legendTitle": "Ikon rute",
+    "legendFlag": "Bendera merah: rute utama dulu",
+    "legendBomb": "Bom: kembali sesuai kondisi jalan",
+    "legendKey": "Kunci perunggu: dibawa monster Zona 3, ledakkan dulu",
+    "legendTree": "Pohon: bisa naik level, ambil nanti lebih untung",
+    "legendPotion": "Ramuan: pilih rute sesuai jumlah harian",
+    "monsterTitle": "Catatan edisi monster",
+    "monsterBody": "Ambang kunci di mana-mana tinggi, jadi tidak perlu buru-buru. Bom dan bendera merah lebih penting, kalau tidak pohon akan kurang setidaknya 2–4 level.",
+    "formulaTitle": "Lima kata kunci",
+    "formula1": "Buka",
+    "formula2": "Jarah",
+    "formula3": "Naik level",
+    "formula4": "Rencana",
+    "formula5": "Lawan"
+  },
+  "hidden": {
+    "title": "Perjalanan tersembunyi",
+    "intro": "Kalau tidak menuntaskan bendera merah 300K dan memilih misi tersembunyi, kamu tetap melewati sebagian rute bendera merah. Langkah bertanda bendera merah tidak bisa dihindari.",
+    "zone4": "Zona 4",
+    "zone5": "Zona 5",
+    "zone4Note": "Ramuan untuk objek tersembunyi setelah bendera merah 70K dan bom kecil",
+    "zone5Note": "Tanpa bendera merah 300K",
+    "zoneTotal": "Ramuan untuk menuntaskan misi tersembunyi",
+    "questTotal": "Ramuan",
+    "questReward": "Hadiah misi",
+    "stepReward": "Hadiah",
+    "hiddenReward": "Hadiah tersembunyi",
+    "overlap": "Rute sama dengan {name}",
+    "area": "Area {n}",
+    "excludesMonsters": "Belum termasuk ramuan untuk monster",
+    "enemiesNote": "Ramuan lihat di Monster",
+    "tip": "Kalau ramuan terbatas, utamakan energi. Energi bisa didapat dari hadiah tersembunyi, hadiah misi, membantu naga, dan mengalahkan musuh.",
+    "crystalsNote": "Sebaiknya selesaikan salamander api dan tengkorak dulu, baru kristal",
+    "quests": {
+      "rabbits": "Selamatkan 15 kelinci",
+      "signs": "Bersihkan 9 rambu segitiga",
+      "trucks": "Bersihkan 7 truk makanan",
+      "crates": "Hancurkan 14 peti kayu",
+      "logs": "Bersihkan 5 batang tumbang",
+      "cones": "Kumpulkan 10 kerucut lalu lintas",
+      "lavaFlowers": "Tanam 8 bunga lava",
+      "bombs": "Jinakkan 20 bom",
+      "statues": "Aktifkan 3 patung kelinci",
+      "salamanders": "Usir 5 salamander api",
+      "skulls": "Hancurkan 11 tengkorak",
+      "crystals": "Kumpulkan 26 kristal",
+      "dragon": "Bantu seekor naga",
+      "enemies": "Kalahkan 14 musuh"
+    },
+    "obstacles": {
+      "rabbit": "Rintangan: kelinci",
+      "plane": "Rintangan: pesawat",
+      "wolf": "Rintangan: serigala"
+    },
+    "extra": {
+      "extraCrystal": "Kristal tambahan"
+    }
+  },
+  "areas": {
+    "title": "Ambang area",
+    "thresholdTitle": "Hadiah ambang tiap area",
+    "keyPotionTitle": "Ramuan per kunci tiap area",
+    "keyPotionNote": "Ambang kunci yang tersisa di tiap tempat setelah bendera merah 300K dan bom ambang rendah. Untuk kunci di edisi monster, lihat Monster.",
+    "zone": "Area",
+    "place": "Lokasi",
+    "keys": "Kunci",
+    "potion": "Ramuan",
+    "reward": "Hadiah",
+    "places": {
+      "bomb": "Bom",
+      "thunderZone": "Area koin petir",
+      "seasonAlbum": "Area album musim",
+      "cannonZone": "Area meriam",
+      "jokerZone": "Area joker",
+      "purpleChestZone": "Area peti ungu",
+      "energyGoldKey": "Area peti energi + kunci emas ×1",
+      "mysteryEnergy": "Area energi misteri"
+    },
+    "spots": {
+      "octopus": "Gurita",
+      "lizard": "Kadal hijau",
+      "obstacleLizard": "Rintangan + kadal hijau",
+      "octopusLizard": "Gurita + kadal hijau",
+      "trapLion": "Guci jebakan + singa",
+      "fencePig": "Pagar + pelatih babi",
+      "blackCart": "Gerobak batu hitam",
+      "woodFence": "Pagar kayu"
+    }
   }
 }

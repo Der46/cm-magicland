@@ -4,7 +4,6 @@
   },
   "site": {
     "short": "매지컬 랜드",
-    "eyebrow": "Coin Master · Magical Land",
     "title": "매지컬 랜드 공략 가이드"
   },
   "nav": {
@@ -13,7 +12,10 @@
     "gates": "관문과 열쇠",
     "monsters": "몬스터",
     "zone4": "4구역 물약",
-    "zone5": "5구역 물약"
+    "zone5": "5구역 물약",
+    "strategy": "공략 요점",
+    "hidden": "숨겨진 여정",
+    "areas": "구역 조건"
   },
   "common": {
     "island": "섬 {n}",
@@ -45,7 +47,7 @@
     "priority": "우선 처치",
     "mustPass": "필수 경로",
     "potionNote": "권장 물약 = 해당 몬스터 처치에 필요한 총 물약량으로, 대략 HP × 2입니다.",
-    "cyclopsFinal": "빨간 깃발 300K(🚩2/3) 경로의 필수 관문",
+    "cyclopsFinal": "빨간 깃발 300K(2/3) 경로의 필수 관문",
     "names": {
       "chief": "부족 족장",
       "maskPriest": "가면 사제",
@@ -84,12 +86,132 @@
     "gems": "보석",
     "mystery": "미스터리 보상",
     "diamondCard": "새 다이아몬드 카드",
-    "seasonCard": "새 시즌 카드"
+    "seasonCard": "새 시즌 카드",
+    "blueKey": "파란 열쇠",
+    "potion": "물약",
+    "energyChest": "에너지 상자"
   },
   "footer": {
     "disclaimer": "플레이어 커뮤니티가 정리한 비공식 정보이며 게임사와 무관합니다.\n수치는 업데이트에 따라 달라질 수 있습니다.",
     "contactLead": "개발자 문의: ",
     "contactLink": "LINE 커뮤니티에 참여",
     "contactAfter": "한 뒤 @CSL을 태그해 주세요."
+  },
+  "strategy": {
+    "title": "공략 요점",
+    "routeTitle": "퀘스트 경로",
+    "route1Title": "메인 빨간 깃발부터",
+    "route1Body": "3구역 끝까지 가면서 몬스터의 청동 열쇠를 더하면 딱 5개, 화약 문도 딱 5개가 필요합니다. 나무가 곧 레벨업할 때는 조건이 낮은 폭탄도 함께 주우세요.",
+    "route2Title": "문이나 몬스터에 막힌 폭탄은 건너뛰기",
+    "route2Body": "이런 폭탄은 보통 조건이 높으니 나무가 레벨업한 뒤 다시 가져옵니다.",
+    "route3Title": "3구역은 몬스터와 화약 문부터",
+    "route3Body": "청동 열쇠와 폭탄이 들어 있습니다. 청동 열쇠를 가진 몬스터를 먼저 터뜨리고 화약 문을 연 뒤 메인 경로를 이어 갑니다.",
+    "potionTitle": "물약 경로",
+    "potionNote": "매일 받는 물약 양에 따라 결정",
+    "richTitle": "판마다 물약이 많을 때",
+    "rich1": "메인 빨간 깃발 클리어(300K)",
+    "rich2": "나무 레벨업이 가까우면 조건 높은 폭탄을 찾으러 돌아가기",
+    "rich3": "숨겨진 퀘스트 클리어(200K)",
+    "rich4": "구역 몬스터(13/14)를 잡되 가장 어려운 한 마리는 남기기",
+    "rich5": "진행도 선물 기다리기",
+    "rich6": "각지의 금·청동 열쇠를 모아 문 열기",
+    "rich7": "작은 꽃병은 등반 퀘스트용으로 남기기",
+    "poorTitle": "판마다 물약이 적을 때",
+    "poor1": "메인 빨간 깃발",
+    "poor2": "숨겨진 퀘스트",
+    "poor3": "물약이 부족하면 하나만 골라 클리어. 둘 다 노리면 둘 다 놓치기 쉬움",
+    "poor4": "그룹에 맞게 커뮤니티 표를 보고 물약을 열쇠와 몬스터 중 어디에 쓸지 정해 예비 에너지로 쓰기",
+    "tipsTitle": "참고",
+    "tip1": "숨겨진 퀘스트의 폭탄과 대포는 먼저 풀기",
+    "tip2": "금·청동 열쇠 문은 필요와 개수에 맞춰 열기",
+    "tip3": "물약이 부족하면 마지막 2주 동안 많이 모아 둔 뒤 몬스터와 문을 정하기",
+    "legendTitle": "경로 표시",
+    "legendFlag": "빨간 깃발: 메인 우선",
+    "legendBomb": "폭탄: 길 상황에 따라 돌아가서 줍기",
+    "legendKey": "청동 열쇠: 3구역 몬스터가 지님, 먼저 터뜨리기",
+    "legendTree": "나무: 레벨업할 수 있으니 나중에 줍는 게 이득",
+    "legendPotion": "물약: 매일 받는 양으로 경로 선택",
+    "monsterTitle": "몬스터판 참고",
+    "monsterBody": "각지의 열쇠 조건이 모두 높으니 서두를 필요 없습니다. 폭탄과 빨간 깃발을 먼저 푸는 게 중요하고, 그러지 않으면 나무가 최소 2~4레벨 부족해집니다.",
+    "formulaTitle": "공략 다섯 글자",
+    "formula1": "문",
+    "formula2": "보물",
+    "formula3": "레벨업",
+    "formula4": "계획",
+    "formula5": "사냥"
+  },
+  "hidden": {
+    "title": "숨겨진 여정",
+    "intro": "빨간 깃발 300K를 풀지 않고 숨겨진 퀘스트를 할 때도 빨간 깃발 일부는 지나가야 합니다. 빨간 깃발이 붙은 단계는 피할 수 없습니다.",
+    "zone4": "4구역",
+    "zone5": "5구역",
+    "zone4Note": "빨간 깃발 70K와 작은 폭탄 이후 숨겨진 물건에 필요한 물약",
+    "zone5Note": "빨간 깃발 300K를 풀지 않을 때",
+    "zoneTotal": "숨겨진 퀘스트 완료에 필요한 물약",
+    "questTotal": "물약",
+    "questReward": "퀘스트 보상",
+    "stepReward": "보상",
+    "hiddenReward": "숨겨진 보상",
+    "overlap": "{name}와 경로 겹침",
+    "area": "{n}구역",
+    "excludesMonsters": "몬스터용 물약 제외",
+    "enemiesNote": "물약은 몬스터 도감 참고",
+    "tip": "물약이 한정되어 있으면 에너지부터 챙기세요. 에너지는 숨겨진 보상, 퀘스트 보상, 용 돕기, 적 처치 등으로 얻을 수 있습니다.",
+    "crystalsNote": "불도마뱀과 해골을 먼저 진행한 뒤 수정을 모으기를 추천",
+    "quests": {
+      "rabbits": "토끼 15마리 구출",
+      "signs": "삼각 경고판 9개 치우기",
+      "trucks": "푸드트럭 7대 치우기",
+      "crates": "나무 상자 14개 부수기",
+      "logs": "쓰러진 나무 5그루 치우기",
+      "cones": "교통 콘 10개 모으기",
+      "lavaFlowers": "용암 꽃 8송이 키우기",
+      "bombs": "폭탄 20개 해체",
+      "statues": "토끼 조각상 3개 작동",
+      "salamanders": "불도마뱀 5마리 쫓아내기",
+      "skulls": "해골 11개 부수기",
+      "crystals": "수정 26개 모으기",
+      "dragon": "용 한 마리 돕기",
+      "enemies": "적 14마리 처치"
+    },
+    "obstacles": {
+      "rabbit": "장애물: 토끼",
+      "plane": "장애물: 비행기",
+      "wolf": "장애물: 늑대"
+    },
+    "extra": {
+      "extraCrystal": "남는 수정"
+    }
+  },
+  "areas": {
+    "title": "구역 조건",
+    "thresholdTitle": "구역별 조건 보상",
+    "keyPotionTitle": "구역별 열쇠에 필요한 물약",
+    "keyPotionNote": "빨간 깃발 300K를 끝내고 조건 낮은 폭탄을 주운 뒤 각지에 남는 열쇠 조건입니다. 몬스터판 열쇠는 몬스터 도감을 보세요.",
+    "zone": "구역",
+    "place": "장소",
+    "keys": "필요한 열쇠",
+    "potion": "물약",
+    "reward": "보상",
+    "places": {
+      "bomb": "폭탄",
+      "thunderZone": "천둥 코인 구역",
+      "seasonAlbum": "시즌 앨범 구역",
+      "cannonZone": "대포 구역",
+      "jokerZone": "조커 구역",
+      "purpleChestZone": "보라 상자 구역",
+      "energyGoldKey": "에너지 상자 + 황금 열쇠 ×1 구역",
+      "mysteryEnergy": "미스터리 에너지 구역"
+    },
+    "spots": {
+      "octopus": "문어",
+      "lizard": "초록 도마뱀",
+      "obstacleLizard": "장애물 + 초록 도마뱀",
+      "octopusLizard": "문어 + 초록 도마뱀",
+      "trapLion": "함정 항아리 + 사자",
+      "fencePig": "울타리 + 돼지 코치",
+      "blackCart": "검은 돌 수레",
+      "woodFence": "나무 울타리"
+    }
   }
 }

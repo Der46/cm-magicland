@@ -4,7 +4,6 @@
   },
   "site": {
     "short": "魔法王國",
-    "eyebrow": "Coin Master · 魔法王國",
     "title": "魔法王國攻略資訊站"
   },
   "nav": {
@@ -13,7 +12,10 @@
     "gates": "大門與鑰匙",
     "monsters": "怪物圖鑑",
     "zone4": "第四區藥水",
-    "zone5": "第五區藥水"
+    "zone5": "第五區藥水",
+    "strategy": "攻略重點",
+    "hidden": "隱藏旅程",
+    "areas": "區域門檻"
   },
   "common": {
     "island": "島嶼 {n}",
@@ -45,7 +47,7 @@
     "priority": "優先拿下",
     "mustPass": "必經之路",
     "potionNote": "建議藥水量為通過該怪物所需的總藥水量，估算約等於血量 × 2。",
-    "cyclopsFinal": "紅旗 300K（🚩2/3）的必經之路",
+    "cyclopsFinal": "紅旗 300K（2/3）的必經之路",
     "names": {
       "chief": "部落酋長",
       "maskPriest": "獵面祭司",
@@ -84,12 +86,132 @@
     "gems": "寶石",
     "mystery": "神秘獎勵",
     "diamondCard": "新鑽石卡",
-    "seasonCard": "新季節卡"
+    "seasonCard": "新季節卡",
+    "blueKey": "藍色鑰匙",
+    "potion": "藥水",
+    "energyChest": "能量寶箱"
   },
   "footer": {
     "disclaimer": "本站為玩家社群整理的非官方資訊，與遊戲官方無關；\n數值可能隨版本更新而變動。",
     "contactLead": "聯絡網頁開發者：",
     "contactLink": "加入 LINE 社群",
     "contactAfter": "，加入後請標記 @CSL"
+  },
+  "strategy": {
+    "title": "攻略重點",
+    "routeTitle": "任務路線",
+    "route1Title": "先走主線紅旗",
+    "route1Body": "走到第三區盡頭，加上怪物給的銅鑰匙剛好 5 把，火藥門也剛好要 5 把。樹快升級時，可以順手撿門檻較低的炸彈。",
+    "route2Title": "炸彈被門或怪擋住就先跳過",
+    "route2Body": "這類炸彈通常門檻較高，等樹升級後再回頭拿。",
+    "route3Title": "第三區先處理怪物與火藥門",
+    "route3Body": "裡面有銅鑰匙和炸彈。有銅鑰匙的怪先炸、火藥門先開，處理完再繼續推進主線。",
+    "potionTitle": "藥水路線",
+    "potionNote": "依自己每天拿到的藥水量決定",
+    "richTitle": "每場藥水拿得多",
+    "rich1": "主線紅旗破關（300K）",
+    "rich2": "樹差一點升級時，回頭找高門檻炸彈",
+    "rich3": "隱藏任務破關（200K）",
+    "rich4": "打各區域怪物（13/14），最難的一隻留著不打",
+    "rich5": "等進度禮包",
+    "rich6": "開始撿各地金、銅鑰匙開門",
+    "rich7": "留下小花瓶解攀登任務",
+    "poorTitle": "每場藥水拿不多",
+    "poor1": "主線紅旗",
+    "poor2": "隱藏任務",
+    "poor3": "藥水不夠就只選一個破關，兩邊一起追容易都拿不到",
+    "poor4": "依組別需求參考社群表格，決定藥水要用在鑰匙還是怪物，當作備用能量",
+    "tipsTitle": "提醒",
+    "tip1": "隱藏任務裡的炸彈、砲台要先解",
+    "tip2": "金、銅鑰匙依自己的需求和數量再開",
+    "tip3": "藥水不夠的話，最後兩週多囤藥水，再依藥水量決定怎麼打怪、開門",
+    "legendTitle": "路線圖示",
+    "legendFlag": "紅旗：主線優先",
+    "legendBomb": "炸彈：視路況回頭拿",
+    "legendKey": "銅鑰匙：第三區怪物身上有，先炸開",
+    "legendTree": "樹：有機會升級，之後再撿更划算",
+    "legendPotion": "藥水：依每天拿到的量選路線",
+    "monsterTitle": "打怪版提醒",
+    "monsterBody": "各地的鑰匙門檻都很高，不用急著拿。先解炸彈和紅旗比較重要，不然樹至少會差 2–4 級。",
+    "formulaTitle": "攻略五字訣",
+    "formula1": "開門",
+    "formula2": "撿寶",
+    "formula3": "升級",
+    "formula4": "規劃",
+    "formula5": "打怪"
+  },
+  "hidden": {
+    "title": "隱藏旅程",
+    "intro": "不解紅旗 300K、改破隱藏任務時，還是要走部分紅旗。標著紅旗的步驟是必經之路。",
+    "zone4": "第四區",
+    "zone5": "第五區",
+    "zone4Note": "走完 70K 紅旗和小型炸彈之後，隱藏物需要的藥水",
+    "zone5Note": "不解紅旗 300K",
+    "zoneTotal": "走完隱藏任務共需藥水",
+    "questTotal": "藥水",
+    "questReward": "任務獎勵",
+    "stepReward": "獎勵",
+    "hiddenReward": "隱藏獎勵",
+    "overlap": "與{name}的路線重疊",
+    "area": "區域{n}",
+    "excludesMonsters": "不含打怪的藥水",
+    "enemiesNote": "藥水見怪物圖鑑",
+    "tip": "藥水有限時先以拿能量為主。能量可以從隱藏獎勵、任務獎勵、幫助龍、擊敗敵人等途徑取得。",
+    "crystalsNote": "建議依序先走火蜥蜴、骷髏，再收水晶",
+    "quests": {
+      "rabbits": "解救 15 隻兔子",
+      "signs": "清除 9 個三角警示牌",
+      "trucks": "清除 7 輛餐車",
+      "crates": "打破 14 個木箱",
+      "logs": "清除 5 根倒木",
+      "cones": "收集 10 個交通錐",
+      "lavaFlowers": "培育 8 朵熔岩花",
+      "bombs": "拆除 20 個炸彈",
+      "statues": "啟動 3 座兔子雕像",
+      "salamanders": "驅逐 5 隻火蜥蜴",
+      "skulls": "粉碎 11 具骷髏",
+      "crystals": "收集 26 個水晶",
+      "dragon": "幫助一隻龍",
+      "enemies": "擊敗 14 隻敵人"
+    },
+    "obstacles": {
+      "rabbit": "障礙物：兔子",
+      "plane": "障礙物：飛機",
+      "wolf": "障礙物：狼"
+    },
+    "extra": {
+      "extraCrystal": "多出的水晶"
+    }
+  },
+  "areas": {
+    "title": "區域門檻",
+    "thresholdTitle": "各區域門檻獎勵",
+    "keyPotionTitle": "各區域鑰匙所需藥水",
+    "keyPotionNote": "走完 300K 紅旗並撿完低門檻炸彈後，各地剩下的鑰匙門檻。打怪版裡的鑰匙請看怪物圖鑑。",
+    "zone": "區域",
+    "place": "地點",
+    "keys": "所需鑰匙",
+    "potion": "所需藥水",
+    "reward": "獎勵",
+    "places": {
+      "bomb": "炸彈",
+      "thunderZone": "雷幣區",
+      "seasonAlbum": "賽季卡冊區",
+      "cannonZone": "砲台區",
+      "jokerZone": "鬼牌區",
+      "purpleChestZone": "紫寶箱區",
+      "energyGoldKey": "能量箱＋金鑰匙 ×1 區",
+      "mysteryEnergy": "神秘能量區"
+    },
+    "spots": {
+      "octopus": "章魚",
+      "lizard": "綠蜥蜴",
+      "obstacleLizard": "障礙物＋綠蜥蜴",
+      "octopusLizard": "章魚＋綠蜥蜴",
+      "trapLion": "陷阱罐＋獅子",
+      "fencePig": "柵欄＋豬教練",
+      "blackCart": "黑石車",
+      "woodFence": "木柵欄"
+    }
   }
 }

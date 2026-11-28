@@ -141,6 +141,65 @@ const items = `
   <symbol id="i-flag" viewBox="0 0 32 32">
     <path d="M8 3v26" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
     <path d="M9 4h16l-4 6 4 6H9z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="i-blueKey" viewBox="0 0 32 32">
+    <circle cx="10" cy="10" r="6.5" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+    <path d="M14.5 14.5L27 27M21 21l3-3M24.5 24.5l3-3" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="10" cy="10" r="2.2" fill="#bae6fd"/>
+  </symbol>
+
+  <symbol id="i-tree" viewBox="0 0 32 32">
+    <rect x="14" y="20" width="4" height="9" rx="1" fill="#92400e"/>
+    <circle cx="16" cy="12" r="8" fill="#16a34a"/>
+    <circle cx="10.5" cy="16" r="5.5" fill="#15803d"/><circle cx="21.5" cy="16" r="5.5" fill="#15803d"/>
+    <circle cx="13" cy="9.5" r="2.4" fill="#4ade80" fill-opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-potion" viewBox="0 0 32 32">
+    <rect x="13" y="2.5" width="6" height="4.5" rx="1" fill="#a0612b"/>
+    <path d="M13.5 7h5v4.6a9.5 9.5 0 1 1-5 0z" fill="#ede9fe" fill-opacity=".3" stroke="#ddd6fe" stroke-width="1.2"/>
+    <path d="M7 20.5a9 9 0 0 0 18 0z" fill="#8b5cf6"/>
+    <circle cx="12.5" cy="17" r="1.6" fill="#fff" fill-opacity=".6"/>
+  </symbol>
+
+  ${chest('energyChest', '#15803d', '#f2c14e', `<path d="M17 13l-3 5h2.5l-1 4 3.5-5.5H16.5z" fill="#ffe14d"/>`)}
+
+  <!-- 介面用線條圖示（跟著文字顏色） -->
+  <symbol id="u-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+  </symbol>`;
+
+/* ---------- 首頁路線圖（夜晚的島嶼、紅旗路線） ---------- */
+const heroMap = `
+  <symbol id="hero-map" viewBox="0 0 560 400">
+    <rect width="560" height="400" rx="20" fill="#0b2426"/>
+    <path d="M40 70q50 4 80-6M380 360q60-6 120 2M440 60q40-4 80 4" stroke="#1d4a4c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M70 330q-40-60 10-130 30-50 20-90 40-50 120-40 70 0 120-30 80-30 140 20 50 40 30 110 40 60-10 130-60 70-190 60-150-10-230-30z" fill="#1c3d2b" stroke="#3b5a3a" stroke-width="3"/>
+    <g fill="#163222">
+      <circle cx="130" cy="150" r="22"/><circle cx="155" cy="135" r="18"/><circle cx="250" cy="110" r="20"/>
+      <circle cx="420" cy="140" r="24"/><circle cx="445" cy="160" r="18"/><circle cx="160" cy="300" r="20"/>
+      <circle cx="300" cy="320" r="22"/><circle cx="330" cy="305" r="16"/>
+    </g>
+    <path d="M430 250q40 10 50 50-30 20-70 0 0-30 20-50z" fill="#3a1d14"/>
+    <path d="M440 268q20 6 26 26-16 8-36 0 0-16 10-26z" fill="#ea580c" fill-opacity=".85"/>
+    <path d="M110 320C150 270 120 230 180 215S270 240 300 200 330 140 390 150 470 200 450 250"
+      stroke="#e8d5b0" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 12"/>
+    <g>
+      <path d="M180 215v-30" stroke="#d6c4a0" stroke-width="3"/><path d="M181 186h22l-6 8 6 8h-22z" fill="#ef4444"/>
+      <path d="M300 200v-30" stroke="#d6c4a0" stroke-width="3"/><path d="M301 171h22l-6 8 6 8h-22z" fill="#ef4444"/>
+      <path d="M390 150v-30" stroke="#d6c4a0" stroke-width="3"/><path d="M391 121h22l-6 8 6 8h-22z" fill="#ef4444"/>
+      <path d="M450 250v-30" stroke="#d6c4a0" stroke-width="3"/><path d="M451 221h22l-6 8 6 8h-22z" fill="#ef4444"/>
+    </g>
+    <g font-family="Baloo 2, sans-serif" font-size="15" font-weight="600" fill="#0b2426" text-anchor="middle">
+      <circle cx="110" cy="320" r="12" fill="#e8d5b0"/><text x="110" y="325">2</text>
+      <circle cx="180" cy="215" r="12" fill="#e8d5b0"/><text x="180" y="220">3</text>
+      <circle cx="300" cy="200" r="12" fill="#e8d5b0"/><text x="300" y="205">4</text>
+      <circle cx="450" cy="250" r="12" fill="#e8d5b0"/><text x="450" y="255">5</text>
+    </g>
+    <use href="#g-waterfall" x="350" y="160" width="60" height="48"/>
+    <use href="#i-castle" x="250" y="40" width="56" height="56"/>
+    <circle cx="500" cy="60" r="12" fill="#fde68a" fill-opacity=".85"/>
   </symbol>`;
 
 /* ---------- 怪物（64×64，原創 Q 版造型） ---------- */
@@ -279,7 +338,7 @@ const gates = `
 export function injectSprite() {
   if (document.getElementById('icon-sprite')) return;
   const holder = document.createElement('div');
-  holder.innerHTML = `<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inline-size:0;block-size:0;overflow:hidden">${chestBase}${items}${monsters}${gates}</svg>`;
+  holder.innerHTML = `<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inline-size:0;block-size:0;overflow:hidden">${chestBase}${items}${monsters}${gates}${heroMap}</svg>`;
   document.body.prepend(holder.firstElementChild);
 }
 

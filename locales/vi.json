@@ -4,7 +4,6 @@
   },
   "site": {
     "short": "Vương quốc Phép thuật",
-    "eyebrow": "Coin Master · Magical Land",
     "title": "Cẩm nang Vương quốc Phép thuật"
   },
   "nav": {
@@ -13,7 +12,10 @@
     "gates": "Cổng & Chìa khóa",
     "monsters": "Quái vật",
     "zone4": "Thuốc Khu 4",
-    "zone5": "Thuốc Khu 5"
+    "zone5": "Thuốc Khu 5",
+    "strategy": "Chiến thuật",
+    "hidden": "Hành trình ẩn",
+    "areas": "Ngưỡng khu"
   },
   "common": {
     "island": "Đảo {n}",
@@ -45,7 +47,7 @@
     "priority": "Ưu tiên hạ",
     "mustPass": "Bắt buộc qua",
     "potionNote": "Thuốc đề xuất = tổng thuốc cần để hạ quái, ước tính khoảng Máu × 2.",
-    "cyclopsFinal": "Bắt buộc đi qua trên lộ trình cờ đỏ 300K (🚩2/3)",
+    "cyclopsFinal": "Bắt buộc đi qua trên lộ trình cờ đỏ 300K (2/3)",
     "names": {
       "chief": "Tù trưởng Bộ lạc",
       "maskPriest": "Tư tế Mặt nạ",
@@ -84,12 +86,132 @@
     "gems": "Đá quý",
     "mystery": "Quà bí ẩn",
     "diamondCard": "Thẻ Kim cương mới",
-    "seasonCard": "Thẻ Mùa mới"
+    "seasonCard": "Thẻ Mùa mới",
+    "blueKey": "Chìa xanh",
+    "potion": "Thuốc",
+    "energyChest": "Rương năng lượng"
   },
   "footer": {
     "disclaimer": "Thông tin không chính thức do cộng đồng người chơi tổng hợp, không liên quan nhà phát hành.\nSố liệu có thể thay đổi theo bản cập nhật.",
     "contactLead": "Liên hệ nhà phát triển: ",
     "contactLink": "tham gia cộng đồng LINE",
     "contactAfter": ", sau đó tag @CSL."
+  },
+  "strategy": {
+    "title": "Chiến thuật",
+    "routeTitle": "Lộ trình nhiệm vụ",
+    "route1Title": "Đi cờ đỏ tuyến chính trước",
+    "route1Body": "Đi hết Khu 3 cộng chìa đồng từ quái là vừa đủ 5 chìa, đúng số cửa thuốc súng cần. Khi cây sắp lên cấp, nhặt luôn bom có ngưỡng thấp.",
+    "route2Title": "Bỏ qua bom bị cửa hoặc quái chặn",
+    "route2Body": "Loại bom này thường có ngưỡng cao, đợi cây lên cấp rồi quay lại lấy.",
+    "route3Title": "Ở Khu 3, xử lý quái và cửa thuốc súng trước",
+    "route3Body": "Bên trong có chìa đồng và bom. Nổ quái có chìa đồng và mở cửa thuốc súng trước, rồi tiếp tục tuyến chính.",
+    "potionTitle": "Lộ trình thuốc",
+    "potionNote": "Chọn theo lượng thuốc nhận được mỗi ngày",
+    "richTitle": "Mỗi trận nhận nhiều thuốc",
+    "rich1": "Phá cờ đỏ tuyến chính (300K)",
+    "rich2": "Cây gần lên cấp thì quay lại tìm bom ngưỡng cao",
+    "rich3": "Phá nhiệm vụ ẩn (200K)",
+    "rich4": "Đánh quái các khu (13/14), chừa con khó nhất",
+    "rich5": "Chờ gói quà tiến độ",
+    "rich6": "Bắt đầu nhặt chìa vàng, chìa đồng để mở cửa",
+    "rich7": "Giữ bình hoa nhỏ cho nhiệm vụ leo",
+    "poorTitle": "Mỗi trận nhận ít thuốc",
+    "poor1": "Cờ đỏ tuyến chính",
+    "poor2": "Nhiệm vụ ẩn",
+    "poor3": "Thiếu thuốc thì chỉ chọn một để phá, theo cả hai dễ không được gì",
+    "poor4": "Xem bảng của cộng đồng theo nhóm của bạn để quyết định dùng thuốc cho chìa hay quái, làm năng lượng dự phòng",
+    "tipsTitle": "Lưu ý",
+    "tip1": "Bom và đại bác trong nhiệm vụ ẩn nên giải trước",
+    "tip2": "Mở cửa chìa vàng, chìa đồng theo nhu cầu và số chìa",
+    "tip3": "Thiếu thuốc thì tích thêm trong 2 tuần cuối, rồi quyết định đánh quái, mở cửa thế nào",
+    "legendTitle": "Ký hiệu lộ trình",
+    "legendFlag": "Cờ đỏ: ưu tiên tuyến chính",
+    "legendBomb": "Bom: tùy đường mà quay lại lấy",
+    "legendKey": "Chìa đồng: quái Khu 3 giữ, nổ trước",
+    "legendTree": "Cây: có thể lên cấp, nhặt sau lợi hơn",
+    "legendPotion": "Thuốc: chọn đường theo lượng mỗi ngày",
+    "monsterTitle": "Lưu ý bản đánh quái",
+    "monsterBody": "Ngưỡng chìa ở mọi nơi đều cao, không cần vội. Giải bom và cờ đỏ quan trọng hơn, nếu không cây sẽ thiếu ít nhất 2–4 cấp.",
+    "formulaTitle": "Năm chữ bí quyết",
+    "formula1": "Mở cửa",
+    "formula2": "Nhặt báu",
+    "formula3": "Lên cấp",
+    "formula4": "Lên kế hoạch",
+    "formula5": "Đánh quái"
+  },
+  "hidden": {
+    "title": "Hành trình ẩn",
+    "intro": "Nếu không phá cờ đỏ 300K mà làm nhiệm vụ ẩn, bạn vẫn phải đi một phần cờ đỏ. Các bước có cờ đỏ là bắt buộc.",
+    "zone4": "Khu 4",
+    "zone5": "Khu 5",
+    "zone4Note": "Thuốc cho vật ẩn sau khi xong cờ đỏ 70K và bom nhỏ",
+    "zone5Note": "Không phá cờ đỏ 300K",
+    "zoneTotal": "Tổng thuốc để xong nhiệm vụ ẩn",
+    "questTotal": "Thuốc",
+    "questReward": "Thưởng nhiệm vụ",
+    "stepReward": "Thưởng",
+    "hiddenReward": "Thưởng ẩn",
+    "overlap": "Trùng đường với {name}",
+    "area": "Khu {n}",
+    "excludesMonsters": "Chưa gồm thuốc đánh quái",
+    "enemiesNote": "Thuốc xem ở mục Quái vật",
+    "tip": "Thuốc có hạn thì ưu tiên lấy năng lượng. Năng lượng có từ thưởng ẩn, thưởng nhiệm vụ, giúp rồng và đánh bại kẻ địch.",
+    "crystalsNote": "Nên đi kỳ nhông lửa, đầu lâu trước rồi mới nhặt pha lê",
+    "quests": {
+      "rabbits": "Giải cứu 15 con thỏ",
+      "signs": "Dọn 9 biển cảnh báo",
+      "trucks": "Dọn 7 xe đồ ăn",
+      "crates": "Phá 14 thùng gỗ",
+      "logs": "Dọn 5 khúc gỗ đổ",
+      "cones": "Nhặt 10 cọc giao thông",
+      "lavaFlowers": "Trồng 8 hoa dung nham",
+      "bombs": "Gỡ 20 quả bom",
+      "statues": "Kích hoạt 3 tượng thỏ",
+      "salamanders": "Đuổi 5 kỳ nhông lửa",
+      "skulls": "Đập 11 đầu lâu",
+      "crystals": "Nhặt 26 pha lê",
+      "dragon": "Giúp một con rồng",
+      "enemies": "Đánh bại 14 kẻ địch"
+    },
+    "obstacles": {
+      "rabbit": "Chướng ngại: thỏ",
+      "plane": "Chướng ngại: máy bay",
+      "wolf": "Chướng ngại: sói"
+    },
+    "extra": {
+      "extraCrystal": "Pha lê dư"
+    }
+  },
+  "areas": {
+    "title": "Ngưỡng khu",
+    "thresholdTitle": "Thưởng ngưỡng từng khu",
+    "keyPotionTitle": "Thuốc cần cho chìa từng khu",
+    "keyPotionNote": "Ngưỡng chìa còn lại ở mỗi nơi sau khi xong cờ đỏ 300K và bom ngưỡng thấp. Chìa trong bản đánh quái xem ở mục Quái vật.",
+    "zone": "Khu",
+    "place": "Địa điểm",
+    "keys": "Chìa cần",
+    "potion": "Thuốc",
+    "reward": "Thưởng",
+    "places": {
+      "bomb": "Bom",
+      "thunderZone": "Khu xu sấm",
+      "seasonAlbum": "Khu album mùa",
+      "cannonZone": "Khu đại bác",
+      "jokerZone": "Khu thẻ Joker",
+      "purpleChestZone": "Khu rương tím",
+      "energyGoldKey": "Khu rương năng lượng + chìa vàng ×1",
+      "mysteryEnergy": "Khu năng lượng bí ẩn"
+    },
+    "spots": {
+      "octopus": "Bạch tuộc",
+      "lizard": "Thằn lằn xanh",
+      "obstacleLizard": "Chướng ngại + thằn lằn xanh",
+      "octopusLizard": "Bạch tuộc + thằn lằn xanh",
+      "trapLion": "Hũ bẫy + sư tử",
+      "fencePig": "Hàng rào + heo huấn luyện",
+      "blackCart": "Xe đá đen",
+      "woodFence": "Hàng rào gỗ"
+    }
   }
 }

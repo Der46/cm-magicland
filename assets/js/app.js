@@ -1,5 +1,8 @@
 // 魔法王國資訊站 — 主程式（原生 ES Modules，無需建置）
-import { GATES, MONSTERS, POTIONS, LANGUAGES } from './data.js';
+import {
+  GATES, MONSTERS, POTIONS, LANGUAGES,
+  STRATEGY, HIDDEN_QUESTS, AREA_THRESHOLDS, KEY_POTIONS,
+} from './data.js';
 import { t, detectLanguage, setLanguage, getLanguage } from './i18n.js';
 import { injectSprite, icon } from './icons.js';
 
@@ -21,9 +24,12 @@ export function fmtGame(n) {
 }
 const fmtFull = (n) => new Intl.NumberFormat(getLanguage()).format(n);
 
+/** 數字：顯示遊戲單位，滑過顯示完整數字 */
+const figure = (n, cls = '') => `<span class="num ${cls}" title="${esc(fmtFull(n))}">${fmtGame(n)}</span>`;
+
 /* ---------- 道具 ---------- */
 
-function itemHtml({ id, qty, amount, note, isNew }) {
+function itemHtml({ id, qty, amount, note }) {
   let text = t(`items.${id}`);
   if (amount != null) text += ` ${fmtGame(amount)}`;
   if (note) text += ` (${note})`;
@@ -31,62 +37,273 @@ function itemHtml({ id, qty, amount, note, isNew }) {
     ${icon(`i-${id}`, 'ico item__icon')}
     <span class="item__name">${esc(text)}</span>
     ${qty ? `<span class="item__qty">×${qty}</span>` : ''}
-    ${isNew ? `<span class="tag tag--new">${esc(t('common.new'))}</span>` : ''}
   </li>`;
 }
 const itemList = (items) => `<ul class="items" role="list">${items.map(itemHtml).join('')}</ul>`;
 
+/** 紅旗記號（本站的 signature：只用在紅旗路線的步驟） */
+const flagMark = (label) => `<span class="flag-mark">${icon('i-flag', 'ico ico--sm')}${esc(label)}</span>`;
+
+/* ---------- 分頁（第四區／第五區藥水、隱藏旅程共用） ---------- */
+
+const tabs = {
+  'potion-zone4': { idx: 0, count: () => POTIONS.zone4.length, render: () => renderPotions('zone4') },
+  'potion-zone5': { idx: 0, count: () => POTIONS.zone5.length, render: () => renderPotions('zone5') },
+  hidden: { idx: 0, count: () => 2, render: () => renderHidden() },
+};
+
+function tabList(group, labels, label) {
+  const { idx } = tabs[group];
+  return `<div class="tabs" role="tablist" aria-label="${esc(label)}">
+    ${labels
+      .map(
+        (text, i) => `<button type="button" role="tab" class="tab" id="${group}-tab-${i}"
+          aria-selected="${i === idx}" aria-controls="${group}-panel" tabindex="${i === idx ? 0 : -1}"
+          data-group="${group}" data-idx="${i}">${esc(text)}</button>`,
+      )
+      .join('')}
+  </div>`;
+}
+
+function selectTab(group, idx) {
+  tabs[group].idx = idx;
+  tabs[group].render();
+  $(`#${group}-tab-${idx}`)?.focus();
+}
+
+/* ---------- 攻略重點 ---------- */
+
+function renderStrategy() {
+  const s = (k) => esc(t(`strategy.${k}`));
+  const list = (keys) => `<ul class="bullets" role="list">${keys.map((k) => `<li>${s(k)}</li>`).join('')}</ul>`;
+
+  $('#strategy-body').innerHTML = `
+    <div class="strategy-grid">
+      <article class="card strategy-route">
+        <h3>${s('routeTitle')}</h3>
+        <ol class="route-steps" role="list">
+          ${STRATEGY.route
+            .map(
+              (k, i) => `<li>
+                <span class="route-steps__no">${i + 1}</span>
+                <div><h4>${s(`${k}Title`)}</h4><p>${s(`${k}Body`)}</p></div>
+              </li>`,
+            )
+            .join('')}
+        </ol>
+      </article>
+
+      <aside class="card strategy-legend">
+        <h3>${s('legendTitle')}</h3>
+        <ul class="legend" role="list">
+          ${STRATEGY.legend.map((l) => `<li>${icon(l.icon, 'ico')}<span>${s(l.key)}</span></li>`).join('')}
+        </ul>
+      </aside>
+
+      <article class="card strategy-potion">
+        <header class="card__head"><h3>${s('potionTitle')}</h3><p class="muted">${s('potionNote')}</p></header>
+        <div class="split">
+          <section><h4>${s('richTitle')}</h4>${list(STRATEGY.rich)}</section>
+          <section><h4>${s('poorTitle')}</h4>${list(STRATEGY.poor)}</section>
+        </div>
+      </article>
+
+      <div class="strategy-side">
+        <article class="card"><h3>${s('tipsTitle')}</h3>${list(STRATEGY.tips)}</article>
+        <article class="card"><h3>${s('monsterTitle')}</h3><p>${s('monsterBody')}</p></article>
+      </div>
+    </div>
+
+    <section class="formula" aria-labelledby="formula-title">
+      <h3 id="formula-title">${s('formulaTitle')}</h3>
+      <ol class="formula__words" role="list">
+        ${STRATEGY.formula.map((k, i) => `<li><span class="formula__no">${i + 1}</span>${s(k)}</li>`).join('')}
+      </ol>
+    </section>`;
+}
+
 /* ---------- 藥水需求（第四區、第五區） ---------- */
 
-const potionState = { zone4: 0, zone5: 0 };
 const FLAG_LABELS = ['0/3', '1/3', '2/3'];
-const flagLabel = (f) => `${icon('i-flag', 'ico ico--sm')} ${FLAG_LABELS[f]}`;
 
 function renderPotions(zone) {
+  const group = `potion-${zone}`;
   const tiers = POTIONS[zone];
-  const idx = potionState[zone];
-  const tier = tiers[idx];
+  const tier = tiers[tabs[group].idx];
   const total = sum(tier.flags.flat());
 
   $(`#${zone}-body`).innerHTML = `
-    <div class="tabs" role="tablist" aria-label="${esc(t('potions.bet'))}">
-      ${tiers
-        .map(
-          (x, i) => `<button type="button" role="tab" class="tab" id="${zone}-tab-${i}"
-            aria-selected="${i === idx}" aria-controls="${zone}-panel" tabindex="${i === idx ? 0 : -1}"
-            data-zone="${zone}" data-idx="${i}">${icon('i-energy', 'ico ico--sm')} ${x.bet}</button>`,
-        )
-        .join('')}
-    </div>
-
-    <div class="potion-panel card" role="tabpanel" id="${zone}-panel" aria-labelledby="${zone}-tab-${idx}">
+    ${tabList(group, tiers.map((x) => x.bet), t('potions.bet'))}
+    <div class="card potion-panel" role="tabpanel" id="${group}-panel" aria-labelledby="${group}-tab-${tabs[group].idx}">
       <div class="flag-grid">
         ${tier.flags
-          .map((col, f) => `<section class="flag-col" aria-label="${FLAG_LABELS[f]}">
-              <h3 class="flag-col__title">${flagLabel(f)}</h3>
+          .map((col, f) => `<section class="flag-col" data-flag="${f}" aria-label="${FLAG_LABELS[f]}">
+              <h3 class="flag-col__title">${flagMark(FLAG_LABELS[f])}</h3>
               <ol class="cells" role="list">
                 ${col
                   .map((v, i) => {
                     const cyc = tier.cyclops && tier.cyclops.flag === f && i >= tier.cyclops.from;
                     return `<li class="cell${cyc ? ' cell--cyclops' : ''}"
-                      title="${esc(fmtFull(v))}${cyc ? ` — ${esc(t('monsters.names.cyclops'))}` : ''}">
+                      title="${esc(fmtFull(v))}${cyc ? ` · ${esc(t('monsters.names.cyclops'))}` : ''}">
                       <span class="cell__i">${i + 1}</span><span class="cell__v">${fmtGame(v)}</span>
                     </li>`;
                   })
                   .join('')}
               </ol>
-              <p class="flag-col__sub">${esc(t('potions.subtotal'))}
-                <strong title="${esc(fmtFull(sum(col)))}">${fmtGame(sum(col))}</strong></p>
+              <p class="flag-col__sub"><span>${esc(t('potions.subtotal'))}</span>${figure(sum(col))}</p>
             </section>`)
           .join('')}
       </div>
-
-      ${tier.cyclops ? `<p class="note note--cyclops">${icon('m-cyclops', 'ico')} ${esc(t('potions.cyclopsNote'))}</p>` : ''}
-
-      <p class="potion-total">${esc(t('potions.total', { bet: tier.bet }))}
+      ${tier.cyclops ? `<p class="note note--cyclops">${esc(t('potions.cyclopsNote'))}</p>` : ''}
+      <p class="potion-total">
+        <span>${esc(t('potions.total', { bet: tier.bet }))}</span>
         <strong>${fmtGame(total)}</strong>
-        <small>(${fmtFull(total)})</small></p>
+        <span class="muted">${fmtFull(total)}</span>
+      </p>
     </div>`;
+}
+
+/* ---------- 隱藏旅程 ---------- */
+
+function stepHtml(st) {
+  // 獎勵列：不耗藥水
+  if (st.r) {
+    return `<li class="step step--reward">
+      <span class="step__label">${esc(t(st.hidden ? 'hidden.hiddenReward' : 'hidden.stepReward'))}</span>
+      <span class="step__items">${itemList(st.r)}</span>
+    </li>`;
+  }
+  let label;
+  if (st.f) label = flagMark(`300K ${st.f}`);
+  else if (st.o) label = esc(t(`hidden.obstacles.${st.o}`));
+  else if (st.x) label = `${esc(st.p)} <span class="muted">${esc(t(`hidden.extra.${st.x}`))}</span>`;
+  else label = esc(st.p);
+
+  const cost = st.overlap
+    ? `<span class="muted">${esc(t('hidden.overlap', { name: t(`hidden.quests.${st.overlap}`) }))}</span>`
+    : figure(st.c);
+
+  return `<li class="step${st.f ? ' step--flag' : ''}">
+    <span class="step__label">${label}</span>
+    ${st.areaTag ? `<span class="step__area">${esc(t('hidden.area', { n: st.areaTag }))}</span>` : ''}
+    <span class="step__cost">${cost}</span>
+  </li>`;
+}
+
+function questCard(q) {
+  // 區域標籤只在區域變化時顯示
+  let area;
+  const steps = q.steps.map((st) => {
+    const out = { ...st };
+    if (st.a && st.a !== area) { area = st.a; out.areaTag = st.a; }
+    return out;
+  });
+  return `<article class="card quest">
+    <header class="quest__head">
+      <h3>${esc(t(`hidden.quests.${q.id}`))}</h3>
+      <p class="quest__total"><span class="muted">${esc(t('hidden.questTotal'))}</span>${figure(q.total, 'num--lg')}</p>
+    </header>
+    ${q.noteKey ? `<p class="quest__note muted">${esc(t(q.noteKey))}</p>` : ''}
+    <ol class="steps" role="list">${steps.map(stepHtml).join('')}</ol>
+    <footer class="quest__reward"><span class="muted">${esc(t('hidden.questReward'))}</span>${itemList(q.reward)}</footer>
+  </article>`;
+}
+
+function renderHidden() {
+  const zones = ['zone4', 'zone5'];
+  const zone = zones[tabs.hidden.idx];
+  const data = HIDDEN_QUESTS[zone];
+
+  const extras = data.extras
+    ? `<div class="quest-extras">
+        ${data.extras
+          .map(
+            (e) => `<article class="card quest-extra">
+              <h3>${esc(t(`hidden.quests.${e.id}`))}</h3>
+              <p class="quest-extra__cost">${e.c ? figure(e.c, 'num--lg') : `<span class="muted">${esc(t('hidden.enemiesNote'))}</span>`}</p>
+              <div class="quest__reward"><span class="muted">${esc(t('hidden.questReward'))}</span>${itemList(e.reward)}</div>
+            </article>`,
+          )
+          .join('')}
+      </div>`
+    : '';
+
+  $('#hidden-body').innerHTML = `
+    ${tabList('hidden', zones.map((z) => t(`hidden.${z}`)), t('hidden.title'))}
+    <div role="tabpanel" id="hidden-panel" aria-labelledby="hidden-tab-${tabs.hidden.idx}">
+      <div class="hidden-summary">
+        <p class="muted">${esc(t(`hidden.${zone}Note`))}</p>
+        <p class="hidden-summary__total">
+          <span>${esc(t('hidden.zoneTotal'))}</span>
+          <strong title="${esc(fmtFull(data.total))}">${fmtGame(data.total)}</strong>
+          ${zone === 'zone5' ? `<span class="muted">${esc(t('hidden.excludesMonsters'))}</span>` : ''}
+        </p>
+      </div>
+      <div class="quest-grid">${data.quests.map(questCard).join('')}</div>
+      ${extras}
+      <p class="note">${esc(t('hidden.tip'))}</p>
+    </div>`;
+}
+
+/* ---------- 區域門檻 ---------- */
+
+function renderAreas() {
+  const zoneCell = (zone, span) =>
+    `<th scope="rowgroup" rowspan="${span}" class="zone-cell" data-zone="${zone}">
+      <span class="zone-dot" aria-hidden="true"></span>${esc(t('common.zone', { n: zone }))}</th>`;
+
+  const thresholds = `
+    <article class="card table-card">
+      <h3>${esc(t('areas.thresholdTitle'))}</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr>
+            <th scope="col">${esc(t('areas.zone'))}</th>
+            <th scope="col">${esc(t('areas.place'))}</th>
+            <th scope="col" class="end">${esc(t('areas.keys'))}</th>
+          </tr></thead>
+          ${AREA_THRESHOLDS.map(
+            (z) => `<tbody>${z.rows
+              .map(
+                (r, i) => `<tr>
+                  ${i === 0 ? zoneCell(z.zone, z.rows.length) : ''}
+                  <td>${esc(t(`areas.places.${r.place}`))}</td>
+                  <td class="end">${itemList([r.keys])}</td>
+                </tr>`,
+              )
+              .join('')}</tbody>`,
+          ).join('')}
+        </table>
+      </div>
+    </article>`;
+
+  const keyPotions = KEY_POTIONS.map(
+    (z) => `<article class="card table-card" data-zone="${z.zone}">
+      <h4><span class="zone-dot" aria-hidden="true"></span>${esc(t('common.zone', { n: z.zone }))}</h4>
+      <table class="data-table">
+        <thead><tr>
+          <th scope="col">${esc(t('areas.place'))}</th>
+          <th scope="col" class="end">${esc(t('areas.potion'))}</th>
+          <th scope="col" class="end">${esc(t('areas.reward'))}</th>
+        </tr></thead>
+        <tbody>${z.rows
+          .map(
+            (r) => `<tr>
+              <td>${esc(t(`areas.spots.${r.spot}`))}</td>
+              <td class="end num">${esc(r.potion)}</td>
+              <td class="end">${itemList([r.reward])}</td>
+            </tr>`,
+          )
+          .join('')}</tbody>
+      </table>
+    </article>`,
+  ).join('');
+
+  $('#areas-body').innerHTML = `
+    ${thresholds}
+    <h3 class="sub-title">${esc(t('areas.keyPotionTitle'))}</h3>
+    <p class="muted sub-intro">${esc(t('areas.keyPotionNote'))}</p>
+    <div class="key-potion-grid">${keyPotions}</div>`;
 }
 
 /* ---------- 大門與鑰匙 ---------- */
@@ -99,17 +316,16 @@ function renderGates() {
       <ol class="gate-list" role="list">
         ${GATES[kind]
           .map(
-            (g) => `<li class="gate card">
+            (g) => `<li class="card gate">
               <header class="gate__head">
                 <span class="gate__no">${g.no}</span>
                 <span class="gate__island">${esc(t('common.island', { n: g.island }))}</span>
+                <span class="gate__cost"><strong>${g.cost}</strong> ${esc(t(`gates.${kind}Unit`))}</span>
               </header>
               <div class="gate__body">
                 ${icon(`g-${g.scene}`, 'gate__art')}
                 ${itemList(g.rewards)}
               </div>
-              <p class="gate__cost">${esc(t('gates.cost'))}
-                <strong>${g.cost}</strong> ${esc(t(`gates.${kind}Unit`))} ${icon(keyIcon, 'ico ico--sm')}</p>
             </li>`,
           )
           .join('')}
@@ -132,16 +348,17 @@ function renderMonsters() {
   const grandTotal = sum(list.map((m) => m.total));
 
   $('#monsters-body').innerHTML = `
-    <div class="chips" role="group" aria-label="${esc(t('monsters.filter'))}">
-      ${zones
-        .map(
-          (z) => `<button type="button" class="chip" data-zone="${z}" aria-pressed="${z === monsterZone}">
-            ${esc(z === 'all' ? t('common.all') : t('common.zone', { n: z }))}</button>`,
-        )
-        .join('')}
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="${esc(t('monsters.filter'))}">
+        ${zones
+          .map(
+            (z) => `<button type="button" class="segmented__btn" data-zone="${z}" aria-pressed="${z === monsterZone}">
+              ${esc(z === 'all' ? t('common.all') : t('common.zone', { n: z }))}</button>`,
+          )
+          .join('')}
+      </div>
+      <p class="summary">${esc(t('monsters.summary', { count: list.length }))} ${figure(grandTotal, 'num--strong')}</p>
     </div>
-    <p class="summary">${esc(t('monsters.summary', { count: list.length }))}
-      <strong title="${esc(fmtFull(grandTotal))}">${fmtGame(grandTotal)}</strong></p>
     <div class="monster-grid">${list.map(monsterCard).join('')}</div>`;
 }
 
@@ -153,7 +370,7 @@ function monsterCard(m) {
   ].filter(Boolean).join('');
   const final = m.finalKey ? `<p>${esc(t(m.finalKey))}</p>` : itemList(m.final);
 
-  return `<article class="monster card" data-zone="${m.zone}">
+  return `<article class="card monster" data-zone="${m.zone}">
     <header class="monster__head">
       <div class="monster__avatar">
         ${icon(`m-${m.name}`, 'monster__art')}
@@ -161,7 +378,7 @@ function monsterCard(m) {
       </div>
       <div>
         <h3 class="monster__name">${esc(name)}</h3>
-        <p class="monster__zone">${esc(t('common.zone', { n: m.zone }))}</p>
+        <p class="monster__zone"><span class="zone-dot" aria-hidden="true"></span>${esc(t('common.zone', { n: m.zone }))}</p>
       </div>
       <div class="monster__badges">${badges}</div>
     </header>
@@ -171,15 +388,15 @@ function monsterCard(m) {
         <thead><tr>
           <th scope="col">${esc(t('monsters.hp'))}</th>
           <th scope="col">${esc(t('monsters.reward'))}</th>
-          <th scope="col">${esc(t('monsters.cost'))}</th>
+          <th scope="col" class="end">${esc(t('monsters.cost'))}</th>
         </tr></thead>
         <tbody>
           ${m.stages
             .map(
               (s) => `<tr>
-                <td>${fmtFull(s.hp)}</td>
+                <td class="num">${fmtFull(s.hp)}</td>
                 <td>${itemList(s.reward)}</td>
-                <td><span title="${esc(fmtFull(s.cost))}">${fmtGame(s.cost)}</span></td>
+                <td class="end">${figure(s.cost)}</td>
               </tr>`,
             )
             .join('')}
@@ -191,8 +408,8 @@ function monsterCard(m) {
       ${final}
     </div>
     <footer class="monster__total">
-      <span>${icon('i-energy', 'ico')} ${esc(t('monsters.total'))}</span>
-      <strong title="${esc(fmtFull(m.total))}">${fmtGame(m.total)}</strong>
+      <span>${esc(t('monsters.total'))}</span>
+      ${figure(m.total, 'num--lg')}
     </footer>
   </article>`;
 }
@@ -207,12 +424,15 @@ function renderLangMenu() {
   $('#lang-current').textContent = LANGUAGES.find((l) => l.code === getLanguage())?.label ?? '';
 }
 
-/* ---------- 主繪製 ---------- */
+/* ---------- 主繪製（順序與頁面區塊相同） ---------- */
 
 function renderAll() {
   renderLangMenu();
+  renderStrategy();
   renderPotions('zone4');
   renderPotions('zone5');
+  renderHidden();
+  renderAreas();
   renderGates();
   renderMonsters();
   $('#year').textContent = new Date().getFullYear();
@@ -232,12 +452,6 @@ async function changeLanguage(code) {
 
 /* ---------- 事件（事件委派） ---------- */
 
-function selectTab(zone, idx) {
-  potionState[zone] = idx;
-  renderPotions(zone);
-  $(`#${zone}-tab-${idx}`)?.focus();
-}
-
 document.addEventListener('click', (e) => {
   const langBtn = e.target.closest('[data-lang]');
   if (langBtn) {
@@ -245,25 +459,26 @@ document.addEventListener('click', (e) => {
     changeLanguage(langBtn.dataset.lang);
     return;
   }
-  const chip = e.target.closest('.chip[data-zone]');
-  if (chip) {
-    monsterZone = chip.dataset.zone === 'all' ? 'all' : Number(chip.dataset.zone);
+  const seg = e.target.closest('.segmented__btn[data-zone]');
+  if (seg) {
+    monsterZone = seg.dataset.zone === 'all' ? 'all' : Number(seg.dataset.zone);
     renderMonsters();
-    $(`.chip[data-zone="${chip.dataset.zone}"]`)?.focus();
+    $(`.segmented__btn[data-zone="${seg.dataset.zone}"]`)?.focus();
     return;
   }
-  const tab = e.target.closest('.tab[data-zone]');
-  if (tab) selectTab(tab.dataset.zone, Number(tab.dataset.idx));
+  const tab = e.target.closest('.tab[data-group]');
+  if (tab) selectTab(tab.dataset.group, Number(tab.dataset.idx));
 });
 
 // 分頁鍵盤操作（WAI-ARIA Tabs pattern）
 document.addEventListener('keydown', (e) => {
-  const tab = e.target.closest?.('.tab[data-zone]');
+  const tab = e.target.closest?.('.tab[data-group]');
   if (!tab) return;
-  const n = POTIONS[tab.dataset.zone].length;
+  const group = tab.dataset.group;
+  const n = tabs[group].count();
   const i = Number(tab.dataset.idx);
   const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
-  if (next !== undefined) { e.preventDefault(); selectTab(tab.dataset.zone, next); }
+  if (next !== undefined) { e.preventDefault(); selectTab(group, next); }
 });
 
 /* ---------- 啟動 ---------- */

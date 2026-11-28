@@ -4,7 +4,6 @@
   },
   "site": {
     "short": "Tierra Mágica",
-    "eyebrow": "Coin Master · Magical Land",
     "title": "Guía de la Tierra Mágica"
   },
   "nav": {
@@ -13,7 +12,10 @@
     "gates": "Puertas y llaves",
     "monsters": "Monstruos",
     "zone4": "Pociones Zona 4",
-    "zone5": "Pociones Zona 5"
+    "zone5": "Pociones Zona 5",
+    "strategy": "Estrategia",
+    "hidden": "Viaje oculto",
+    "areas": "Umbrales"
   },
   "common": {
     "island": "Isla {n}",
@@ -45,7 +47,7 @@
     "priority": "Prioridad",
     "mustPass": "Paso obligado",
     "potionNote": "Pociones sugeridas = total necesario para superar al monstruo, aproximadamente PV × 2.",
-    "cyclopsFinal": "Paso obligado en la ruta de bandera roja de 300K (🚩2/3)",
+    "cyclopsFinal": "Paso obligado en la ruta de bandera roja de 300K (2/3)",
     "names": {
       "chief": "Jefe tribal",
       "maskPriest": "Sacerdote enmascarado",
@@ -84,12 +86,132 @@
     "gems": "Gemas",
     "mystery": "Premio misterioso",
     "diamondCard": "Nueva carta de diamante",
-    "seasonCard": "Nueva carta de temporada"
+    "seasonCard": "Nueva carta de temporada",
+    "blueKey": "Llave azul",
+    "potion": "Pociones",
+    "energyChest": "Cofre de energía"
   },
   "footer": {
     "disclaimer": "Información no oficial recopilada por la comunidad de jugadores; sin relación con la editora del juego.\nLos valores pueden cambiar con las actualizaciones.",
     "contactLead": "Contacta al desarrollador: ",
     "contactLink": "únete a la comunidad de LINE",
     "contactAfter": " y etiqueta a @CSL."
+  },
+  "strategy": {
+    "title": "Estrategia",
+    "routeTitle": "Ruta de misiones",
+    "route1Title": "Primero, las banderas rojas principales",
+    "route1Body": "Al llegar al final de la Zona 3, sumando las llaves de bronce de los monstruos, tienes justo 5, las que pide la puerta de pólvora. Si el árbol está por subir de nivel, recoge las bombas de umbral bajo por el camino.",
+    "route2Title": "Salta las bombas bloqueadas por una puerta o un monstruo",
+    "route2Body": "Suelen tener un umbral alto. Vuelve a por ellas cuando el árbol suba de nivel.",
+    "route3Title": "En la Zona 3, primero monstruos y puerta de pólvora",
+    "route3Body": "Guardan llaves de bronce y bombas. Revienta a los monstruos con llave de bronce y abre la puerta de pólvora, luego sigue la ruta principal.",
+    "potionTitle": "Ruta de pociones",
+    "potionNote": "Decide según las pociones que consigues cada día",
+    "richTitle": "Muchas pociones por partida",
+    "rich1": "Completar las banderas rojas principales (300K)",
+    "rich2": "Si al árbol le falta poco, vuelve a por bombas de umbral alto",
+    "rich3": "Completar las misiones ocultas (200K)",
+    "rich4": "Pelear contra los monstruos de cada área (13/14), dejando el más difícil",
+    "rich5": "Esperar los packs de progreso",
+    "rich6": "Empezar a juntar llaves de oro y bronce para abrir puertas",
+    "rich7": "Guardar el jarrón pequeño para la misión de escalada",
+    "poorTitle": "Pocas pociones por partida",
+    "poor1": "Banderas rojas principales",
+    "poor2": "Misiones ocultas",
+    "poor3": "Si te faltan pociones, elige una sola. Perseguir las dos suele dejarte sin ninguna",
+    "poor4": "Consulta las tablas de la comunidad según tu grupo para decidir si las pociones van a llaves o a monstruos, como energía de reserva",
+    "tipsTitle": "Recordatorios",
+    "tip1": "Resuelve primero las bombas y cañones de las misiones ocultas",
+    "tip2": "Abre las puertas de llave de oro y bronce según lo que necesites y las llaves que tengas",
+    "tip3": "Si te faltan pociones, acumula más en las últimas 2 semanas y luego decide monstruos y puertas",
+    "legendTitle": "Iconos de la ruta",
+    "legendFlag": "Bandera roja: la ruta principal primero",
+    "legendBomb": "Bomba: vuelve según el camino",
+    "legendKey": "Llave de bronce: la llevan monstruos de la Zona 3, revientalos primero",
+    "legendTree": "Árbol: puede subir de nivel, conviene recoger después",
+    "legendPotion": "Pociones: elige la ruta según tu cantidad diaria",
+    "monsterTitle": "Nota de la edición de monstruos",
+    "monsterBody": "Los umbrales de llaves son altos en todas partes, así que no hay prisa. Importan más las bombas y las banderas rojas; si no, al árbol le faltarán al menos 2–4 niveles.",
+    "formulaTitle": "Cinco palabras clave",
+    "formula1": "Abrir",
+    "formula2": "Saquear",
+    "formula3": "Subir",
+    "formula4": "Planear",
+    "formula5": "Luchar"
+  },
+  "hidden": {
+    "title": "Viaje oculto",
+    "intro": "Si no completas las banderas rojas de 300K y vas por las misiones ocultas, igual recorres parte de la ruta de banderas rojas. Los pasos con bandera roja no se pueden evitar.",
+    "zone4": "Zona 4",
+    "zone5": "Zona 5",
+    "zone4Note": "Pociones para objetos ocultos tras las banderas rojas de 70K y las bombas pequeñas",
+    "zone5Note": "Sin las banderas rojas de 300K",
+    "zoneTotal": "Pociones para completar las misiones ocultas",
+    "questTotal": "Pociones",
+    "questReward": "Recompensa de misión",
+    "stepReward": "Recompensa",
+    "hiddenReward": "Recompensa oculta",
+    "overlap": "Comparte ruta con {name}",
+    "area": "Área {n}",
+    "excludesMonsters": "Sin incluir pociones para monstruos",
+    "enemiesNote": "Pociones en Monstruos",
+    "tip": "Con pociones limitadas, prioriza la energía. Sale de recompensas ocultas, recompensas de misión, ayudar al dragón y derrotar enemigos.",
+    "crystalsNote": "Mejor hacer primero las salamandras y las calaveras, luego los cristales",
+    "quests": {
+      "rabbits": "Rescatar 15 conejos",
+      "signs": "Quitar 9 señales triangulares",
+      "trucks": "Quitar 7 camiones de comida",
+      "crates": "Romper 14 cajas",
+      "logs": "Quitar 5 troncos caídos",
+      "cones": "Juntar 10 conos de tráfico",
+      "lavaFlowers": "Cultivar 8 flores de lava",
+      "bombs": "Desactivar 20 bombas",
+      "statues": "Activar 3 estatuas de conejo",
+      "salamanders": "Ahuyentar 5 salamandras de fuego",
+      "skulls": "Romper 11 calaveras",
+      "crystals": "Juntar 26 cristales",
+      "dragon": "Ayudar a un dragón",
+      "enemies": "Derrotar 14 enemigos"
+    },
+    "obstacles": {
+      "rabbit": "Obstáculo: conejo",
+      "plane": "Obstáculo: avión",
+      "wolf": "Obstáculo: lobo"
+    },
+    "extra": {
+      "extraCrystal": "Cristal extra"
+    }
+  },
+  "areas": {
+    "title": "Umbrales",
+    "thresholdTitle": "Recompensas de umbral por área",
+    "keyPotionTitle": "Pociones por llave en cada área",
+    "keyPotionNote": "Umbrales de llave que quedan en cada lugar tras las banderas rojas de 300K y las bombas de umbral bajo. Para las llaves de la edición de monstruos, mira Monstruos.",
+    "zone": "Área",
+    "place": "Lugar",
+    "keys": "Llaves",
+    "potion": "Pociones",
+    "reward": "Recompensa",
+    "places": {
+      "bomb": "Bomba",
+      "thunderZone": "Zona de monedas trueno",
+      "seasonAlbum": "Zona del álbum de temporada",
+      "cannonZone": "Zona de cañones",
+      "jokerZone": "Zona de comodines",
+      "purpleChestZone": "Zona de cofres morados",
+      "energyGoldKey": "Zona de cofre de energía + llave de oro ×1",
+      "mysteryEnergy": "Zona de energía misteriosa"
+    },
+    "spots": {
+      "octopus": "Pulpo",
+      "lizard": "Lagarto verde",
+      "obstacleLizard": "Obstáculo + lagarto verde",
+      "octopusLizard": "Pulpo + lagarto verde",
+      "trapLion": "Tarro trampa + león",
+      "fencePig": "Valla + cerdo entrenador",
+      "blackCart": "Carro de piedra negra",
+      "woodFence": "Valla de madera"
+    }
   }
 }

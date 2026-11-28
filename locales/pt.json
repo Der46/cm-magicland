@@ -4,7 +4,6 @@
   },
   "site": {
     "short": "Terra Mágica",
-    "eyebrow": "Coin Master · Magical Land",
     "title": "Guia da Terra Mágica"
   },
   "nav": {
@@ -13,7 +12,10 @@
     "gates": "Portões e chaves",
     "monsters": "Monstros",
     "zone4": "Poções Zona 4",
-    "zone5": "Poções Zona 5"
+    "zone5": "Poções Zona 5",
+    "strategy": "Estratégia",
+    "hidden": "Jornada oculta",
+    "areas": "Limiares"
   },
   "common": {
     "island": "Ilha {n}",
@@ -45,7 +47,7 @@
     "priority": "Prioridade",
     "mustPass": "Passagem obrigatória",
     "potionNote": "Poções sugeridas = total necessário para vencer o monstro, cerca de HP × 2.",
-    "cyclopsFinal": "Passagem obrigatória na rota de bandeira vermelha de 300K (🚩2/3)",
+    "cyclopsFinal": "Passagem obrigatória na rota de bandeira vermelha de 300K (2/3)",
     "names": {
       "chief": "Chefe tribal",
       "maskPriest": "Sacerdote mascarado",
@@ -84,12 +86,132 @@
     "gems": "Gemas",
     "mystery": "Prêmio misterioso",
     "diamondCard": "Nova carta de diamante",
-    "seasonCard": "Nova carta de temporada"
+    "seasonCard": "Nova carta de temporada",
+    "blueKey": "Chave azul",
+    "potion": "Poções",
+    "energyChest": "Baú de energia"
   },
   "footer": {
     "disclaimer": "Informação não oficial reunida pela comunidade de jogadores; sem vínculo com a publicadora do jogo.\nOs valores podem mudar com atualizações.",
     "contactLead": "Fale com o desenvolvedor: ",
     "contactLink": "entre na comunidade do LINE",
     "contactAfter": " e marque @CSL."
+  },
+  "strategy": {
+    "title": "Estratégia",
+    "routeTitle": "Rota de missões",
+    "route1Title": "Primeiro, as bandeiras vermelhas principais",
+    "route1Body": "Chegando ao fim da Zona 3, somando as chaves de bronze dos monstros, você tem exatamente 5, o que a porta de pólvora pede. Se a árvore estiver quase subindo de nível, pegue as bombas de limiar baixo no caminho.",
+    "route2Title": "Pule bombas bloqueadas por porta ou monstro",
+    "route2Body": "Costumam ter limiar alto. Volte para elas depois que a árvore subir de nível.",
+    "route3Title": "Na Zona 3, primeiro monstros e a porta de pólvora",
+    "route3Body": "Eles guardam chaves de bronze e bombas. Exploda os monstros com chave de bronze e abra a porta de pólvora, depois siga a rota principal.",
+    "potionTitle": "Rota de poções",
+    "potionNote": "Decida pela quantidade de poções que você pega por dia",
+    "richTitle": "Muitas poções por partida",
+    "rich1": "Completar as bandeiras vermelhas principais (300K)",
+    "rich2": "Se falta pouco para a árvore subir, volte pelas bombas de limiar alto",
+    "rich3": "Completar as missões ocultas (200K)",
+    "rich4": "Enfrentar os monstros de cada área (13/14), deixando o mais difícil",
+    "rich5": "Esperar os pacotes de progresso",
+    "rich6": "Começar a juntar chaves de ouro e bronze para abrir portas",
+    "rich7": "Guardar o vaso pequeno para a missão de escalada",
+    "poorTitle": "Poucas poções por partida",
+    "poor1": "Bandeiras vermelhas principais",
+    "poor2": "Missões ocultas",
+    "poor3": "Se faltam poções, escolha uma só. Correr atrás das duas costuma não render nenhuma",
+    "poor4": "Veja as tabelas da comunidade para o seu grupo e decida se as poções vão para chaves ou monstros, como energia reserva",
+    "tipsTitle": "Lembretes",
+    "tip1": "Resolva primeiro as bombas e canhões das missões ocultas",
+    "tip2": "Abra portas de chave de ouro e bronze conforme a necessidade e as chaves que tiver",
+    "tip3": "Se faltam poções, acumule mais nas últimas 2 semanas e depois decida monstros e portas",
+    "legendTitle": "Ícones da rota",
+    "legendFlag": "Bandeira vermelha: rota principal primeiro",
+    "legendBomb": "Bomba: volte conforme o caminho",
+    "legendKey": "Chave de bronze: com os monstros da Zona 3, exploda primeiro",
+    "legendTree": "Árvore: pode subir de nível, vale pegar depois",
+    "legendPotion": "Poções: escolha a rota pela quantidade diária",
+    "monsterTitle": "Nota da edição de monstros",
+    "monsterBody": "Os limiares de chave são altos em todo lugar, então não precisa ter pressa. Bombas e bandeiras vermelhas importam mais; senão a árvore fica pelo menos 2–4 níveis atrás.",
+    "formulaTitle": "Cinco palavras-chave",
+    "formula1": "Abrir",
+    "formula2": "Saquear",
+    "formula3": "Evoluir",
+    "formula4": "Planejar",
+    "formula5": "Lutar"
+  },
+  "hidden": {
+    "title": "Jornada oculta",
+    "intro": "Se você não completar as bandeiras vermelhas de 300K e for pelas missões ocultas, ainda passa por parte da rota de bandeiras vermelhas. Os passos com bandeira vermelha não podem ser evitados.",
+    "zone4": "Zona 4",
+    "zone5": "Zona 5",
+    "zone4Note": "Poções para objetos ocultos depois das bandeiras vermelhas de 70K e das bombas pequenas",
+    "zone5Note": "Sem as bandeiras vermelhas de 300K",
+    "zoneTotal": "Poções para completar as missões ocultas",
+    "questTotal": "Poções",
+    "questReward": "Recompensa da missão",
+    "stepReward": "Recompensa",
+    "hiddenReward": "Recompensa oculta",
+    "overlap": "Mesma rota de {name}",
+    "area": "Área {n}",
+    "excludesMonsters": "Sem contar poções para monstros",
+    "enemiesNote": "Poções em Monstros",
+    "tip": "Com poções limitadas, priorize energia. Ela vem de recompensas ocultas, recompensas de missão, ajudar o dragão e derrotar inimigos.",
+    "crystalsNote": "Melhor fazer as salamandras e as caveiras primeiro, depois os cristais",
+    "quests": {
+      "rabbits": "Resgatar 15 coelhos",
+      "signs": "Remover 9 placas triangulares",
+      "trucks": "Remover 7 food trucks",
+      "crates": "Quebrar 14 caixotes",
+      "logs": "Remover 5 troncos caídos",
+      "cones": "Juntar 10 cones de trânsito",
+      "lavaFlowers": "Cultivar 8 flores de lava",
+      "bombs": "Desarmar 20 bombas",
+      "statues": "Ativar 3 estátuas de coelho",
+      "salamanders": "Espantar 5 salamandras de fogo",
+      "skulls": "Esmagar 11 caveiras",
+      "crystals": "Juntar 26 cristais",
+      "dragon": "Ajudar um dragão",
+      "enemies": "Derrotar 14 inimigos"
+    },
+    "obstacles": {
+      "rabbit": "Obstáculo: coelho",
+      "plane": "Obstáculo: avião",
+      "wolf": "Obstáculo: lobo"
+    },
+    "extra": {
+      "extraCrystal": "Cristal extra"
+    }
+  },
+  "areas": {
+    "title": "Limiares",
+    "thresholdTitle": "Recompensas de limiar por área",
+    "keyPotionTitle": "Poções por chave em cada área",
+    "keyPotionNote": "Limiares de chave que sobram em cada lugar depois das bandeiras vermelhas de 300K e das bombas de limiar baixo. Para chaves da edição de monstros, veja Monstros.",
+    "zone": "Área",
+    "place": "Local",
+    "keys": "Chaves",
+    "potion": "Poções",
+    "reward": "Recompensa",
+    "places": {
+      "bomb": "Bomba",
+      "thunderZone": "Área de moedas trovão",
+      "seasonAlbum": "Área do álbum da temporada",
+      "cannonZone": "Área de canhões",
+      "jokerZone": "Área do coringa",
+      "purpleChestZone": "Área de baús roxos",
+      "energyGoldKey": "Área de baú de energia + chave de ouro ×1",
+      "mysteryEnergy": "Área de energia misteriosa"
+    },
+    "spots": {
+      "octopus": "Polvo",
+      "lizard": "Lagarto verde",
+      "obstacleLizard": "Obstáculo + lagarto verde",
+      "octopusLizard": "Polvo + lagarto verde",
+      "trapLion": "Pote armadilha + leão",
+      "fencePig": "Cerca + porco treinador",
+      "blackCart": "Carrinho de pedra negra",
+      "woodFence": "Cerca de madeira"
+    }
   }
 }

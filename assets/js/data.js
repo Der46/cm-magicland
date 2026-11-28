@@ -178,3 +178,160 @@ export const LANGUAGES = [
   { code: 'es', label: 'Español' },
   { code: 'pt', label: 'Português' },
 ];
+
+/* =========================================================
+   區域門檻與鑰匙藥水（來源：「魔法王國各區域門檻獎勵表」打怪一般版本）
+   ========================================================= */
+
+/** 各區域門檻獎勵：place 為 i18n key（areas.places.*），keys 為開啟需要的鑰匙 */
+export const AREA_THRESHOLDS = [
+  { zone: 1, rows: [{ place: 'bomb', keys: { id: 'blueKey', qty: 1 } }] },
+  { zone: 2, rows: [
+    { place: 'thunderZone', keys: { id: 'goldKey', qty: 3 } },
+    { place: 'seasonAlbum', keys: { id: 'rustyKey', qty: 3 } },
+  ] },
+  { zone: 3, rows: [
+    { place: 'cannonZone', keys: { id: 'rustyKey', qty: 5 } },
+    { place: 'jokerZone', keys: { id: 'goldKey', qty: 2 } },
+  ] },
+  { zone: 4, rows: [
+    { place: 'thunderZone', keys: { id: 'goldKey', qty: 5 } },
+    { place: 'purpleChestZone', keys: { id: 'rustyKey', qty: 10 } },
+    { place: 'energyGoldKey', keys: { id: 'rustyKey', qty: 15 } },
+  ] },
+  { zone: 5, rows: [
+    { place: 'thunderZone', keys: { id: 'goldKey', qty: 10 } },
+    { place: 'mysteryEnergy', keys: { id: 'goldKey', qty: 7 } },
+  ] },
+];
+
+/** 各區域鑰匙所需藥水：走完 300K 紅旗並撿完低門檻炸彈後，各地剩下的鑰匙門檻 */
+export const KEY_POTIONS = [
+  { zone: 2, rows: [
+    { spot: 'octopus', potion: '50K', reward: { id: 'rustyKey', qty: 1 } },
+    { spot: 'lizard', potion: '45K', reward: { id: 'rustyKey', qty: 1 } },
+    { spot: 'octopus', potion: '110K', reward: { id: 'goldKey', qty: 1 } },
+    { spot: 'obstacleLizard', potion: '20K+90K', reward: { id: 'goldKey', qty: 1 } },
+    { spot: 'octopusLizard', potion: '20K+90K', reward: { id: 'goldKey', qty: 1 } },
+  ] },
+  { zone: 3, rows: [
+    ...Array.from({ length: 4 }, () => ({ spot: 'trapLion', potion: '5K+50K', reward: { id: 'rustyKey', qty: 1 } })),
+    ...Array.from({ length: 2 }, () => ({ spot: 'trapLion', potion: '30K+200K', reward: { id: 'goldKey', qty: 1 } })),
+  ] },
+  { zone: 4, rows: [
+    { spot: 'fencePig', potion: '55K+55K', reward: { id: 'rustyKey', qty: '1+1' } },
+    { spot: 'fencePig', potion: '55K+110K', reward: { id: 'rustyKey', qty: '1+2' } },
+    { spot: 'fencePig', potion: '55K+110K', reward: { id: 'rustyKey', qty: '1+2' } },
+    { spot: 'fencePig', potion: '10K+220K', reward: { id: 'goldKey', qty: 1 } },
+  ] },
+  { zone: 5, rows: [
+    { spot: 'blackCart', potion: '240K', reward: { id: 'goldKey', qty: 1 } },
+    { spot: 'woodFence', potion: '850K', reward: { id: 'goldKey', qty: 4 } },
+  ] },
+];
+
+/* =========================================================
+   隱藏旅程（來源：「若不解紅旗 300K，破隱藏任務」表）
+   步驟型態：
+     { p: '12/15', c: 12000, a: 3 }   進度步驟（a = 所在區域，之後的步驟沿用）
+     { o: 'rabbit', c: 500 }          障礙物（hidden.obstacles.*）
+     { r: [道具], hidden?: true }     步驟獎勵／隱藏獎勵（不耗藥水）
+     { f: '0/3', c: 100000 }          300K 紅旗步驟（必經之路，與主線重疊）
+     { f: '0/3', overlap: 'salamanders' }  與其他任務路線重疊（不另計藥水）
+     { x: 'extraCrystal', p: '27/26', c: 70000 }  額外步驟（hidden.extra.*）
+   total 為來源表的「藥水總需求」；水晶任務的步驟加總（547K）與來源表（515K）不同，以來源表為準。
+   ========================================================= */
+export const HIDDEN_QUESTS = {
+  zone4: {
+    total: 2_178_000, // 來源表顯示 2.17M（無條件捨去）
+    quests: [
+      { id: 'rabbits', total: 73_500, reward: [{ id: 'potion', amount: 100_000 }], steps: [
+        { p: '12/15', c: 12_000, a: 3 }, { p: '13/15', c: 12_000 }, { r: [{ id: 'energy', amount: 200 }] },
+        { o: 'rabbit', c: 500 }, { p: '14/15', c: 12_000 }, { p: '15/15', c: 37_000, a: 4 },
+      ] },
+      { id: 'signs', total: 150_000, reward: [{ id: 'energy', amount: 3_500 }], steps: [
+        { p: '7/9', c: 50_000, a: 4 }, { p: '8/9', c: 50_000 }, { r: [{ id: 'energyChest', note: '300–1.1K' }] }, { p: '9/9', c: 50_000 },
+      ] },
+      { id: 'trucks', total: 440_000, reward: [{ id: 'thunderCoin', qty: 3 }], steps: [
+        { p: '4/7', c: 110_000, a: 4 }, { r: [{ id: 'energy', amount: 1_500 }] }, { r: [{ id: 'energyChest', note: '1.4K–14K' }], hidden: true },
+        { p: '5/7', c: 110_000 }, { p: '6/7', c: 110_000 }, { r: [{ id: 'energyChest', note: '1.5K–3.5K' }] }, { p: '7/7', c: 110_000 },
+      ] },
+      { id: 'crates', total: 434_500, reward: [{ id: 'energyChest', note: '2.8K–28K' }], steps: [
+        { p: '6/14', c: 13_500, a: 3 }, { p: '7/14', c: 13_500 }, { r: [{ id: 'energyChest', note: '200–700' }] },
+        { p: '8/14', c: 13_500 }, { p: '9/14', c: 13_500 }, { o: 'plane', c: 2_000 }, { o: 'wolf', c: 5_000 },
+        { p: '10/14', c: 13_500 }, { r: [{ id: 'energyChest', note: '100–5K' }] },
+        { p: '11/14', c: 90_000, a: 4 }, { r: [{ id: 'energy', amount: 1_500 }] }, { p: '12/14', c: 90_000 },
+        { p: '13/14', c: 90_000 }, { r: [{ id: 'energy', amount: 1_200 }] }, { p: '14/14', c: 90_000 },
+      ] },
+      { id: 'logs', total: 800_000, reward: [{ id: 'energy', amount: 10_000 }], steps: [
+        { p: '2/5', c: 200_000, a: 4 }, { r: [{ id: 'bomb', qty: 5 }] }, { p: '3/5', c: 200_000 },
+        { r: [{ id: 'energy', amount: 6_500 }], hidden: true }, { p: '4/5', c: 200_000 }, { r: [{ id: 'bomb', qty: 4 }] }, { p: '5/5', c: 200_000 },
+      ] },
+      { id: 'cones', total: 280_000, reward: [{ id: 'energyChest', note: '1.8K–18K' }], steps: [
+        { p: '7/10', c: 70_000, a: 4 }, { p: '8/10', c: 70_000 }, { p: '9/10', c: 70_000 },
+        { r: [{ id: 'energy', amount: 1_000 }] }, { p: '10/10', c: 70_000 },
+      ] },
+    ],
+  },
+  zone5: {
+    total: 7_768_000, // 來源表顯示 7.76M（無條件捨去）
+    quests: [
+      { id: 'lavaFlowers', total: 373_000, reward: [{ id: 'cannon', qty: 1 }], steps: [
+        { p: '2/8', c: 61_000 }, { p: '3/8', c: 61_000 }, { p: '4/8', c: 53_000 }, { p: '5/8', c: 53_000 },
+        { p: '6/8', c: 53_000 }, { p: '7/8', c: 46_000 }, { p: '8/8', c: 46_000 },
+      ] },
+      { id: 'bombs', total: 180_000, reward: [{ id: 'energyChest', note: '7K–40K' }], steps: [
+        { p: '9/20', c: 15_000 }, { r: [{ id: 'energyChest', note: '7K–11K' }], hidden: true },
+        ...Array.from({ length: 11 }, (_, i) => ({ p: `${i + 10}/20`, c: 15_000 })),
+      ] },
+      { id: 'statues', total: 1_115_000, reward: [{ id: 'energy', amount: 10_000 }], steps: [
+        { p: '1/3', c: 345_000 }, { r: [{ id: 'energyChest', note: '3K–40K' }], hidden: true },
+        { p: '2/3', c: 370_000 }, { p: '3/3', c: 400_000 },
+      ] },
+      { id: 'salamanders', total: 2_810_000, reward: [{ id: 'energy', amount: 14_000 }], steps: [
+        { p: '1/5', c: 190_000 }, { p: '2/5', c: 190_000 }, { p: '3/5', c: 180_000 }, { p: '4/5', c: 170_000 },
+        { f: '0/3', c: 100_000 }, { f: '0/3', c: 190_000 }, { f: '0/3', c: 130_000 }, { f: '0/3', c: 160_000 }, { f: '0/3', c: 200_000 },
+        { r: [{ id: 'bunnyCoin', amount: 900 }] },
+        { f: '0/3', c: 150_000 }, { f: '0/3', c: 180_000 }, { f: '0/3', c: 220_000 },
+        { f: '1/3', c: 250_000 }, { f: '1/3', c: 300_000 }, { p: '5/5', c: 200_000 },
+      ] },
+      { id: 'skulls', total: 1_650_000, reward: [{ id: 'lightningChest', note: '2–8' }], steps: [
+        { p: '4/11', c: 130_000 }, { p: '5/11', c: 130_000 }, { p: '6/11', c: 95_000 }, { p: '7/11', c: 95_000 },
+        { p: '8/11', c: 60_000 }, { p: '9/11', c: 60_000 }, { f: '0/3', overlap: 'salamanders' },
+        { r: [{ id: 'bunnyCoin', amount: 1_000 }] },
+        { f: '1/3', c: 160_000 }, { f: '1/3', c: 200_000 }, { f: '1/3', c: 260_000 },
+        { p: '10/11', c: 230_000 }, { p: '11/11', c: 230_000 },
+      ] },
+      { id: 'crystals', total: 515_000, reward: [{ id: 'energy', amount: 10_000 }], noteKey: 'hidden.crystalsNote', steps: [
+        { p: '21/26', c: 16_000, a: 3 }, { p: '22/26', c: 16_000 },
+        { p: '23/26', c: 90_000, a: 5 }, { p: '24/26', c: 90_000 }, { p: '25/26', c: 70_000 },
+        { o: 'rabbit', c: 30_000 }, { p: '26/26', c: 70_000 },
+        { r: [{ id: 'bomb', qty: 3 }] }, { r: [{ id: 'cannon', qty: 1 }] },
+        { x: 'extraCrystal', p: '27/26', c: 70_000 },
+        { f: '0/3', overlap: 'salamanders' }, { f: '1/3', overlap: 'skulls' },
+        { x: 'extraCrystal', p: '28/26', c: 95_000 },
+      ] },
+    ],
+    /** 另外兩項任務（龍的藥水算在 7.76M 內；擊敗敵人的藥水見怪物圖鑑，不含在內） */
+    extras: [
+      { id: 'dragon', c: 1_125_000, reward: [{ id: 'energy', amount: 30_000 }] },
+      { id: 'enemies', reward: [{ id: 'energy', amount: 75_000 }] },
+    ],
+  },
+};
+
+/** 攻略重點：各清單的 i18n key（文字在 locales 的 strategy.*） */
+export const STRATEGY = {
+  route: ['route1', 'route2', 'route3'],
+  rich: ['rich1', 'rich2', 'rich3', 'rich4', 'rich5', 'rich6', 'rich7'],
+  poor: ['poor1', 'poor2', 'poor3', 'poor4'],
+  tips: ['tip1', 'tip2', 'tip3'],
+  legend: [
+    { icon: 'i-flag', key: 'legendFlag' },
+    { icon: 'i-bomb', key: 'legendBomb' },
+    { icon: 'i-rustyKey', key: 'legendKey' },
+    { icon: 'i-tree', key: 'legendTree' },
+    { icon: 'i-potion', key: 'legendPotion' },
+  ],
+  formula: ['formula1', 'formula2', 'formula3', 'formula4', 'formula5'],
+};

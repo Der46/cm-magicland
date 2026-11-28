@@ -4,7 +4,6 @@
   },
   "site": {
     "short": "Magical Land",
-    "eyebrow": "Coin Master · Magical Land",
     "title": "Magical Land Guide"
   },
   "nav": {
@@ -13,7 +12,10 @@
     "gates": "Gates & Keys",
     "monsters": "Monsters",
     "zone4": "Zone 4 Potions",
-    "zone5": "Zone 5 Potions"
+    "zone5": "Zone 5 Potions",
+    "strategy": "Strategy",
+    "hidden": "Hidden journey",
+    "areas": "Area gates"
   },
   "common": {
     "island": "Island {n}",
@@ -45,7 +47,7 @@
     "priority": "Top priority",
     "mustPass": "Must pass",
     "potionNote": "Suggested potions = total potions needed to clear the monster, roughly HP × 2.",
-    "cyclopsFinal": "Unavoidable on the 300K red-flag route (🚩2/3)",
+    "cyclopsFinal": "Unavoidable on the 300K red-flag route (2/3)",
     "names": {
       "chief": "Tribal Chief",
       "maskPriest": "Mask Priest",
@@ -84,12 +86,132 @@
     "gems": "Gems",
     "mystery": "Mystery Reward",
     "diamondCard": "New Diamond Card",
-    "seasonCard": "New Season Card"
+    "seasonCard": "New Season Card",
+    "blueKey": "Blue Key",
+    "potion": "Potions",
+    "energyChest": "Energy Chest"
   },
   "footer": {
     "disclaimer": "Unofficial fan-made info compiled by the player community; not affiliated with the game's publisher.\nValues may change with updates.",
     "contactLead": "Contact the developer: ",
     "contactLink": "join the LINE community",
     "contactAfter": ", then tag @CSL."
+  },
+  "strategy": {
+    "title": "Strategy",
+    "routeTitle": "Quest route",
+    "route1Title": "Follow the main red flags first",
+    "route1Body": "Reaching the end of Zone 3 plus the bronze keys from monsters gives exactly 5 keys, which is what the powder door needs. When the tree is about to level up, grab the low-threshold bombs on the way.",
+    "route2Title": "Skip bombs blocked by a door or monster",
+    "route2Body": "Those usually have a high threshold. Come back for them after the tree levels up.",
+    "route3Title": "In Zone 3, clear monsters and the powder door first",
+    "route3Body": "They hold bronze keys and bombs. Blast the monsters that carry bronze keys and open the powder door, then keep pushing the main route.",
+    "potionTitle": "Potion route",
+    "potionNote": "Choose by how many potions you collect each day",
+    "richTitle": "Plenty of potions per run",
+    "rich1": "Clear the main red flags (300K)",
+    "rich2": "If the tree is close to leveling, go back for high-threshold bombs",
+    "rich3": "Clear the hidden quests (200K)",
+    "rich4": "Fight the area monsters (13/14), leaving the hardest one",
+    "rich5": "Wait for progress packs",
+    "rich6": "Start collecting gold and bronze keys to open doors",
+    "rich7": "Keep the small vase for the climbing quest",
+    "poorTitle": "Few potions per run",
+    "poor1": "Main red flags",
+    "poor2": "Hidden quests",
+    "poor3": "Short on potions, pick one to clear. Chasing both often gets you neither",
+    "poor4": "Check the community tables for your group to decide whether potions go to keys or monsters, as backup energy",
+    "tipsTitle": "Reminders",
+    "tip1": "Clear bombs and cannons in hidden quests first",
+    "tip2": "Open gold and bronze key doors based on your needs and key count",
+    "tip3": "Short on potions? Stock up in the last two weeks, then decide how to fight monsters and open doors",
+    "legendTitle": "Route icons",
+    "legendFlag": "Red flag: main route first",
+    "legendBomb": "Bomb: come back depending on the path",
+    "legendKey": "Bronze key: carried by Zone 3 monsters, blast them first",
+    "legendTree": "Tree: may level up, collecting later is better value",
+    "legendPotion": "Potions: pick a route by your daily amount",
+    "monsterTitle": "Monster edition note",
+    "monsterBody": "Key thresholds are high everywhere, so there is no rush. Bombs and red flags matter more, otherwise the tree ends up 2–4 levels short.",
+    "formulaTitle": "Five-word formula",
+    "formula1": "Open",
+    "formula2": "Loot",
+    "formula3": "Level",
+    "formula4": "Plan",
+    "formula5": "Fight"
+  },
+  "hidden": {
+    "title": "Hidden journey",
+    "intro": "If you skip the 300K red flags and go for hidden quests, you still walk part of the red-flag route. Steps marked with a red flag cannot be avoided.",
+    "zone4": "Zone 4",
+    "zone5": "Zone 5",
+    "zone4Note": "Potions for hidden objects after the 70K red flags and small bombs",
+    "zone5Note": "Without the 300K red flags",
+    "zoneTotal": "Potions to finish all hidden quests",
+    "questTotal": "Potions",
+    "questReward": "Quest reward",
+    "stepReward": "Reward",
+    "hiddenReward": "Hidden reward",
+    "overlap": "Shared with {name}",
+    "area": "Area {n}",
+    "excludesMonsters": "Excludes potions for monsters",
+    "enemiesNote": "See Monsters for potions",
+    "tip": "With limited potions, go for energy first. Energy comes from hidden rewards, quest rewards, helping the dragon and defeating enemies.",
+    "crystalsNote": "Do the salamanders and skulls first, then the crystals",
+    "quests": {
+      "rabbits": "Rescue 15 rabbits",
+      "signs": "Clear 9 warning signs",
+      "trucks": "Clear 7 food trucks",
+      "crates": "Break 14 crates",
+      "logs": "Clear 5 fallen logs",
+      "cones": "Collect 10 traffic cones",
+      "lavaFlowers": "Grow 8 lava flowers",
+      "bombs": "Defuse 20 bombs",
+      "statues": "Activate 3 bunny statues",
+      "salamanders": "Drive off 5 fire salamanders",
+      "skulls": "Smash 11 skulls",
+      "crystals": "Collect 26 crystals",
+      "dragon": "Help a dragon",
+      "enemies": "Defeat 14 enemies"
+    },
+    "obstacles": {
+      "rabbit": "Obstacle: rabbit",
+      "plane": "Obstacle: plane",
+      "wolf": "Obstacle: wolf"
+    },
+    "extra": {
+      "extraCrystal": "Extra crystal"
+    }
+  },
+  "areas": {
+    "title": "Area gates",
+    "thresholdTitle": "Area threshold rewards",
+    "keyPotionTitle": "Potions per key by area",
+    "keyPotionNote": "Key thresholds left in each area after the 300K red flags and the low-threshold bombs. For keys in the monster edition, see Monsters.",
+    "zone": "Area",
+    "place": "Spot",
+    "keys": "Keys needed",
+    "potion": "Potions",
+    "reward": "Reward",
+    "places": {
+      "bomb": "Bomb",
+      "thunderZone": "Thunder coin area",
+      "seasonAlbum": "Season album area",
+      "cannonZone": "Cannon area",
+      "jokerZone": "Joker area",
+      "purpleChestZone": "Purple chest area",
+      "energyGoldKey": "Energy chest + gold key ×1 area",
+      "mysteryEnergy": "Mystery energy area"
+    },
+    "spots": {
+      "octopus": "Octopus",
+      "lizard": "Green lizard",
+      "obstacleLizard": "Obstacle + green lizard",
+      "octopusLizard": "Octopus + green lizard",
+      "trapLion": "Trap jar + lion",
+      "fencePig": "Fence + pig coach",
+      "blackCart": "Black stone cart",
+      "woodFence": "Wooden fence"
+    }
   }
 }
