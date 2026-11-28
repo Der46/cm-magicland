@@ -378,6 +378,8 @@ h4 { font-size: 15px; }
 .num--strong { font-weight: 600; color: var(--text); font-size: 17px; }
 
 /* ---------- 區域門檻表格 ---------- */
+/* 區域門檻併在「大門與鑰匙」下方 */
+.areas-body { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
 .table-card { padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .table-card > * { min-width: 0; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }

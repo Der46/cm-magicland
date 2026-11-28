@@ -14,8 +14,7 @@
     "zone4": "第四區藥水",
     "zone5": "第五區藥水",
     "strategy": "攻略重點",
-    "hidden": "隱藏旅程",
-    "areas": "區域門檻"
+    "hidden": "隱藏旅程"
   },
   "common": {
     "island": "島嶼 {n}",
@@ -200,7 +199,6 @@
     }
   },
   "areas": {
-    "title": "區域門檻",
     "thresholdTitle": "各區域門檻獎勵",
     "keyPotionTitle": "各區域鑰匙所需藥水",
     "keyPotionNote": "走完 300K 紅旗並撿完低門檻炸彈後，各地剩下的鑰匙門檻。打怪版裡的鑰匙請看怪物圖鑑。",

@@ -14,8 +14,7 @@
     "zone4": "Pociones Zona 4",
     "zone5": "Pociones Zona 5",
     "strategy": "Estrategia",
-    "hidden": "Viaje oculto",
-    "areas": "Umbrales"
+    "hidden": "Viaje oculto"
   },
   "common": {
     "island": "Isla {n}",
@@ -200,7 +199,6 @@
     }
   },
   "areas": {
-    "title": "Umbrales",
     "thresholdTitle": "Recompensas de umbral por área",
     "keyPotionTitle": "Pociones por llave en cada área",
     "keyPotionNote": "Umbrales de llave que quedan en cada lugar tras las banderas rojas de 300K y las bombas de umbral bajo. Para las llaves de la edición de monstruos, mira Monstruos.",

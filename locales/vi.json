@@ -14,8 +14,7 @@
     "zone4": "Thuốc Khu 4",
     "zone5": "Thuốc Khu 5",
     "strategy": "Chiến thuật",
-    "hidden": "Hành trình ẩn",
-    "areas": "Ngưỡng khu"
+    "hidden": "Hành trình ẩn"
   },
   "common": {
     "island": "Đảo {n}",
@@ -200,7 +199,6 @@
     }
   },
   "areas": {
-    "title": "Ngưỡng khu",
     "thresholdTitle": "Thưởng ngưỡng từng khu",
     "keyPotionTitle": "Thuốc cần cho chìa từng khu",
     "keyPotionNote": "Ngưỡng chìa còn lại ở mỗi nơi sau khi xong cờ đỏ 300K và bom ngưỡng thấp. Chìa trong bản đánh quái xem ở mục Quái vật.",

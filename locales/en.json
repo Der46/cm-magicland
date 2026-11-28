@@ -14,8 +14,7 @@
     "zone4": "Zone 4 Potions",
     "zone5": "Zone 5 Potions",
     "strategy": "Strategy",
-    "hidden": "Hidden journey",
-    "areas": "Area gates"
+    "hidden": "Hidden journey"
   },
   "common": {
     "island": "Island {n}",
@@ -200,7 +199,6 @@
     }
   },
   "areas": {
-    "title": "Area gates",
     "thresholdTitle": "Area threshold rewards",
     "keyPotionTitle": "Potions per key by area",
     "keyPotionNote": "Key thresholds left in each area after the 300K red flags and the low-threshold bombs. For keys in the monster edition, see Monsters.",

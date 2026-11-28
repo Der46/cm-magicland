@@ -38,7 +38,6 @@
           <li><a href="#zone4" data-i18n="nav.zone4">第四區藥水</a></li>
           <li><a href="#zone5" data-i18n="nav.zone5">第五區藥水</a></li>
           <li><a href="#hidden" data-i18n="nav.hidden">隱藏旅程</a></li>
-          <li><a href="#areas" data-i18n="nav.areas">區域門檻</a></li>
           <li><a href="#gates" data-i18n="nav.gates">大門與鑰匙</a></li>
           <li><a href="#monsters" data-i18n="nav.monsters">怪物圖鑑</a></li>
         </ul>
@@ -76,9 +75,8 @@
           <li><a href="#zone4"><span class="hero__toc-no">02</span><span data-i18n="nav.zone4">第四區藥水</span></a></li>
           <li><a href="#zone5"><span class="hero__toc-no">03</span><span data-i18n="nav.zone5">第五區藥水</span></a></li>
           <li><a href="#hidden"><span class="hero__toc-no">04</span><span data-i18n="nav.hidden">隱藏旅程</span></a></li>
-          <li><a href="#areas"><span class="hero__toc-no">05</span><span data-i18n="nav.areas">區域門檻</span></a></li>
-          <li><a href="#gates"><span class="hero__toc-no">06</span><span data-i18n="nav.gates">大門與鑰匙</span></a></li>
-          <li><a href="#monsters"><span class="hero__toc-no">07</span><span data-i18n="nav.monsters">怪物圖鑑</span></a></li>
+          <li><a href="#gates"><span class="hero__toc-no">05</span><span data-i18n="nav.gates">大門與鑰匙</span></a></li>
+          <li><a href="#monsters"><span class="hero__toc-no">06</span><span data-i18n="nav.monsters">怪物圖鑑</span></a></li>
         </ol>
         </div>
         <!-- 首頁主視覺：夜晚島嶼的紅旗路線圖（SVG，見 icons.js #hero-map） -->
@@ -123,26 +121,19 @@
       </div>
     </section>
 
-    <section class="section" id="areas" aria-labelledby="areas-title">
-      <div class="container">
-        <header class="section__head">
-          <h2 id="areas-title" data-i18n="areas.title">區域門檻</h2>
-        </header>
-        <div id="areas-body"></div>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="gates" aria-labelledby="gates-title">
+    <!-- 大門與鑰匙：島嶼大門＋各區域門檻／鑰匙所需藥水（原「區域門檻」區塊已併入） -->
+    <section class="section" id="gates" aria-labelledby="gates-title">
       <div class="container">
         <header class="section__head">
           <h2 id="gates-title" data-i18n="gates.title">大門與鑰匙</h2>
           <p data-i18n="gates.intro"></p>
         </header>
         <div id="gates-body"></div>
+        <div id="areas-body" class="areas-body"></div>
       </div>
     </section>
 
-    <section class="section" id="monsters" aria-labelledby="monsters-title">
+    <section class="section section--alt" id="monsters" aria-labelledby="monsters-title">
       <div class="container">
         <header class="section__head">
           <h2 id="monsters-title" data-i18n="monsters.title">怪物圖鑑</h2>

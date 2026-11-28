@@ -41,7 +41,7 @@ python -m http.server 8000
    - 可以當加分：Popover API（`app.js` 有 `hidden` 屬性 fallback）、`@starting-style`、scroll-driven animation、View Transitions API（都包在 `@supports` 或功能偵測裡）。
    - 其他：原生 ES Modules、SVG sprite（`<use>` + CSS 自訂屬性換色）。不要引入框架或打包工具。
    - 改完要在 320 / 375 / 768px 寬、9 種語言檢查沒有橫向捲動。
-6. **區塊順序**：攻略重點 → 第四區藥水 → 第五區藥水 → 隱藏旅程 → 區域門檻 → 大門與鑰匙 → 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
+6. **區塊順序**：攻略重點 → 第四區藥水 → 第五區藥水 → 隱藏旅程 → 大門與鑰匙（含區域門檻、鑰匙所需藥水，兩者是同一件事，不要再拆開）→ 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
 7. **只有深色主題**：沒有亮色模式、沒有主題切換按鈕。
 8. **圖示一律用 SVG**（`icons.js`），不要用 emoji 或遊戲官方圖片。
 9. **字型**（Google Fonts 載入 Baloo 2 與 Chiron GoRound TC）：

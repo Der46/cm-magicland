@@ -14,8 +14,7 @@
     "zone4": "4구역 물약",
     "zone5": "5구역 물약",
     "strategy": "공략 요점",
-    "hidden": "숨겨진 여정",
-    "areas": "구역 조건"
+    "hidden": "숨겨진 여정"
   },
   "common": {
     "island": "섬 {n}",
@@ -200,7 +199,6 @@
     }
   },
   "areas": {
-    "title": "구역 조건",
     "thresholdTitle": "구역별 조건 보상",
     "keyPotionTitle": "구역별 열쇠에 필요한 물약",
     "keyPotionNote": "빨간 깃발 300K를 끝내고 조건 낮은 폭탄을 주운 뒤 각지에 남는 열쇠 조건입니다. 몬스터판 열쇠는 몬스터 도감을 보세요.",

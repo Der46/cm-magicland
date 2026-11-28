@@ -14,8 +14,7 @@
     "zone4": "Poções Zona 4",
     "zone5": "Poções Zona 5",
     "strategy": "Estratégia",
-    "hidden": "Jornada oculta",
-    "areas": "Limiares"
+    "hidden": "Jornada oculta"
   },
   "common": {
     "island": "Ilha {n}",
@@ -200,7 +199,6 @@
     }
   },
   "areas": {
-    "title": "Limiares",
     "thresholdTitle": "Recompensas de limiar por área",
     "keyPotionTitle": "Poções por chave em cada área",
     "keyPotionNote": "Limiares de chave que sobram em cada lugar depois das bandeiras vermelhas de 300K e das bombas de limiar baixo. Para chaves da edição de monstros, veja Monstros.",

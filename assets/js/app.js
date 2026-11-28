@@ -464,8 +464,8 @@ function renderAll() {
   renderPotions('zone4');
   renderPotions('zone5');
   renderHidden();
-  renderAreas();
   renderGates();
+  renderAreas(); // 區域門檻併在大門與鑰匙區塊下方
   renderMonsters();
   $('#year').textContent = new Date().getFullYear();
 }

@@ -14,8 +14,7 @@
     "zone4": "Ramuan Zona 4",
     "zone5": "Ramuan Zona 5",
     "strategy": "Strategi",
-    "hidden": "Perjalanan tersembunyi",
-    "areas": "Ambang area"
+    "hidden": "Perjalanan tersembunyi"
   },
   "common": {
     "island": "Pulau {n}",
@@ -200,7 +199,6 @@
     }
   },
   "areas": {
-    "title": "Ambang area",
     "thresholdTitle": "Hadiah ambang tiap area",
     "keyPotionTitle": "Ramuan per kunci tiap area",
     "keyPotionNote": "Ambang kunci yang tersisa di tiap tempat setelah bendera merah 300K dan bom ambang rendah. Untuk kunci di edisi monster, lihat Monster.",
