@@ -77,8 +77,7 @@ export default {
   strategy: null,
 
   islands: [
-    { no: 1, potions: null, hidden: null, thresholds: null, monsters: null },
-    { no: 2, potions: null, hidden: null, thresholds: null, monsters: null },
+    // 第 1、2 區不會有資料，所以不列出，頁面也不顯示
     {
       no: 3,
       scene: 's-isle-sakura', theme: 'sakura',
