@@ -1,8 +1,9 @@
 /* =========================================================
    魔法王國資訊站 — 樣式（僅深色主題）
 
-   設計方向（unslop）：夜晚叢林島嶼的藏寶路線圖。
-   介面安靜：一條帶色相的中性色階、一個青綠強調色；
+   設計方向（unslop）：魔法王國的世界地圖。紫色夜空、金色強調色、木頭路牌標題，
+   每個區塊底部是一段地景（雪村、冰原、沼澤、遺跡、熔岩轉盤、榮耀殿堂）。
+   介面安靜：一條帶色相的中性色階、一個金色強調色；
    色彩只留給「紅旗路線」與 SVG 插圖。間距在 4px 格線上。
 
    相容性優先（手機、LINE 內建瀏覽器、iOS 15+ Safari）：
@@ -29,23 +30,37 @@ table { border-collapse: collapse; width: 100%; }
 :root {
   color-scheme: dark;
 
-  /* 中性色階：背景 #071c1d（深青，夜晚的海） */
-  --bg: #071c1d;
-  --bg-deep: #051415;
-  --surface: #0b2526;
-  --raised: #10302f;
-  --raised-2: #163a39;
+  /* 中性色階：背景 #1c163e（紫色夜空） */
+  --bg: #1c163e;
+  --bg-deep: #130e2d;
+  --surface: #281f57;
+  --raised: #35296f;
+  --raised-2: #46378c;
 
-  /* 文字：背景色相（約 182°）的互補色相（約 2°），只調明度確保可讀 */
-  --text: hsl(2, 72%, 92%);
-  --text-2: hsl(2, 30%, 78%);
-  --muted: hsl(2, 16%, 62%);
-  --line: rgba(249, 221, 220, 0.09);
-  --line-strong: rgba(249, 221, 220, 0.16);
+  /* 文字：背景色相（約 249°）的互補色相（約 69°，淡象牙黃），只調明度確保可讀 */
+  --text: hsl(69, 48%, 93%);
+  --text-2: hsl(69, 20%, 81%);
+  --muted: hsl(69, 10%, 69%);
+  --line: rgba(255, 222, 150, 0.14);
+  --line-strong: rgba(255, 222, 150, 0.28);
 
   /* 唯一的介面強調色 */
-  --accent: #2dd4bf;
-  --accent-ink: #04201e;
+  --accent: #ffd66b;
+  --accent-ink: #3a2203;
+
+  /* 木頭路牌（區塊標題） */
+  --wood: #74441f;
+  --wood-dark: #472710;
+  --wood-light: #a5692f;
+
+  /* 各區塊的夜空底色；.land 最前層的地面用 --next 接到下一區 */
+  --sky-top: #211a52;
+  --sky-strategy: #18214f;
+  --sky-potions: #1a1a44;
+  --sky-hidden: #211a4e;
+  --sky-gates: #2a1540;
+  --sky-monsters: #2a1a3c;
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='%23fff6d6'%3E%3Ccircle cx='28' cy='40' r='1.2' opacity='.3'/%3E%3Ccircle cx='132' cy='92' r='.9' opacity='.3'/%3E%3Ccircle cx='214' cy='30' r='1.4' opacity='.3'/%3E%3Ccircle cx='288' cy='128' r='1' opacity='.3'/%3E%3Ccircle cx='70' cy='176' r='1.3' opacity='.25'/%3E%3Ccircle cx='182' cy='214' r='1' opacity='.3'/%3E%3Ccircle cx='258' cy='268' r='1.3' opacity='.25'/%3E%3Ccircle cx='40' cy='290' r='1' opacity='.3'/%3E%3Cpath d='M96 26l1.6 5.4 5.4 1.6-5.4 1.6-1.6 5.4-1.6-5.4-5.4-1.6 5.4-1.6zM236 180l1.6 5.4 5.4 1.6-5.4 1.6-1.6 5.4-1.6-5.4-5.4-1.6 5.4-1.6zM124 262l1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2 4-1.2z' opacity='.22'/%3E%3C/g%3E%3C/svg%3E");
 
   /* 有意義的顏色：紅旗（signature）、區域點、旗子階段 */
   --flag: #e5484d;
@@ -93,15 +108,39 @@ h4 { font-size: 15px; }
 
 /* ---------- layout ---------- */
 .container { width: calc(100% - 2 * var(--gutter)); max-width: 1216px; margin-left: auto; margin-right: auto; }
-.section { padding-top: var(--section); padding-bottom: var(--section); }
-.section--alt { background: var(--bg-deep); }
+.section { padding-top: var(--section); }
+.section, .hero { background-color: var(--sky); background-image: var(--stars); }
+#top { --sky: var(--sky-top); --next: var(--sky-strategy); }
+#strategy { --sky: var(--sky-strategy); --next: var(--sky-potions); }
+#potions { --sky: var(--sky-potions); --next: var(--sky-hidden); }
+#hidden { --sky: var(--sky-hidden); --next: var(--sky-gates); }
+#gates { --sky: var(--sky-gates); --next: var(--sky-monsters); }
+#monsters { --sky: var(--sky-monsters); --next: var(--bg-deep); }
+
+/* 背景地景：貼在區塊底部的橫幅，寬螢幕看到更多、手機看中間 */
+/* 往下多蓋 1px，縮放顯示時和下一區之間才不會露出接縫 */
+.land { width: 100%; height: 160px; margin: 48px 0 -1px; pointer-events: none; }
+.hero .land { height: 240px; margin-top: 24px; }
 .section__head { margin-bottom: 24px; display: grid; gap: 8px; }
+/* 區塊標題：木頭路牌，兩端釘子 */
+.section__head h2 {
+  position: relative; justify-self: start; max-width: 100%; padding: 8px 36px; margin-bottom: 4px;
+  background: var(--wood); color: #fff3cf;
+  border: 2px solid var(--wood-dark); border-radius: var(--r-ctrl);
+  box-shadow: inset 0 2px 0 var(--wood-light), inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 4px 0 rgba(0, 0, 0, 0.22);
+}
+.section__head h2::before, .section__head h2::after {
+  content: ''; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
+  background: var(--accent); border: 1px solid var(--wood-dark);
+}
+.section__head h2::before { left: 12px; }
+.section__head h2::after { right: 12px; }
 .section__head p { color: var(--text-2); max-width: 64ch; }
 
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(5, 20, 21, 0.92);
+  background: rgba(19, 14, 45, 0.94);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -220,13 +259,13 @@ h4 { font-size: 15px; }
 .lang-menu button[aria-current='true'] { color: var(--accent); font-weight: 500; }
 
 /* Hero：左文字、右路線圖 */
-.hero { padding: 80px 0; border-bottom: 1px solid var(--line); }
+.hero { padding-top: 64px; }
 .hero__inner { display: grid; gap: 40px; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 .hero__text { display: grid; gap: 24px; }
 .hero__version { color: var(--text-2); max-width: 48ch; }
 .hero__aside:empty { display: none; }
 .hero__title-wrap { display: flex; flex-wrap: nowrap; align-items: center; gap: 16px; }
-.hero__title { font-family: var(--font-display); font-weight: 600; color: var(--text); font-size: 44px; line-height: 1.08; }
+.hero__title { font-family: var(--font-display); font-weight: 600; color: var(--accent); font-size: 44px; line-height: 1.08; }
 .hero__map { width: 100%; height: auto; border-radius: var(--r-panel); border: 1px solid var(--line); }
 .hero__toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; border-top: 1px solid var(--line); padding-top: 16px; }
 .hero__toc a {
@@ -244,9 +283,9 @@ h4 { font-size: 15px; }
   display: inline-grid; place-items: center; align-content: center;
   width: 68px; height: 68px;
   border-radius: 50%;
-  border: 3px double #5eead4;
-  outline: 1px dashed rgba(94, 234, 212, 0.6); outline-offset: 3px;
-  color: #5eead4; line-height: 1.05; text-align: center;
+  border: 3px double #f3b7a4;
+  outline: 1px dashed rgba(243, 183, 164, 0.6); outline-offset: 3px;
+  color: #f3b7a4; line-height: 1.05; text-align: center;
   transform: rotate(18deg); opacity: 0.7;
   -webkit-user-select: none; user-select: none; pointer-events: none; white-space: nowrap;
 }
@@ -287,8 +326,8 @@ h4 { font-size: 15px; }
 .item__qty { color: var(--text-2); font-variant-numeric: tabular-nums; }
 
 .tag { display: inline-block; padding: 2px 8px; border-radius: var(--r-tag); font-size: 12px; font-weight: 500; white-space: nowrap; border: 1px solid var(--line-strong); }
-.tag--priority { color: var(--accent); border-color: rgba(45, 212, 191, 0.4); }
-.tag--must { color: var(--flag); border-color: rgba(229, 72, 77, 0.4); }
+.tag--priority { color: var(--accent); border-color: rgba(255, 214, 107, 0.45); }
+.tag--must { color: #ff9a9c; border-color: rgba(229, 72, 77, 0.6); }
 
 /* 紅旗記號（signature） */
 .flag-mark { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
@@ -398,7 +437,7 @@ h4 { font-size: 15px; }
 .cell { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 4px 8px; border-radius: 6px; background: var(--surface); font-size: 13px; }
 .cell__i { font-size: 11px; color: var(--muted); }
 .cell__v { font-weight: 500; }
-.cell--cyclops { background: #372c2e; box-shadow: inset 0 0 0 1px rgba(229, 72, 77, 0.55); }
+.cell--cyclops { background: #4a2450; box-shadow: inset 0 0 0 1px rgba(229, 72, 77, 0.55); }
 .potion-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; color: var(--text-2); }
 .potion-total strong { font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1; color: var(--accent); }
 .potion-total .muted { font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -471,7 +510,7 @@ h4 { font-size: 15px; }
 .summary { color: var(--text-2); font-size: 14px; }
 .monster-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .monster { display: grid; grid-template-rows: auto auto 1fr; overflow: hidden; }
-.monster--priority { border-color: rgba(45, 212, 191, 0.35); }
+.monster--priority { border-color: rgba(255, 214, 107, 0.5); }
 .monster__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--line); }
 .monster__avatar { position: relative; width: 64px; height: 64px; border-radius: var(--r-card); display: grid; place-items: center; background: var(--raised); }
 .monster__art { width: 56px; height: 56px; }
@@ -513,7 +552,8 @@ h4 { font-size: 15px; }
 }
 @media (max-width: 959px) {
   :root { --section: 64px; --gutter: 24px; }
-  .hero { padding: 48px 0; }
+  .hero { padding-top: 48px; }
+  .hero .land { height: 200px; }
   .hero__title { font-size: 36px; }
   .strategy-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strategy-row .card:last-child { grid-column: 1 / -1; }
@@ -525,9 +565,14 @@ h4 { font-size: 15px; }
   html { scroll-padding-top: var(--header-h); }
   h2 { font-size: 24px; }
   .section__head { margin-bottom: 16px; gap: 4px; }
+  .section__head h2 { padding: 6px 28px; }
+  .section__head h2::before { left: 9px; }
+  .section__head h2::after { right: 9px; }
+  .land { height: 80px; margin-top: 24px; }
+  .hero .land { height: 124px; margin-top: 8px; }
   .section__head p { font-size: 14px; }
 
-  .hero { padding: 24px 0; }
+  .hero { padding-top: 24px; }
   .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hero__text { gap: 12px; }
   .hero__title { font-size: 32px; }
@@ -572,7 +617,21 @@ h4 { font-size: 15px; }
   .isle__note { margin-top: 4px; }
   .potion-total strong, .hidden-summary__total strong { font-size: 28px; }
 
-  /* 隱藏旅程、怪物 */
+  /* 隱藏旅程、怪物：左右切換的卡片。左右各露出一點鄰卡 */
+  .deck__track {
+    position: relative; display: flex; gap: 8px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter);
+    overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .deck__track::-webkit-scrollbar { display: none; }
+  .deck__track > * { flex: 0 0 100%; min-width: 0; align-content: start; scroll-snap-align: center; scroll-snap-stop: always; }
+  .deck__nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .deck__btn {
+    display: grid; place-items: center; width: 56px; height: 44px; padding: 0; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: var(--r-ctrl); background: var(--raised); color: var(--accent);
+  }
+  .deck__btn:active { background: var(--raised-2); }
+  .deck__count { font-family: var(--font-display); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .quest-grid, .quest-extras, .monster-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .quest-extras { margin-top: 12px; }
   .quest__head { padding: 12px 16px 8px; align-items: baseline; }

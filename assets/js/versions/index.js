@@ -13,10 +13,11 @@ import v7 from './v7.js';
 
 export const VERSIONS = [v5, v7];
 
-/** 第一次進站顯示的版本。7 島資料補齊後改成 '7' 即可 */
-export const DEFAULT_VERSION = '5';
+/** 進站預設顯示的版本 */
+export const DEFAULT_VERSION = '7';
 
-const STORAGE_KEY = 'magicland.version';
+/** 只存使用者自己按切換按鈕的選擇。舊的 'magicland.version' 會在進站時自動寫入，不代表使用者選過，所以不再讀取 */
+const STORAGE_KEY = 'magicland.versionChoice';
 const find = (id) => VERSIONS.find((v) => v.id === id);
 
 /** 依 ?ver= → localStorage → 預設 的順序決定版本 */

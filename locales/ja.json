@@ -20,7 +20,9 @@
     "zone": "ゾーン{n}",
     "all": "すべて",
     "new": "NEW",
-    "language": "言語"
+    "language": "言語",
+    "prevCard": "前のカード",
+    "nextCard": "次のカード"
   },
   "version": {
     "label": "バージョンを選択",

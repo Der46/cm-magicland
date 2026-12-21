@@ -20,7 +20,9 @@
     "zone": "Zona {n}",
     "all": "Todas",
     "new": "NUEVO",
-    "language": "Idioma"
+    "language": "Idioma",
+    "prevCard": "Tarjeta anterior",
+    "nextCard": "Tarjeta siguiente"
   },
   "version": {
     "label": "Elegir versión",

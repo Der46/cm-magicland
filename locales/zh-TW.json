@@ -20,7 +20,9 @@
     "zone": "第{n}區",
     "all": "全部",
     "new": "NEW",
-    "language": "語言"
+    "language": "語言",
+    "prevCard": "上一張",
+    "nextCard": "下一張"
   },
   "version": {
     "label": "選擇版本",

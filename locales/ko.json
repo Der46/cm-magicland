@@ -20,7 +20,9 @@
     "zone": "{n}구역",
     "all": "전체",
     "new": "NEW",
-    "language": "언어"
+    "language": "언어",
+    "prevCard": "이전 카드",
+    "nextCard": "다음 카드"
   },
   "version": {
     "label": "버전 선택",

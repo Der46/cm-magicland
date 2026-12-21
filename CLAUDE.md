@@ -12,6 +12,7 @@ assets/js/i18n.js     i18n：語言偵測、載入 JSON、t()、套用 data-i18n
 assets/js/data.js     5 島版的遊戲資料（藥水、怪物、隱藏旅程、區域門檻、攻略重點）與語言清單
 assets/js/versions/   版本設定：index.js（版本清單、預設版本、偵測與記住選擇）、v5.js、v7.js
 assets/js/icons.js    SVG sprite：道具圖示（#i-{id}）、怪物造型（#m-{name}）、瀑布大門場景（#g-waterfall，首頁路線圖使用）、攻略重點小場景（#s-*）、網站 Logo 城堡（#i-castle，與 favicon.svg 相同造型），原創繪製
+assets/js/lands.js   各區塊底部的背景地景（雪村、冰原、沼澤、遺跡、熔岩轉盤、榮耀殿堂），原創 SVG
 locales/*.json        9 種語言的翻譯字串
 favicon.svg
 .nojekyll             讓 GitHub Pages 跳過 Jekyll
@@ -36,7 +37,7 @@ python -m http.server 8000
 - **補 7 島資料**：只改 `v7.js` 對應那一區的欄位（格式寫在檔頭），並補上 `calc` 的規則；新道具、怪物、地點、任務名稱再補 locales 與 icons。不用改 `index.html` 或 `app.js`。說明文字（`sections`、`strategy.ns`、`noteKey`）用 7 島自己的 i18n key，不要共用 5 島的。
 - **第 3 島藥水**：以使用者提供的試算表為準，小計與總計一律由步驟加總計算。唯一不符的是 15K–80K 的 🚩0/3：表上小計 36,000 只加到最後兩步，步驟加總是 100,000，網站用 100,000（全島 1,285,500 → 1.28M，不是表上的 1.22M）。獎勵分頁用 `label` / `reward`，不是下注倍數；5K–99K 是「鬼寶箱」（`ghostChest`）。
 - **各島風格**：打開該島資料時，用 `scene`（`icons.js` 的原創 SVG 場景）與 `theme`（`style.css` 的 `.isle--{theme}` 色票）呈現，版面沿用同一套。第 3 島是日式庭園 `s-isle-sakura` / `sakura`。4–7 島之後照同樣做法加。這是「介面只有一個強調色」的例外，只限該島的區塊內。
-- 版本決定順序：`?ver=` → `localStorage['magicland.version']` → `DEFAULT_VERSION`（`versions/index.js`，目前是 `'5'`；7 島補齊後改成 `'7'`）。
+- 版本決定順序：`?ver=` → `localStorage['magicland.versionChoice']` → `DEFAULT_VERSION`（`versions/index.js`，目前是 `'7'`，使用者要求進站預設 7 島版）。**只有使用者按切換按鈕才會記住**，進站時不可自動寫入。
 - 切換按鈕固定在頁首並標示適用日期。每個版本各自記住選到的區與下注倍數。
 - 首頁右側：版本還有待補欄位時顯示「各區資料狀態」表，否則顯示 `heroMap` 路線圖。
 
@@ -56,6 +57,7 @@ python -m http.server 8000
    - 可以當加分：Popover API（`app.js` 有 `hidden` 屬性 fallback）、`@starting-style`、scroll-driven animation、View Transitions API（都包在 `@supports` 或功能偵測裡）。
    - 其他：原生 ES Modules、SVG sprite（`<use>` + CSS 自訂屬性換色）。不要引入框架或打包工具。
    - 改完要在 320 / 375 / 768px 寬、9 種語言、兩個版本檢查沒有橫向捲動。
+   - **767px 以下的左右切換卡片**：隱藏旅程與怪物圖鑑用 `deck()` 一次顯示一張（CSS scroll-snap 滑動＋左右箭頭＋張數，頭尾相接），桌機維持格狀。同一疊的折疊會一起展開或收起。不要改回手機直向長列表。
    - **767px 以下的折疊**：隱藏任務的「各步驟藥水」、怪物的「各段血量與獎勵」用 `fold()` 收起，桌機直接攤開。總藥水量與最終／任務獎勵屬於核心內容，不可收進折疊。
    - 觸控元件（按鈕、分頁、折疊列）高度約 44px；分頁平均分滿整列，超過 5 個時改 4 欄多列。
 6. **區塊順序**：攻略重點 → 藥水需求（第四、五區合併成一個區塊，用分頁切換；舊連結 `#zone4`、`#zone5` 會開到對應的區）→ 隱藏旅程 → 大門與鑰匙（**只放「各區域門檻獎勵」表**；島嶼大門卡片與各區域鑰匙所需藥水已依使用者要求移除，不要加回）→ 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
@@ -64,14 +66,15 @@ python -m http.server 8000
 9. **字型**（Google Fonts 載入 Baloo 2 與 Chiron GoRound TC）：
    - 內文 `--font-body`：`"Chiron GoRound TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, "Segoe UI", sans-serif`
    - 標題／數字 `--font-display`：`"Baloo 2", "Chiron GoRound TC", -apple-system, "Segoe UI", sans-serif`
-10. **文字顏色**：`--text` / `--muted` 取背景色 `#071c1d`（色相約 182°）的互補色相（約 2°，淡珊瑚粉），只調明度確保可讀；改背景色時要一起重算。
+10. **文字顏色**：`--text` / `--muted` 取背景色 `#1c163e`（色相約 249°）的互補色相（約 69°，淡象牙黃），只調明度確保可讀；改背景色時要一起重算。
 
 ## 設計方向（以 unslop skill 監督）
 
-- **方向**：夜晚叢林島嶼的藏寶路線圖。玩家用來規劃魔法王國路線：每條路要多少藥水、大門／怪物／隱藏任務給什麼。
+- **方向**：魔法王國的世界地圖（使用者指定參考 Magical Land 攻略圖的主題與配色）：紫色夜空、金色強調色、木頭路牌標題（`.section__head h2`）。玩家用來規劃魔法王國路線：每條路要多少藥水、大門／怪物／隱藏任務給什麼。
+- **背景地景**：每個區塊底部放一條 `.land`（`lands.js`），順序是雪村 → 冰原 → 沼澤 → 遺跡 → 熔岩轉盤 → 榮耀殿堂。只放在內容下方，不可墊在文字後面。最前層地面用 `--next`（下一區的底色）接續；底色在 `style.css` 的 `--sky-*`。重要物件放在畫面中央 830 單位內，手機才看得到。
 - **攻略重點以圖為主**：任務路線用三張 SVG 小場景（`#s-route1/2/3`），藥水路線用「圖示＋短標籤」的流程（`strategy.*s` 短標籤），完整句子收在「看說明」`<details>` 裡。不要再改回大段文字。SVG 場景裡只放數字與符號，不放文字（避免翻譯問題）。
-- **介面安靜**：背景、卡片、邊框、文字都來自 `style.css` tokens 的同一條中性色階；介面只有一個強調色 `--accent`（青綠），用在選取狀態、主要總數。
-- **色彩只留給重點**：紅旗路線（藥水格子、`.flag-mark`、`.step--flag`）與 SVG 插圖（怪物、大門、首頁路線圖 `#hero-map`）。區域只用小色點 `.zone-dot`。
+- **介面安靜**：背景、卡片、邊框、文字都來自 `style.css` tokens 的同一條中性色階；介面只有一個強調色 `--accent`（金色），用在站名、選取狀態、主要總數。
+- **色彩只留給重點**：紅旗路線（藥水格子、`.flag-mark`、`.step--flag`）與 SVG 插圖（怪物、大門、背景地景、首頁路線圖 `#hero-map`）。區域只用小色點 `.zone-dot`。
 - **Signature**：紅旗記號只用在「屬於紅旗路線的步驟」，不要拿來當裝飾。
 - 間距在 4px 格線（0.25rem 倍數）；圓角依尺寸：標籤 6、按鈕 8、卡片 14、面板 16，不要全部做成膠囊。
 - 字重只用 400–600；不要漸層文字、漸層背景、發光、大寫加字距的標籤、驚嘆號、emoji。

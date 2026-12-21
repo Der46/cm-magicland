@@ -20,7 +20,9 @@
     "zone": "Khu {n}",
     "all": "Tất cả",
     "new": "MỚI",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "prevCard": "Thẻ trước",
+    "nextCard": "Thẻ sau"
   },
   "version": {
     "label": "Chọn phiên bản",

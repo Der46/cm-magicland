@@ -1,6 +1,8 @@
-// SVG 圖示 sprite（原創向量繪製，非遊戲素材）。
+// SVG 圖示 sprite（原創向量繪製，非遊戲素材）。背景地景在 lands.js。
 // 道具：<use href="#i-{id}">；怪物：<use href="#m-{name}">。
 // 寶箱等共用造型透過 CSS 自訂屬性（--c1 / --c2）在 <use> 內換色。
+
+import { lands } from './lands.js';
 
 const chestBase = `
   <symbol id="chest-base" viewBox="0 0 32 32">
@@ -110,9 +112,9 @@ const items = `
 
   <!-- 網站 Logo：魔法城堡 -->
   <symbol id="i-castle" viewBox="0 0 32 32">
-    <rect x="1" y="1" width="30" height="30" rx="7" fill="#0f3d3a"/>
+    <rect x="1" y="1" width="30" height="30" rx="7" fill="#33277a"/>
     <circle cx="24" cy="8" r="2.2" fill="#fde68a"/>
-    <path d="M1 25q15-4 30 0v-0 1a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5z" fill="#166534"/>
+    <path d="M1 25q15-4 30 0v-0 1a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5z" fill="#c9d8f8"/>
     <rect x="9" y="14" width="14" height="12" fill="#cbd5e1" stroke="#334155" stroke-width=".8"/>
     <path d="M9 14v-2h2v2h2.5v-2h2v2h2.5v-2h2v2h1" fill="none" stroke="#334155" stroke-width=".8"/>
     <rect x="9" y="12" width="2" height="2" fill="#cbd5e1"/><rect x="13.5" y="12" width="2" height="2" fill="#cbd5e1"/><rect x="18" y="12" width="2" height="2" fill="#cbd5e1"/>
@@ -223,7 +225,9 @@ const items = `
   <!-- 介面用線條圖示（跟著文字顏色） -->
   <symbol id="u-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-  </symbol>`;
+  </symbol>
+  <symbol id="u-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="u-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>`;
 
 /* ---------- 攻略重點的小場景（160×100；只用數字與符號，不放文字，避免翻譯問題） ---------- */
 const flagPin = (x, y) =>
@@ -281,8 +285,8 @@ const scenes = `
 /* ---------- 首頁路線圖（夜晚的島嶼、紅旗路線） ---------- */
 const heroMap = `
   <symbol id="hero-map" viewBox="0 0 560 400">
-    <rect width="560" height="400" rx="20" fill="#0b2426"/>
-    <path d="M40 70q50 4 80-6M380 360q60-6 120 2M440 60q40-4 80 4" stroke="#1d4a4c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect width="560" height="400" rx="20" fill="#1c2f66"/>
+    <path d="M40 70q50 4 80-6M380 360q60-6 120 2M440 60q40-4 80 4" stroke="#4a68b8" stroke-width="2" fill="none" stroke-linecap="round"/>
     <path d="M70 330q-40-60 10-130 30-50 20-90 40-50 120-40 70 0 120-30 80-30 140 20 50 40 30 110 40 60-10 130-60 70-190 60-150-10-230-30z" fill="#1c3d2b" stroke="#3b5a3a" stroke-width="3"/>
     <g fill="#163222">
       <circle cx="130" cy="150" r="22"/><circle cx="155" cy="135" r="18"/><circle cx="250" cy="110" r="20"/>
@@ -461,7 +465,7 @@ const isleScenes = `
 export function injectSprite() {
   if (document.getElementById('icon-sprite')) return;
   const holder = document.createElement('div');
-  holder.innerHTML = `<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inline-size:0;block-size:0;overflow:hidden">${chestBase}${items}${monsters}${gates}${heroMap}${scenes}${isleScenes}</svg>`;
+  holder.innerHTML = `<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inline-size:0;block-size:0;overflow:hidden">${chestBase}${items}${monsters}${gates}${heroMap}${scenes}${isleScenes}${lands}</svg>`;
   document.body.prepend(holder.firstElementChild);
 }
 

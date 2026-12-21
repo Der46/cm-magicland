@@ -20,7 +20,7 @@ const firstReady = (field) => Math.max(0, islandsWith(V, field).findIndex((i) =>
 /** 每個版本各記自己選到的區、下注倍數，切換版本不互相影響 */
 const uiByVersion = {};
 const ui = () => {
-  if (!uiByVersion[V.id]) uiByVersion[V.id] = { potions: firstReady('potions'), bet: {}, hidden: firstReady('hidden'), monsters: 'all' };
+  if (!uiByVersion[V.id]) uiByVersion[V.id] = { potions: firstReady('potions'), bet: {}, hidden: firstReady('hidden'), monsters: 'all', card: { hidden: 0, monsters: 0 } };
   return uiByVersion[V.id];
 };
 
@@ -42,6 +42,55 @@ const pendingCard = (title) => `<div class="card pending">
 const smallScreen = matchMedia('(max-width: 767px)');
 const fold = (label, html) =>
   smallScreen.matches ? `<details class="fold"><summary>${esc(label)}</summary>${html}</details>` : html;
+
+/* ---------- 手機版：左右切換的卡片（隱藏旅程、怪物圖鑑） ---------- */
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/** 桌機是格狀排列；手機一次一張，可左右滑動或按箭頭 */
+function deck(id, gridClass, cards, label) {
+  if (!smallScreen.matches || cards.length < 2) return `<div class="${gridClass}">${cards.join('')}</div>`;
+  const btn = (dir, name, key) =>
+    `<button type="button" class="deck__btn" data-deck="${id}" data-dir="${dir}" aria-label="${esc(t(key))}">${icon(`u-${name}`, 'ico')}</button>`;
+  return `<div class="deck" id="${id}-deck" role="group" aria-label="${esc(label)}">
+    <div class="deck__nav">
+      ${btn(-1, 'prev', 'common.prevCard')}
+      <p class="deck__count" aria-live="polite"></p>
+      ${btn(1, 'next', 'common.nextCard')}
+    </div>
+    <div class="deck__track">${cards.join('')}</div>
+  </div>`;
+}
+
+const deckTrack = (id) => $(`#${id}-deck .deck__track`);
+const deckStep = (track) => track.children[1].offsetLeft - track.children[0].offsetLeft;
+
+function setCard(id, i) {
+  ui().card[id] = i;
+  $(`#${id}-deck .deck__count`).textContent = `${i + 1} / ${deckTrack(id).children.length}`;
+}
+
+/** 滑動時更新張數。按箭頭的捲動途中不更新，連按才會一張一張往前 */
+const deckTimer = {};
+function onDeckScroll(id, track) {
+  const sync = () => {
+    delete deckTimer[id];
+    if (!track.isConnected) return;
+    const i = Math.min(track.children.length - 1, Math.max(0, Math.round(track.scrollLeft / deckStep(track))));
+    if (i !== ui().card[id]) setCard(id, i);
+  };
+  clearTimeout(deckTimer[id]);
+  deckTimer[id] = setTimeout(sync, 100);
+}
+
+/** 跳到第 i 張；重新繪製（例如切換語言）後也用它回到原本那張 */
+function goToCard(id, i, smooth) {
+  const track = deckTrack(id);
+  if (!track) return;
+  track.style.scrollBehavior = smooth && !calm.matches ? 'smooth' : 'auto';
+  track.scrollLeft = i * deckStep(track);
+  setCard(id, i);
+}
 
 /* ---------- 數字格式 ---------- */
 
@@ -81,7 +130,7 @@ const potionIsland = () => islandsWith(V, 'potions')[ui().potions];
 const tabs = {
   potions: { get: () => ui().potions, set: (i) => { ui().potions = i; }, render: () => renderPotions() },
   bet: { get: () => ui().bet[potionIsland().no] || 0, set: (i) => { ui().bet[potionIsland().no] = i; }, render: () => renderPotions() },
-  hidden: { get: () => ui().hidden, set: (i) => { ui().hidden = i; }, render: () => renderHidden() },
+  hidden: { get: () => ui().hidden, set: (i) => { ui().hidden = i; ui().card.hidden = 0; }, render: () => renderHidden() },
 };
 
 /** items: [{ text, pending? }]；超過 5 個時手機改成 4 欄多列 */
@@ -318,22 +367,23 @@ function renderHidden() {
     <div role="tabpanel" id="hidden-panel" aria-labelledby="hidden-tab-${ui().hidden}">
       ${island.hidden ? hiddenPanel(island.hidden) : pendingCard(zoneName(island.no))}
     </div>`;
+  goToCard('hidden', ui().card.hidden);
 }
 
 function hiddenPanel(data) {
-  const extras = data.extras
-    ? `<div class="quest-extras">
-        ${data.extras
-          .map(
-            (e) => `<article class="card quest-extra">
+  const quests = data.quests.map((q) => questCard(q, data.flagBet));
+  const extras = (data.extras || []).map(
+    (e) => `<article class="card quest-extra">
               <h3>${esc(t(`hidden.quests.${e.id}`))}</h3>
               <p class="quest-extra__cost">${e.c ? figure(e.c, 'num--lg') : `<span class="muted">${esc(t('hidden.enemiesNote'))}</span>`}</p>
               <div class="quest__reward"><span class="muted">${esc(t('hidden.questReward'))}</span>${itemList(e.reward)}</div>
             </article>`,
-          )
-          .join('')}
-      </div>`
-    : '';
+  );
+  const label = t('nav.hidden');
+  // 手機把另外的任務接在同一疊卡片後面；桌機另成一列
+  const body = smallScreen.matches
+    ? deck('hidden', 'quest-grid', quests.concat(extras), label)
+    : deck('hidden', 'quest-grid', quests, label) + (extras.length ? `<div class="quest-extras">${extras.join('')}</div>` : '');
 
   return `<div class="hidden-summary">
       <p class="hidden-summary__total">
@@ -343,8 +393,7 @@ function hiddenPanel(data) {
       </p>
       ${data.noteKey ? `<p class="muted">${esc(t(data.noteKey))}</p>` : ''}
     </div>
-    <div class="quest-grid">${data.quests.map((q) => questCard(q, data.flagBet)).join('')}</div>
-    ${extras}`;
+    ${body}`;
 }
 
 /* ---------- 大門與鑰匙（只放各區域門檻獎勵） ---------- */
@@ -408,8 +457,9 @@ function renderMonsters() {
         : ''}
     </div>
     ${list.length
-      ? `<div class="monster-grid">${list.map(monsterCard).join('')}</div>`
+      ? deck('monsters', 'monster-grid', list.map(monsterCard), t('nav.monsters'))
       : pendingCard(zone === 'all' ? '' : zoneName(zone))}`;
+  goToCard('monsters', ui().card.monsters);
 }
 
 function monsterCard(m) {
@@ -551,7 +601,7 @@ function renderAll() {
 
 async function changeLanguage(code) {
   const run = async () => { if (await setLanguage(code)) renderAll(); };
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (document.startViewTransition && !calm.matches) {
     // 快速連點時前一個 transition 會被中止；吞掉 ready 的 AbortError，只等 DOM 更新完成
     const vt = document.startViewTransition(run);
     vt.ready.catch(() => {});
@@ -572,9 +622,19 @@ document.addEventListener('click', (e) => {
   }
   const verBtn = e.target.closest('[data-version]');
   if (verBtn) { changeVersion(verBtn.dataset.version); return; }
+  const arrow = e.target.closest('[data-deck]');
+  if (arrow) {
+    const id = arrow.dataset.deck;
+    const n = deckTrack(id).children.length;
+    const next = ui().card[id] + Number(arrow.dataset.dir);
+    // 頭尾相接；繞回去時直接跳，不捲過整疊
+    goToCard(id, (next + n) % n, next >= 0 && next < n);
+    return;
+  }
   const seg = e.target.closest('.segmented__btn[data-zone]');
   if (seg) {
     ui().monsters = seg.dataset.zone === 'all' ? 'all' : Number(seg.dataset.zone);
+    ui().card.monsters = 0;
     renderMonsters();
     $(`.segmented__btn[data-zone="${seg.dataset.zone}"]`).focus({ preventScroll: true });
     return;
@@ -582,6 +642,18 @@ document.addEventListener('click', (e) => {
   const tab = e.target.closest('.tab[data-group]');
   if (tab) selectTab(tab.dataset.group, Number(tab.dataset.idx));
 });
+
+// 滑動卡片時更新張數（scroll、toggle 不會冒泡，用 capture）
+document.addEventListener('scroll', (e) => {
+  if (e.target.classList?.contains('deck__track')) onDeckScroll(e.target.parentElement.id.replace('-deck', ''), e.target);
+}, true);
+
+// 展開一張的步驟，同一疊的其他張也一起展開，左右滑就能直接比較
+document.addEventListener('toggle', (e) => {
+  const track = e.target.closest?.('.deck__track');
+  if (!track) return;
+  for (const d of track.querySelectorAll('.fold')) if (d.open !== e.target.open) d.open = e.target.open;
+}, true);
 
 // 分頁鍵盤操作（WAI-ARIA Tabs pattern）
 document.addEventListener('keydown', (e) => {
@@ -660,7 +732,6 @@ addEventListener('hashchange', () => { if (/^#zone\d$/.test(location.hash)) open
 injectSprite();
 setLanguage(detectLanguage()).then(() => {
   renderAll();
-  rememberVersion(V);
   // 內容是 JS 產生的，載入後再捲到網址上的區塊
   if (location.hash) openHash();
 });

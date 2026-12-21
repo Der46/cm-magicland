@@ -20,7 +20,9 @@
     "zone": "Zona {n}",
     "all": "Semua",
     "new": "BARU",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "prevCard": "Kartu sebelumnya",
+    "nextCard": "Kartu berikutnya"
   },
   "version": {
     "label": "Pilih versi",

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>魔法王國攻略資訊站</title>
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#071c1d">
+  <meta name="theme-color" content="#1c163e">
   <meta property="og:type" content="website">
   <meta property="og:title" content="魔法王國攻略資訊站">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -19,6 +19,7 @@
   <link rel="modulepreload" href="assets/js/versions/v7.js">
   <link rel="modulepreload" href="assets/js/i18n.js">
   <link rel="modulepreload" href="assets/js/icons.js">
+  <link rel="modulepreload" href="assets/js/lands.js">
   <link rel="stylesheet" href="assets/css/style.css">
   <script type="module" src="assets/js/app.js"></script>
 </head>
@@ -61,6 +62,7 @@
   </header>
 
   <main id="main">
+    <!-- 每個區塊底部的 .land 是背景地景（lands.js），純裝飾 -->
     <section class="hero" id="top">
       <div class="container hero__inner">
         <div class="hero__text">
@@ -86,6 +88,7 @@
         <!-- 首頁主視覺：路線圖（icons.js #hero-map），或各區資料狀態表（版本還有待補資料時） -->
         <div class="hero__aside" id="hero-aside"></div>
       </div>
+      <svg class="land" viewBox="0 0 2400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#l-village" /></svg>
     </section>
 
     <section class="section" id="strategy" aria-labelledby="strategy-title">
@@ -95,16 +98,18 @@
         </header>
         <div id="strategy-body"></div>
       </div>
+      <svg class="land" viewBox="0 0 2400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#l-ice" /></svg>
     </section>
 
     <!-- 藥水需求：各區共用一個區塊，用分頁切換區與下注倍數 -->
-    <section class="section section--alt" id="potions" aria-labelledby="potions-title">
+    <section class="section" id="potions" aria-labelledby="potions-title">
       <div class="container">
         <header class="section__head">
           <h2 id="potions-title">藥水需求</h2>
         </header>
         <div id="potions-body"></div>
       </div>
+      <svg class="land" viewBox="0 0 2400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#l-swamp" /></svg>
     </section>
 
     <section class="section" id="hidden" aria-labelledby="hidden-title">
@@ -116,10 +121,11 @@
         <div id="hidden-body"></div>
         <p class="note" id="hidden-note"></p>
       </div>
+      <svg class="land" viewBox="0 0 2400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#l-ruins" /></svg>
     </section>
 
     <!-- 大門與鑰匙：只放各區域門檻獎勵表 -->
-    <section class="section section--alt" id="gates" aria-labelledby="gates-title">
+    <section class="section" id="gates" aria-labelledby="gates-title">
       <div class="container">
         <header class="section__head">
           <h2 id="gates-title" data-i18n="gates.title">大門與鑰匙</h2>
@@ -127,6 +133,7 @@
         </header>
         <div id="gates-body"></div>
       </div>
+      <svg class="land" viewBox="0 0 2400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#l-lava" /></svg>
     </section>
 
     <section class="section" id="monsters" aria-labelledby="monsters-title">
@@ -138,6 +145,7 @@
         <div id="monsters-body"></div>
         <p class="note" id="monsters-note"></p>
       </div>
+      <svg class="land" viewBox="0 0 2400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#l-hall" /></svg>
     </section>
   </main>
 
