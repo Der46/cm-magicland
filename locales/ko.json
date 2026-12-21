@@ -105,6 +105,10 @@
     "contactLink": "LINE 커뮤니티에 참여",
     "contactAfter": "한 뒤 @CSL을 태그해 주세요."
   },
+  "teams": {
+    "hint": "팀을 눌러 확인하세요",
+    "close": "닫기"
+  },
   "strategy": {
     "title": "공략 요점",
     "routeTitle": "퀘스트 경로",

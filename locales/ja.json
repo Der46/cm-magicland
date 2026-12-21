@@ -105,6 +105,10 @@
     "contactLink": "LINEコミュニティに参加",
     "contactAfter": "して @CSL をメンションしてください。"
   },
+  "teams": {
+    "hint": "チームをタップして表示",
+    "close": "閉じる"
+  },
   "strategy": {
     "title": "攻略のコツ",
     "routeTitle": "クエストのルート",

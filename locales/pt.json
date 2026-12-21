@@ -105,6 +105,10 @@
     "contactLink": "entre na comunidade do LINE",
     "contactAfter": " e marque @CSL."
   },
+  "teams": {
+    "hint": "Toque num time para ver",
+    "close": "Fechar"
+  },
   "strategy": {
     "title": "Estratégia",
     "routeTitle": "Rota de missões",

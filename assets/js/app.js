@@ -4,6 +4,7 @@ import { LANGUAGES } from './data.js';
 import { VERSIONS, detectVersion, rememberVersion, islandsWith } from './versions/index.js';
 import { t, detectLanguage, setLanguage, getLanguage } from './i18n.js';
 import { injectSprite, icon } from './icons.js';
+import { initTeams } from './teams.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -730,6 +731,7 @@ addEventListener('hashchange', () => { if (/^#zone\d$/.test(location.hash)) open
 
 // 不用 top-level await，讓 iOS 15 以前的 Safari / LINE 內建瀏覽器也能執行
 injectSprite();
+initTeams();
 setLanguage(detectLanguage()).then(() => {
   renderAll();
   // 內容是 JS 產生的，載入後再捲到網址上的區塊

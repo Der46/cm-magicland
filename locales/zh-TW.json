@@ -105,6 +105,10 @@
     "contactLink": "加入 LINE 社群",
     "contactAfter": "，加入後請標記 @CSL"
   },
+  "teams": {
+    "hint": "點選隊伍查看",
+    "close": "關閉"
+  },
   "strategy": {
     "title": "攻略重點",
     "routeTitle": "任務路線",

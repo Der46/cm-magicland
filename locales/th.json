@@ -105,6 +105,10 @@
     "contactLink": "เข้าร่วมชุมชน LINE",
     "contactAfter": " แล้วแท็ก @CSL"
   },
+  "teams": {
+    "hint": "แตะที่ทีมเพื่อดู",
+    "close": "ปิด"
+  },
   "strategy": {
     "title": "เคล็ดลับ",
     "routeTitle": "เส้นทางภารกิจ",

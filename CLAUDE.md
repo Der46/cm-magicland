@@ -13,6 +13,8 @@ assets/js/data.js     5 島版的遊戲資料（藥水、怪物、隱藏旅程�
 assets/js/versions/   版本設定：index.js（版本清單、預設版本、偵測與記住選擇）、v5.js、v7.js
 assets/js/icons.js    SVG sprite：道具圖示（#i-{id}）、怪物造型（#m-{name}）、瀑布大門場景（#g-waterfall，首頁路線圖使用）、攻略重點小場景（#s-*）、網站 Logo 城堡（#i-castle，與 favicon.svg 相同造型），原創繪製
 assets/js/lands.js   各區塊底部的背景地景（雪村、冰原、沼澤、遺跡、熔岩轉盤、榮耀殿堂），原創 SVG
+assets/js/teams.js    大佬群 Logo 視窗（頁尾與標題旁印章共用）
+mark.webp、team-*.webp 大佬群 logo 與四個隊伍截圖
 locales/*.json        9 種語言的翻譯字串
 favicon.svg
 .nojekyll             讓 GitHub Pages 跳過 Jekyll
@@ -48,9 +50,12 @@ python -m http.server 8000
 3. **頁尾**：
    - 免責聲明分兩行（locale 字串內用 `\n`，CSS `white-space: pre-line`）。
    - 聯絡網頁開發者：LINE 社群邀請連結（`index.html` 內 `.site-footer__contact`），文字請使用者加入後標記 @CSL（`footer.contactLead / contactLink / contactAfter`）。
-   - 署名 `© {year} 大佬群CSL製作`，`{year}` 由 `app.js` 以 `new Date().getFullYear()` 帶入（`#year`）。此文字**不翻譯**。
-4. **浮水印**：`#top` 區塊中 `h1` 右側的縮小版 `.watermark` 斜放圓形印章（`rotate: 18deg`，雙圈框線、半透明，約 3.4–4.4rem），`.hero__title-wrap` 不換行讓印章固定貼在標題旁。文字固定為「大佬群 / CSL / 製作」，**不翻譯、不可刪除**。不要改回緞帶造型。
-   - 網頁 `<title>`（`meta.title`）只放站名，**不要**加「大佬群CSL製作」。
+   - 署名 `Copyright © {year} 大佬群 製作`，「大佬群」是打開 Logo 視窗的按鈕（`.credit-btn`），`{year}` 由 `app.js` 以 `new Date().getFullYear()` 帶入（`#year`）。此文字**不翻譯**。
+4. **浮水印**：`#top` 區塊中 `h1` 右側的縮小版 `.watermark` 斜放圓形印章（`rotate(18deg)`，雙圈框線、半透明，56–68px），`.hero__title-wrap` 不換行讓印章固定貼在標題旁。文字固定為「大佬群 / 製作」（已依使用者要求移除 CSL），**不翻譯、不可刪除**。印章是按鈕，點下打開大佬群 Logo 視窗。不要改回緞帶造型。
+   - 網頁 `<title>`（`meta.title`）只放站名，**不要**加「大佬群製作」。
+   - **開場動畫** `.splash`：每次開啟都播，寫在 `<body>` 最前面，由緊接的行內 script 移除（不等 `app.js`）。停留 1 秒後淡出，最晚 1.8 秒移除，點一下可跳過。
+   - **大佬群 Logo 視窗** `#mk`（`teams.js`）：頁尾「大佬群」與印章（`data-open-teams`）共用。四個徽章熱區的百分比在 `style.css` 的 `.mk__spot--*`，換 logo 要重量。內容區必須是 `flex: 1 1 auto`，不可寫 `flex: 1`（iPhone Safari 會壓扁）。隊伍名稱與「大佬群」不翻譯。
+   - 開場背景與視窗選中分頁的漸層、logo 與隊伍截圖（點陣圖）是使用者指定的例外，不要延伸到其他介面。
 5. **手機相容優先，現代寫法只當加分**（使用者會用 LINE 內建瀏覽器、舊版 iOS Safari 開）：
    - **不要用** CSS 巢狀、`@layer`、`@media (width < X)` 範圍語法、JS top-level await——舊瀏覽器會整段忽略或整支程式不跑，RWD 就壞掉。media query 一律用 `max-width` / `min-width`（斷點 1199 / 959 / 767 / 479 / 359px）。
    - 核心顏色用 rgba，不依賴 `color-mix()`；排版不依賴 container queries、`:has()`。
@@ -62,7 +67,7 @@ python -m http.server 8000
    - 觸控元件（按鈕、分頁、折疊列）高度約 44px；分頁平均分滿整列，超過 5 個時改 4 欄多列。
 6. **區塊順序**：攻略重點 → 藥水需求（第四、五區合併成一個區塊，用分頁切換；舊連結 `#zone4`、`#zone5` 會開到對應的區）→ 隱藏旅程 → 大門與鑰匙（**只放「各區域門檻獎勵」表**；島嶼大門卡片與各區域鑰匙所需藥水已依使用者要求移除，不要加回）→ 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
 7. **只有深色主題**：沒有亮色模式、沒有主題切換按鈕。
-8. **圖示一律用 SVG**（`icons.js`），不要用 emoji 或遊戲官方圖片。
+8. **圖示一律用 SVG**（`icons.js`），不要用 emoji 或遊戲官方圖片（大佬群 logo 與隊伍截圖除外）。
 9. **字型**（Google Fonts 載入 Baloo 2 與 Chiron GoRound TC）：
    - 內文 `--font-body`：`"Chiron GoRound TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, "Segoe UI", sans-serif`
    - 標題／數字 `--font-display`：`"Baloo 2", "Chiron GoRound TC", -apple-system, "Segoe UI", sans-serif`
@@ -114,7 +119,7 @@ python -m http.server 8000
 - 7 島版第 3 島藥水：「魔法王國第三區只走紅旗藥水需求（一般版）」圖。
 - 隱藏旅程：「若不解紅旗 300K，破隱藏任務」表（第四區、第五區）。
 
-本站不使用遊戲官方圖片素材，怪物與道具皆為原創 SVG。
+怪物與道具皆為原創 SVG，不使用遊戲官方圖片素材（大佬群 logo 與隊伍截圖由使用者提供）。
 
 ## 部署
 

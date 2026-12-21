@@ -105,6 +105,10 @@
     "contactLink": "gabung komunitas LINE",
     "contactAfter": ", lalu tandai @CSL."
   },
+  "teams": {
+    "hint": "Ketuk tim untuk melihat",
+    "close": "Tutup"
+  },
   "strategy": {
     "title": "Strategi",
     "routeTitle": "Rute misi",

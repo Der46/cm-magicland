@@ -105,6 +105,10 @@
     "contactLink": "join the LINE community",
     "contactAfter": ", then tag @CSL."
   },
+  "teams": {
+    "hint": "Tap a team to view it",
+    "close": "Close"
+  },
   "strategy": {
     "title": "Strategy",
     "routeTitle": "Quest route",

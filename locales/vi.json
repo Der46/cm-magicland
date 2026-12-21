@@ -105,6 +105,10 @@
     "contactLink": "tham gia cộng đồng LINE",
     "contactAfter": ", sau đó tag @CSL."
   },
+  "teams": {
+    "hint": "Chạm vào một đội để xem",
+    "close": "Đóng"
+  },
   "strategy": {
     "title": "Chiến thuật",
     "routeTitle": "Lộ trình nhiệm vụ",

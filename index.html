@@ -10,6 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="魔法王國攻略資訊站">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="mark.webp" as="image" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600&family=Chiron+GoRound+TC:wght@400..800&display=swap">
@@ -20,11 +21,24 @@
   <link rel="modulepreload" href="assets/js/i18n.js">
   <link rel="modulepreload" href="assets/js/icons.js">
   <link rel="modulepreload" href="assets/js/lands.js">
+  <link rel="modulepreload" href="assets/js/teams.js">
   <link rel="stylesheet" href="assets/css/style.css">
   <script type="module" src="assets/js/app.js"></script>
 </head>
 
 <body>
+  <!-- 開場動畫：動畫在 style.css（.splash）。移除用行內 script，不等 app.js 載入 -->
+  <div class="splash" id="splash" aria-hidden="true"><img src="mark.webp" alt="" width="480" height="480"></div>
+  <script>
+    (function () {
+      var splash = document.getElementById('splash');
+      function remove() { if (splash.parentNode) splash.parentNode.removeChild(splash); }
+      splash.addEventListener('animationend', function (e) { if (e.target === splash) remove(); });
+      splash.addEventListener('click', remove);
+      setTimeout(remove, 1800);
+    })();
+  </script>
+
   <a class="skip-link" href="#main" data-i18n="nav.skip">跳到主要內容</a>
 
   <header class="site-header">
@@ -68,12 +82,11 @@
         <div class="hero__text">
         <div class="hero__title-wrap">
           <h1 class="hero__title" data-i18n="site.title">魔法王國攻略資訊站</h1>
-          <!-- 浮水印（斜放印章）：大佬群CSL製作 — 固定文字，不隨語言切換 -->
-          <span class="watermark" lang="zh-TW">
-            <span class="watermark__top">大佬群</span>
-            <span class="watermark__main">CSL</span>
+          <!-- 浮水印（斜放印章）：固定文字，不隨語言切換；點下打開大佬群 Logo 視窗 -->
+          <button type="button" class="watermark" lang="zh-TW" aria-haspopup="dialog" data-open-teams>
+            <span class="watermark__main">大佬群</span>
             <span class="watermark__bottom">製作</span>
-          </span>
+          </button>
         </div>
         <p class="hero__version" id="version-note"></p>
         <!-- 首頁目錄：與導覽列相同順序 -->
@@ -158,10 +171,37 @@
           target="_blank" rel="noopener noreferrer" data-i18n="footer.contactLink">加入 LINE 社群</a><span
           data-i18n="footer.contactAfter">，加入後請標記 @CSL</span>
       </p>
-      <!-- 頁尾署名：© {year} 大佬群CSL製作（year 由 app.js 自動帶入當年） -->
-      <p class="site-footer__credit" lang="zh-TW">© <span id="year">2026</span> 大佬群CSL製作</p>
+      <!-- 頁尾署名（year 由 app.js 自動帶入當年）；「大佬群」打開 Logo 視窗 -->
+      <p class="site-footer__credit" lang="zh-TW">Copyright © <span id="year">2026</span> <button type="button" class="credit-btn" aria-haspopup="dialog" data-open-teams>大佬群</button> 製作</p>
     </div>
   </footer>
+
+  <!-- 大佬群 Logo 視窗（teams.js）。熱區位置在 style.css 的 .mk__spot--* -->
+  <dialog class="mk" id="mk" aria-labelledby="mkTitle">
+    <div class="mk__head">
+      <h2 class="mk__title" id="mkTitle" lang="zh-TW">大佬群</h2>
+      <button type="button" class="mk__close" data-i18n-attr="aria-label:teams.close">✕</button>
+    </div>
+    <div class="mk__body">
+      <div class="mk__stage" id="mkStage" role="tabpanel" aria-labelledby="mkTitle">
+        <img id="mkImg" src="mark.webp" alt="大佬群">
+        <div class="mk__spots" id="mkSpots" lang="zh-TW">
+          <button type="button" class="mk__spot mk__spot--cm" data-team="0" aria-label="CM大佬群"></button>
+          <button type="button" class="mk__spot mk__spot--sof" data-team="1" aria-label="SOF大佬群"></button>
+          <button type="button" class="mk__spot mk__spot--gangster" data-team="2" aria-label="Gangster大佬群"></button>
+          <button type="button" class="mk__spot mk__spot--cmb" data-team="3" aria-label="CM.B大佬群"></button>
+        </div>
+      </div>
+      <p class="mk__hint" id="mkHint" data-i18n="teams.hint">點選隊伍查看</p>
+      <div class="mk__tabs" role="tablist" aria-labelledby="mkTitle" lang="zh-TW">
+        <button type="button" class="mk__tab" role="tab" data-team="-1" aria-controls="mkStage" aria-selected="true">大佬群</button>
+        <button type="button" class="mk__tab" role="tab" data-team="0" aria-controls="mkStage" aria-selected="false">CM</button>
+        <button type="button" class="mk__tab" role="tab" data-team="1" aria-controls="mkStage" aria-selected="false">SOF</button>
+        <button type="button" class="mk__tab" role="tab" data-team="2" aria-controls="mkStage" aria-selected="false">Gangster</button>
+        <button type="button" class="mk__tab" role="tab" data-team="3" aria-controls="mkStage" aria-selected="false">CM.B</button>
+      </div>
+    </div>
+  </dialog>
 
   <noscript>
     <p class="noscript">請開啟 JavaScript 以顯示完整資料。Please enable JavaScript.</p>

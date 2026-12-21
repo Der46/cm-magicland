@@ -10,4 +10,4 @@ Coin Master「魔法王國（Magical Land）」玩家攻略資訊：第四區／
 
 非官方玩家整理資訊，與遊戲官方無關。
 
-© 大佬群CSL製作
+Copyright © 大佬群 製作
