@@ -162,6 +162,7 @@ const items = `
   </symbol>
 
   ${chest('energyChest', '#15803d', '#f2c14e', `<path d="M17 13l-3 5h2.5l-1 4 3.5-5.5H16.5z" fill="#ffe14d"/>`)}
+  ${chest('ghostChest', '#6d5bb5', '#cfc6f5', '<path d="M10 29v-9a6 6 0 0 1 12 0v9l-2-2-2 2-2-2-2 2-2-2z" fill="#f5f3ff" stroke="#2b1606" stroke-width="1"/><circle cx="14" cy="20.5" r="1.2" fill="#2b1606"/><circle cx="18" cy="20.5" r="1.2" fill="#2b1606"/>')}
 
   <!-- 攻略重點用的圖示 -->
   <symbol id="i-scroll" viewBox="0 0 32 32">

@@ -94,7 +94,8 @@
     "mystery": "Mystery Reward",
     "blueKey": "Blue Key",
     "potion": "Potions",
-    "energyChest": "Energy Chest"
+    "energyChest": "Energy Chest",
+    "ghostChest": "Ghost Chest"
   },
   "footer": {
     "disclaimer": "Unofficial fan-made info compiled by the player community; not affiliated with the game's publisher.\nValues may change with updates.",

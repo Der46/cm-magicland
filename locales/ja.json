@@ -94,7 +94,8 @@
     "mystery": "ミステリー報酬",
     "blueKey": "青い鍵",
     "potion": "ポーション",
-    "energyChest": "エネルギー宝箱"
+    "energyChest": "エネルギー宝箱",
+    "ghostChest": "おばけ宝箱"
   },
   "footer": {
     "disclaimer": "プレイヤーコミュニティがまとめた非公式情報です。ゲーム運営とは関係ありません。\n数値はアップデートで変わる可能性があります。",

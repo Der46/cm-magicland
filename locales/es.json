@@ -94,7 +94,8 @@
     "mystery": "Premio misterioso",
     "blueKey": "Llave azul",
     "potion": "Pociones",
-    "energyChest": "Cofre de energía"
+    "energyChest": "Cofre de energía",
+    "ghostChest": "Cofre fantasma"
   },
   "footer": {
     "disclaimer": "Información no oficial recopilada por la comunidad de jugadores; sin relación con la editora del juego.\nLos valores pueden cambiar con las actualizaciones.",
