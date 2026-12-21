@@ -402,11 +402,65 @@ const gates = `
     <circle cx="10" cy="56" r="2" fill="#f472b6"/><circle cx="70" cy="56" r="2" fill="#facc15"/>
   </symbol>`;
 
+/* ---------- 各島主題場景（7 島版；v7.js 的 scene） ---------- */
+const isleScenes = `
+  <symbol id="sakura-bloom" viewBox="0 0 20 20">
+    <g fill="currentColor"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="9" r="4"/><circle cx="13" cy="15" r="4"/><circle cx="7" cy="15" r="4"/><circle cx="5" cy="9" r="4"/></g>
+    <circle cx="10" cy="10.5" r="2.4" fill="#be185d"/>
+  </symbol>
+  <!-- 第 3 島：日式庭園（五重塔、鳥居、櫻花、錦鯉池、紅橋） -->
+  <symbol id="s-isle-sakura" viewBox="0 0 640 200">
+    <rect width="640" height="200" fill="#12505a"/>
+    <path d="M0 40q20-6 40 0M560 24q24-7 48 0M20 176q18-5 36 0M590 168q18-5 36 0" stroke="#3f8f97" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M44 200Q18 130 62 84 150 34 300 46T560 60Q632 100 604 200z" fill="#2f5b3a"/>
+    <!-- 石板路 -->
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#b9ab98" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#f3e9d8" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="12 14"/>
+    <!-- 竹林 -->
+    <g stroke-width="4" stroke-linecap="round"><path d="M430 78V26M442 78V18M454 78V30M466 78V22" stroke="#4d9a57"/><path d="M430 44l-10-7M442 36l11-8M454 48l-10-7M466 40l11-8" stroke="#6fbf6b" stroke-width="3"/></g>
+    <!-- 五重塔 -->
+    <g>
+      <path d="M94 128h72v28H94z" fill="#a23a34"/><path d="M121 134h18v22h-18z" fill="#5b2a20"/>
+      <path d="M100 134h12v12h-12zM148 134h12v12h-12z" fill="#fcd98a"/>
+      <path d="M72 130q20-6 26-24h64q6 18 26 24z" fill="#2b8a8f" stroke="#1b5d63" stroke-width="2"/>
+      <path d="M104 84h52v22h-52z" fill="#b8443c"/><path d="M112 90h10v10h-10zM138 90h10v10h-10z" fill="#fcd98a"/>
+      <path d="M84 88q18-6 24-22h44q6 16 24 22z" fill="#35a0a4" stroke="#1b5d63" stroke-width="2"/>
+      <path d="M114 50h32v16h-32z" fill="#b8443c"/>
+      <path d="M96 54q18-8 34-28 16 20 34 28z" fill="#2b8a8f" stroke="#1b5d63" stroke-width="2"/>
+      <path d="M130 28V12" stroke="#d9a441" stroke-width="4" stroke-linecap="round"/><circle cx="130" cy="12" r="4" fill="#f2c45a"/>
+      <path d="M88 156h84v7H88z" fill="#8b9a98"/>
+    </g>
+    <!-- 鳥居與銅鑼 -->
+    <g>
+      <path d="M532 62h9v78h-9zM583 62h9v78h-9z" fill="#c2413a"/><path d="M529 134h15v8h-15zM580 134h15v8h-15z" fill="#3f3a42"/>
+      <path d="M526 72h72v7h-72z" fill="#a8352f"/><path d="M512 48q50 10 100 0l3 12q-53 9-106 0z" fill="#c2413a"/><path d="M509 44q53 10 106 0l2 6q-55 10-110 0z" fill="#3f3a42"/>
+      <path d="M562 79v10" stroke="#d9a441" stroke-width="2"/><circle cx="562" cy="101" r="13" fill="#d9a441" stroke="#8a5c1c" stroke-width="2"/><circle cx="562" cy="101" r="5" fill="#f2c45a"/>
+    </g>
+    <!-- 錦鯉池 -->
+    <ellipse cx="322" cy="121" rx="60" ry="15" fill="#8b9a98"/><ellipse cx="322" cy="120" rx="54" ry="11.5" fill="#2aa3b5"/>
+    <path d="M298 120q8-5 15 0l5-3v6l-5-3q-7 5-15 0z" fill="#f97316"/><path d="M350 116q-7-4-13 0l-5-3v6l5-3q6 4 13 0z" fill="#fde2df"/>
+    <ellipse cx="328" cy="126" rx="7" ry="2.6" fill="#4d9a57"/><ellipse cx="286" cy="116" rx="6" ry="2.4" fill="#4d9a57"/>
+    <!-- 紅橋與小溪 -->
+    <path d="M372 200q6-22 34-30h44q-22 12-20 30z" fill="#2aa3b5"/>
+    <path d="M356 186q54-34 108 0v9q-54-32-108 0z" fill="#c2413a"/><path d="M356 172q54-34 108 0" stroke="#d9564e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M360 171v17M385 160v17M410 156v17M435 160v17M460 171v17" stroke="#c2413a" stroke-width="5" stroke-linecap="round"/>
+    <!-- 櫻花樹 -->
+    <path d="M250 76q8-14 2-32M252 58q12-4 18-14" stroke="#6b4226" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g fill="#ec7fb3"><circle cx="232" cy="38" r="17"/><circle cx="276" cy="36" r="17"/><circle cx="254" cy="24" r="20"/></g><g fill="#f9b4d3"><circle cx="246" cy="22" r="11"/><circle cx="272" cy="32" r="9"/><circle cx="228" cy="36" r="8"/></g>
+    <path d="M536 190q6-12 0-24" stroke="#6b4226" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g fill="#ec7fb3"><circle cx="522" cy="160" r="14"/><circle cx="552" cy="160" r="14"/><circle cx="537" cy="149" r="15"/></g><g fill="#f9b4d3"><circle cx="531" cy="148" r="8"/><circle cx="552" cy="157" r="7"/></g>
+    <!-- 紙傘 -->
+    <path d="M296 190l12-30" stroke="#6b4226" stroke-width="3" stroke-linecap="round"/><path d="M280 164q24-28 58 2-16-6-28 0-14-8-30-2z" fill="#e4572e" stroke="#9c3417" stroke-width="2"/>
+    <g transform="translate(196 150)"><path d="M-3 0h6v20h-6z" fill="#8b9a98"/><path d="M-9 20h18v4h-18z" fill="#6b7a79"/><path d="M-7-10h14v10h-14z" fill="#a9b6b3"/><path d="M-4-8h8v6h-8z" fill="#fde68a"/><path d="M-12-10Q0-14 0-19 0-14 12-10z" fill="#6b7a79"/></g><g transform="translate(396 112)"><path d="M-3 0h6v20h-6z" fill="#8b9a98"/><path d="M-9 20h18v4h-18z" fill="#6b7a79"/><path d="M-7-10h14v10h-14z" fill="#a9b6b3"/><path d="M-4-8h8v6h-8z" fill="#fde68a"/><path d="M-12-10Q0-14 0-19 0-14 12-10z" fill="#6b7a79"/></g><g transform="translate(492 160)"><path d="M-3 0h6v20h-6z" fill="#8b9a98"/><path d="M-9 20h18v4h-18z" fill="#6b7a79"/><path d="M-7-10h14v10h-14z" fill="#a9b6b3"/><path d="M-4-8h8v6h-8z" fill="#fde68a"/><path d="M-12-10Q0-14 0-19 0-14 12-10z" fill="#6b7a79"/></g>
+    <use href="#sakura-bloom" x="70" y="160" width="14" height="14" color="#f9a8d4"/><use href="#sakura-bloom" x="180" y="172" width="12" height="12" color="#fbcfe8"/><use href="#sakura-bloom" x="238" y="122" width="12" height="12" color="#f9a8d4"/><use href="#sakura-bloom" x="396" y="64" width="12" height="12" color="#fbcfe8"/><use href="#sakura-bloom" x="340" y="60" width="14" height="14" color="#f9a8d4"/><use href="#sakura-bloom" x="306" y="76" width="10" height="10" color="#fbcfe8"/><use href="#sakura-bloom" x="470" y="166" width="12" height="12" color="#fbcfe8"/><use href="#sakura-bloom" x="586" y="160" width="14" height="14" color="#f9a8d4"/><use href="#sakura-bloom" x="60" y="112" width="12" height="12" color="#fbcfe8"/><use href="#sakura-bloom" x="250" y="180" width="12" height="12" color="#f9a8d4"/>
+    <g fill="#f9b4d3" fill-opacity=".85"><ellipse cx="208" cy="22" rx="4" ry="2.4" transform="rotate(30 208 22)"/><ellipse cx="318" cy="24" rx="4" ry="2.4" transform="rotate(-25 318 24)"/><ellipse cx="384" cy="34" rx="4" ry="2.4" transform="rotate(20 384 34)"/><ellipse cx="500" cy="24" rx="4" ry="2.4" transform="rotate(-35 500 24)"/><ellipse cx="26" cy="90" rx="4" ry="2.4" transform="rotate(20 26 90)"/><ellipse cx="616" cy="92" rx="4" ry="2.4" transform="rotate(-20 616 92)"/></g>
+  </symbol>`;
+
 /** 把 sprite 注入到 <body> 最前面（只執行一次） */
 export function injectSprite() {
   if (document.getElementById('icon-sprite')) return;
   const holder = document.createElement('div');
-  holder.innerHTML = `<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inline-size:0;block-size:0;overflow:hidden">${chestBase}${items}${monsters}${gates}${heroMap}${scenes}</svg>`;
+  holder.innerHTML = `<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inline-size:0;block-size:0;overflow:hidden">${chestBase}${items}${monsters}${gates}${heroMap}${scenes}${isleScenes}</svg>`;
   document.body.prepend(holder.firstElementChild);
 }
 

@@ -9,7 +9,8 @@ index.html            單頁入口（HTML 骨架 + data-i18n 標記）
 assets/css/style.css  全部樣式（@layer 分層）
 assets/js/app.js      主程式：繪製各區塊、事件委派
 assets/js/i18n.js     i18n：語言偵測、載入 JSON、t()、套用 data-i18n
-assets/js/data.js     所有遊戲資料（藥水、怪物、隱藏旅程、區域門檻、攻略重點、語言清單）
+assets/js/data.js     5 島版的遊戲資料（藥水、怪物、隱藏旅程、區域門檻、攻略重點）與語言清單
+assets/js/versions/   版本設定：index.js（版本清單、預設版本、偵測與記住選擇）、v5.js、v7.js
 assets/js/icons.js    SVG sprite：道具圖示（#i-{id}）、怪物造型（#m-{name}）、瀑布大門場景（#g-waterfall，首頁路線圖使用）、攻略重點小場景（#s-*）、網站 Logo 城堡（#i-castle，與 favicon.svg 相同造型），原創繪製
 locales/*.json        9 種語言的翻譯字串
 favicon.svg
@@ -25,9 +26,23 @@ python -m http.server 8000
 # 開 http://localhost:8000/?lang=en
 ```
 
+## 版本：5 島與 7 島
+
+- **5 島版**：12/14 以前。資料在 `data.js`，`versions/v5.js` 整理成每區一筆並放 5 島的計算規則。
+- **7 島版**：12/14 起。資料與計算規則都在 `versions/v7.js`。目前只有第 3 島的藥水需求有資料，其餘是 `null`（尚未設定）。
+- 兩版**完全獨立**：`v7.js` 不可 import `data.js` 的遊戲資料或 `v5.js` 的規則，也不要複製 5 島的數字當預設值。沒有來源的數字不可推測，保持 `null`。
+- `app.js` 只透過目前版本 `V` 取資料，計算一律用 `calc('規則名', …)`；規則是 `null` 時顯示「尚未設定」，不產生數字。
+- 欄位三態：`null`＝尚未設定（顯示待補）；有資料＝直接顯示；不寫該欄位＝這一區沒有這類內容。
+- **補 7 島資料**：只改 `v7.js` 對應那一區的欄位（格式寫在檔頭），並補上 `calc` 的規則；新道具、怪物、地點、任務名稱再補 locales 與 icons。不用改 `index.html` 或 `app.js`。說明文字（`sections`、`strategy.ns`、`noteKey`）用 7 島自己的 i18n key，不要共用 5 島的。
+- **第 3 島藥水**：來源圖有 6 欄的小計與步驟加總不同，已與使用者確認**以步驟加總為準**（總計 1,236,000 → 1.23M，不是圖上的 1.22M），不要改回圖上的小計。獎勵分頁用 `label` / `reward`，不是下注倍數。
+- **各島風格**：打開該島資料時，用 `scene`（`icons.js` 的原創 SVG 場景）與 `theme`（`style.css` 的 `.isle--{theme}` 色票）呈現，版面沿用同一套。第 3 島是日式庭園 `s-isle-sakura` / `sakura`。4–7 島之後照同樣做法加。這是「介面只有一個強調色」的例外，只限該島的區塊內。
+- 版本決定順序：`?ver=` → `localStorage['magicland.version']` → `DEFAULT_VERSION`（`versions/index.js`，目前是 `'5'`；7 島補齊後改成 `'7'`）。
+- 切換按鈕固定在頁首並標示適用日期。每個版本各自記住選到的區與下注倍數。
+- 首頁右側：版本還有待補欄位時顯示「各區資料狀態」表，否則顯示 `heroMap` 路線圖。
+
 ## 必須維持的需求（不可移除）
 
-1. **RWD**：手機（≥320px）到桌機都要正常；導覽列在 `width < 60rem` 時變第二列可水平捲動。
+1. **RWD**：手機（≥320px）到桌機都要正常；以手機為主要設計基準；導覽列在 1199px 以下變第二列可水平捲動，並標示目前區塊。
 2. **9 種語言**：`zh-TW`（預設 / fallback）、`en`、`vi`、`ja`、`ko`、`th`、`id`、`es`、`pt`。語言清單在 `data.js` 的 `LANGUAGES`，選單顯示母語名稱。
 3. **頁尾**：
    - 免責聲明分兩行（locale 字串內用 `\n`，CSS `white-space: pre-line`）。
@@ -36,12 +51,14 @@ python -m http.server 8000
 4. **浮水印**：`#top` 區塊中 `h1` 右側的縮小版 `.watermark` 斜放圓形印章（`rotate: 18deg`，雙圈框線、半透明，約 3.4–4.4rem），`.hero__title-wrap` 不換行讓印章固定貼在標題旁。文字固定為「大佬群 / CSL / 製作」，**不翻譯、不可刪除**。不要改回緞帶造型。
    - 網頁 `<title>`（`meta.title`）只放站名，**不要**加「大佬群CSL製作」。
 5. **手機相容優先，現代寫法只當加分**（使用者會用 LINE 內建瀏覽器、舊版 iOS Safari 開）：
-   - **不要用** CSS 巢狀、`@layer`、`@media (width < X)` 範圍語法、JS top-level await——舊瀏覽器會整段忽略或整支程式不跑，RWD 就壞掉。media query 一律用 `max-width` / `min-width`（斷點 959 / 767 / 479px）。
+   - **不要用** CSS 巢狀、`@layer`、`@media (width < X)` 範圍語法、JS top-level await——舊瀏覽器會整段忽略或整支程式不跑，RWD 就壞掉。media query 一律用 `max-width` / `min-width`（斷點 1199 / 959 / 767 / 479 / 359px）。
    - 核心顏色用 rgba，不依賴 `color-mix()`；排版不依賴 container queries、`:has()`。
    - 可以當加分：Popover API（`app.js` 有 `hidden` 屬性 fallback）、`@starting-style`、scroll-driven animation、View Transitions API（都包在 `@supports` 或功能偵測裡）。
    - 其他：原生 ES Modules、SVG sprite（`<use>` + CSS 自訂屬性換色）。不要引入框架或打包工具。
-   - 改完要在 320 / 375 / 768px 寬、9 種語言檢查沒有橫向捲動。
-6. **區塊順序**：攻略重點 → 第四區藥水 → 第五區藥水 → 隱藏旅程 → 大門與鑰匙（**只放「各區域門檻獎勵」表**；島嶼大門卡片與各區域鑰匙所需藥水已依使用者要求移除，不要加回）→ 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
+   - 改完要在 320 / 375 / 768px 寬、9 種語言、兩個版本檢查沒有橫向捲動。
+   - **767px 以下的折疊**：隱藏任務的「各步驟藥水」、怪物的「各段血量與獎勵」用 `fold()` 收起，桌機直接攤開。總藥水量與最終／任務獎勵屬於核心內容，不可收進折疊。
+   - 觸控元件（按鈕、分頁、折疊列）高度約 44px；分頁平均分滿整列，超過 5 個時改 4 欄多列。
+6. **區塊順序**：攻略重點 → 藥水需求（第四、五區合併成一個區塊，用分頁切換；舊連結 `#zone4`、`#zone5` 會開到對應的區）→ 隱藏旅程 → 大門與鑰匙（**只放「各區域門檻獎勵」表**；島嶼大門卡片與各區域鑰匙所需藥水已依使用者要求移除，不要加回）→ 怪物圖鑑（導覽列、首頁目錄 `.hero__toc`、`index.html` 的 section、`renderAll()` 都依此順序）。
 7. **只有深色主題**：沒有亮色模式、沒有主題切換按鈕。
 8. **圖示一律用 SVG**（`icons.js`），不要用 emoji 或遊戲官方圖片。
 9. **字型**（Google Fonts 載入 Baloo 2 與 Chiron GoRound TC）：
@@ -58,7 +75,7 @@ python -m http.server 8000
 - **Signature**：紅旗記號只用在「屬於紅旗路線的步驟」，不要拿來當裝飾。
 - 間距在 4px 格線（0.25rem 倍數）；圓角依尺寸：標籤 6、按鈕 8、卡片 14、面板 16，不要全部做成膠囊。
 - 字重只用 400–600；不要漸層文字、漸層背景、發光、大寫加字距的標籤、驚嘆號、emoji。
-- 首頁是左右分欄：左邊站名＋浮水印＋目錄，右邊路線圖 SVG。
+- 首頁是左右分欄：左邊站名＋浮水印＋版本說明＋目錄，右邊路線圖 SVG 或各區資料狀態表；手機版路線圖縮成一條橫幅。
 
 ## 已移除、不要加回的功能
 
@@ -71,9 +88,10 @@ python -m http.server 8000
 - JS 動態文字：`t('section.key', { param })`，字串內用 `{param}` 佔位。
 - **新增 key 時 9 個 locale 檔都要加**，key 結構必須完全一致（缺 key 會 fallback 到 zh-TW）。
 - 語言決定順序：`?lang=` → `localStorage['magicland.lang']` → `navigator.languages` → `zh-TW`。切換語言會更新 `<html lang>` 與網址參數。
+- 用詞統一：同一個東西全站用同一個詞（非中文語言的生鏽／銅鑰匙統一用 `items.rustyKey` 的說法，區域統一用 `common.zone` 的說法）。短標籤以手機兩行內為目標，但不可省略原意。
 - 數字：完整數字用 `Intl.NumberFormat(目前語言)`；遊戲單位（K / M）用 `fmtGame()`，**無條件捨去**（1,267,000 → 1.26M），與原始表格一致。
 
-## 資料規則（data.js）
+## 資料規則（data.js，5 島版）
 
 - 道具一律用 id（`energy`、`bomb`、`goldKey`…），顯示名稱在 `locales/*.json` 的 `items`，圖示是 `icons.js` 的 `<symbol id="i-{id}">`。新增道具三處都要補；新增怪物種類要在 `icons.js` 加 `m-{name}`。
 - 道具物件：`{ id, qty?, amount?, note?, isNew? }`；`qty` 顯示「×n」，`amount` 是數值（能量 10K、兔子幣 600）。
@@ -90,6 +108,7 @@ python -m http.server 8000
 - 藥水需求：`第四區.pdf`、`第五區.pdf`（魔法王國只走紅旗藥水需求・一般版）。
 - 攻略重點：社群整理圖「魔法王國攻略重點」。
 - 大門與鑰匙（各區域門檻獎勵）：「魔法王國各區域門檻獎勵表」（打怪一般版本）。
+- 7 島版第 3 島藥水：「魔法王國第三區只走紅旗藥水需求（一般版）」圖。
 - 隱藏旅程：「若不解紅旗 300K，破隱藏任務」表（第四區、第五區）。
 
 本站不使用遊戲官方圖片素材，怪物與道具皆為原創 SVG。

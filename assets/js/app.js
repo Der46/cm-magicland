@@ -1,8 +1,7 @@
 // 魔法王國資訊站 — 主程式（原生 ES Modules，無需建置）
-import {
-  MONSTERS, POTIONS, LANGUAGES,
-  STRATEGY, HIDDEN_QUESTS, AREA_THRESHOLDS,
-} from './data.js';
+// 遊戲資料與計算規則一律從目前版本（V）取得，不要在這裡直接 import data.js 的遊戲資料。
+import { LANGUAGES } from './data.js';
+import { VERSIONS, detectVersion, rememberVersion, islandsWith } from './versions/index.js';
 import { t, detectLanguage, setLanguage, getLanguage } from './i18n.js';
 import { injectSprite, icon } from './icons.js';
 
@@ -11,21 +10,53 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const sum = (arr) => arr.reduce((a, b) => a + b, 0);
+/* ---------- 版本（5 島／7 島）與各版本自己的介面狀態 ---------- */
+
+let V = detectVersion();
+
+/** 預設選第一個有資料的區；全部尚未設定時選第一個 */
+const firstReady = (field) => Math.max(0, islandsWith(V, field).findIndex((i) => i[field]));
+
+/** 每個版本各記自己選到的區、下注倍數，切換版本不互相影響 */
+const uiByVersion = {};
+const ui = () => {
+  if (!uiByVersion[V.id]) uiByVersion[V.id] = { potions: firstReady('potions'), bet: {}, hidden: firstReady('hidden'), monsters: 'all' };
+  return uiByVersion[V.id];
+};
+
+/** 用目前版本的規則計算；規則尚未設定時回傳 null（不推測、不沿用其他版本） */
+const calc = (rule, ...args) => (V.calc[rule] ? V.calc[rule](...args) : null);
+
+const zoneName = (no) => t('common.zone', { n: no });
+
+/* ---------- 尚未設定的內容 ---------- */
+
+const pendingText = () => `<span class="pending-text">${esc(t('version.pending'))}</span>`;
+const pendingCard = (title) => `<div class="card pending">
+  <p class="pending__title">${title ? `${esc(title)} · ` : ''}${esc(t('version.pending'))}</p>
+  <p class="muted">${esc(t('version.pendingBody'))}</p>
+</div>`;
+
+/* ---------- 手機版：次要內容收進折疊，桌機直接攤開 ---------- */
+
+const smallScreen = matchMedia('(max-width: 767px)');
+const fold = (label, html) =>
+  smallScreen.matches ? `<details class="fold"><summary>${esc(label)}</summary>${html}</details>` : html;
 
 /* ---------- 數字格式 ---------- */
 
 /** 遊戲顯示單位：無條件捨去（1,267,000 → 1.26M、888,500 → 888.5K），與原始表格一致 */
 export function fmtGame(n) {
+  if (n == null) return '–';
   const trunc = (v, d) => Math.floor(v * 10 ** d) / 10 ** d;
   if (n >= 1_000_000) return `${trunc(n / 1_000_000, 2)}M`;
   if (n >= 1_000) return `${trunc(n / 1_000, 1)}K`;
   return String(n);
 }
-const fmtFull = (n) => new Intl.NumberFormat(getLanguage()).format(n);
+const fmtFull = (n) => (n == null ? '–' : new Intl.NumberFormat(getLanguage()).format(n));
 
 /** 數字：顯示遊戲單位，滑過顯示完整數字 */
-const figure = (n, cls = '') => `<span class="num ${cls}" title="${esc(fmtFull(n))}">${fmtGame(n)}</span>`;
+const figure = (n, cls = '') => (n == null ? pendingText() : `<span class="num ${cls}" title="${esc(fmtFull(n))}">${fmtGame(n)}</span>`);
 
 /* ---------- 道具 ---------- */
 
@@ -44,39 +75,47 @@ const itemList = (items) => `<ul class="items" role="list">${items.map(itemHtml)
 /** 紅旗記號（本站的 signature：只用在紅旗路線的步驟） */
 const flagMark = (label) => `<span class="flag-mark">${icon('i-flag', 'ico ico--sm')}${esc(label)}</span>`;
 
-/* ---------- 分頁（第四區／第五區藥水、隱藏旅程共用） ---------- */
+/* ---------- 分頁（藥水的區與下注倍數、隱藏旅程的區） ---------- */
 
+const potionIsland = () => islandsWith(V, 'potions')[ui().potions];
 const tabs = {
-  'potion-zone4': { idx: 0, count: () => POTIONS.zone4.length, render: () => renderPotions('zone4') },
-  'potion-zone5': { idx: 0, count: () => POTIONS.zone5.length, render: () => renderPotions('zone5') },
-  hidden: { idx: 0, count: () => 2, render: () => renderHidden() },
+  potions: { get: () => ui().potions, set: (i) => { ui().potions = i; }, render: () => renderPotions() },
+  bet: { get: () => ui().bet[potionIsland().no] || 0, set: (i) => { ui().bet[potionIsland().no] = i; }, render: () => renderPotions() },
+  hidden: { get: () => ui().hidden, set: (i) => { ui().hidden = i; }, render: () => renderHidden() },
 };
 
-function tabList(group, labels, label) {
-  const { idx } = tabs[group];
-  return `<div class="tabs" role="tablist" aria-label="${esc(label)}">
-    ${labels
+/** items: [{ text, pending? }]；超過 5 個時手機改成 4 欄多列 */
+function tabList(group, items, label) {
+  const idx = tabs[group].get();
+  return `<div class="tabs${items.length > 5 ? ' tabs--many' : ''}" role="tablist" aria-label="${esc(label)}">
+    ${items
       .map(
-        (text, i) => `<button type="button" role="tab" class="tab" id="${group}-tab-${i}"
+        ({ text, pending }, i) => `<button type="button" role="tab" class="tab${pending ? ' is-pending' : ''}" id="${group}-tab-${i}"
           aria-selected="${i === idx}" aria-controls="${group}-panel" tabindex="${i === idx ? 0 : -1}"
-          data-group="${group}" data-idx="${i}">${esc(text)}</button>`,
+          data-group="${group}" data-idx="${i}">${esc(text)}${pending ? `<span class="visually-hidden"> ${esc(t('version.pending'))}</span>` : ''}</button>`,
       )
       .join('')}
   </div>`;
 }
+const zoneTabs = (group, islands) =>
+  tabList(group, islands.map((i) => ({ text: zoneName(i.no), pending: i[group] === null })), t('areas.zone'));
 
 function selectTab(group, idx) {
-  tabs[group].idx = idx;
+  tabs[group].set(idx);
   tabs[group].render();
-  $(`#${group}-tab-${idx}`)?.focus();
+  const btn = $(`#${group}-tab-${idx}`);
+  if (btn) btn.focus({ preventScroll: true });
 }
 
 /* ---------- 攻略重點 ---------- */
 
 function renderStrategy() {
-  const s = (k) => esc(t(`strategy.${k}`));
+  const S = V.strategy;
+  if (!S) { $('#strategy-body').innerHTML = pendingCard(); return; }
+
+  const s = (k) => esc(t(`${S.ns}.${k}`));
   // 圖示＋短標籤；完整句子收進「看說明」
-  const more = (html) => `<details class="more"><summary>${s('more')}</summary>${html}</details>`;
+  const more = (html) => `<details class="more"><summary>${esc(t('strategy.more'))}</summary>${html}</details>`;
   const bullets = (items) => `<ul class="bullets" role="list">${items.map((it) => `<li>${s(it.key)}</li>`).join('')}</ul>`;
   const flow = (items) => `<ol class="flow" role="list">
     ${items.map((it, i) => `<li class="flow__node">
@@ -89,7 +128,7 @@ function renderStrategy() {
     <section class="strategy-block" aria-labelledby="route-title">
       <h3 id="route-title" class="block-title">${s('routeTitle')}</h3>
       <ol class="scene-grid" role="list">
-        ${STRATEGY.route
+        ${S.route
           .map(
             (r, i) => `<li class="card scene-card">
               <svg class="scene" viewBox="0 0 160 100" aria-hidden="true"><use href="#${r.scene}"/></svg>
@@ -109,13 +148,13 @@ function renderStrategy() {
       <div class="lanes">
         <div class="lane">
           <h4 class="lane__title">${icon('i-potion', 'ico')}${icon('i-potion', 'ico')}${s('richTitle')}</h4>
-          ${flow(STRATEGY.rich)}
-          ${more(bullets(STRATEGY.rich))}
+          ${flow(S.rich)}
+          ${more(bullets(S.rich))}
         </div>
         <div class="lane">
           <h4 class="lane__title">${icon('i-potion', 'ico')}${s('poorTitle')}</h4>
-          ${flow(STRATEGY.poor)}
-          ${more(bullets(STRATEGY.poor))}
+          ${flow(S.poor)}
+          ${more(bullets(S.poor))}
         </div>
       </div>
     </section>
@@ -124,15 +163,15 @@ function renderStrategy() {
       <article class="card strategy-legend">
         <h3>${s('legendTitle')}</h3>
         <ul class="legend" role="list">
-          ${STRATEGY.legend.map((l) => `<li>${icon(l.icon, 'ico')}<span>${s(l.key)}</span></li>`).join('')}
+          ${S.legend.map((l) => `<li>${icon(l.icon, 'ico')}<span>${s(l.key)}</span></li>`).join('')}
         </ul>
       </article>
       <article class="card">
         <h3>${s('tipsTitle')}</h3>
         <ul class="legend" role="list">
-          ${STRATEGY.tips.map((it) => `<li>${icon(it.icon, 'ico')}<span>${s(`${it.key}s`)}</span></li>`).join('')}
+          ${S.tips.map((it) => `<li>${icon(it.icon, 'ico')}<span>${s(`${it.key}s`)}</span></li>`).join('')}
         </ul>
-        ${more(bullets(STRATEGY.tips))}
+        ${more(bullets(S.tips))}
       </article>
       <article class="card">
         <h3>${s('monsterTitle')}</h3>
@@ -145,30 +184,67 @@ function renderStrategy() {
     <section class="formula" aria-labelledby="formula-title">
       <h3 id="formula-title" class="block-title">${s('formulaTitle')}</h3>
       <ol class="formula__words" role="list">
-        ${STRATEGY.formula
+        ${S.formula
           .map((it) => `<li>${icon(it.icon, 'ico formula__icon')}<span>${s(it.key)}</span></li>`)
           .join('')}
       </ol>
     </section>`;
 }
 
-/* ---------- 藥水需求（第四區、第五區） ---------- */
+/* ---------- 藥水需求 ---------- */
 
 const FLAG_LABELS = ['0/3', '1/3', '2/3'];
 
-function renderPotions(zone) {
-  const group = `potion-${zone}`;
-  const tiers = POTIONS[zone];
-  const tier = tiers[tabs[group].idx];
-  const total = sum(tier.flags.flat());
+function renderPotions() {
+  const islands = islandsWith(V, 'potions');
+  const island = potionIsland();
+  const tiers = island.potions;
 
-  $(`#${zone}-body`).innerHTML = `
-    ${tabList(group, tiers.map((x) => x.bet), t('potions.bet'))}
-    <div class="card potion-panel" role="tabpanel" id="${group}-panel" aria-labelledby="${group}-tab-${tabs[group].idx}">
+  $('#potions-body').innerHTML = `
+    ${zoneTabs('potions', islands)}
+    <div role="tabpanel" id="potions-panel" aria-labelledby="potions-tab-${ui().potions}">
+      ${tiers ? isleFrame(island, potionPanel(tiers)) : pendingCard(zoneName(island.no))}
+    </div>`;
+}
+
+/** 有自己風格的島（v7.js 的 scene、theme）：上方放場景與全島總計，下面沿用同一套表格 */
+function isleFrame(island, html) {
+  if (!island.scene) return html;
+  const total = calc('potionIslandTotal', island.potions);
+  return `<div class="isle isle--${island.theme}">
+    <div class="isle__banner">
+      <svg class="isle__scene" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${island.scene}"/></svg>
+      <div class="isle__info"><p class="potion-total">
+        <span>${esc(t('potions.islandTotal', { zone: zoneName(island.no) }))}</span>
+        ${total == null ? pendingText() : `<strong>${fmtGame(total)}</strong><span class="muted">${fmtFull(total)}</span>`}
+      </p>
+      ${island.potionNoteKey ? `<p class="muted isle__note">${esc(t(island.potionNoteKey))}</p>` : ''}</div>
+    </div>
+    ${html}
+  </div>`;
+}
+
+function potionPanel(tiers) {
+  const idx = tabs.bet.get();
+  const tier = tiers[idx];
+  const total = calc('potionTotal', tier);
+
+  const name = (x) => x.bet || x.label;
+
+  return `${tabList('bet', tiers.map((x) => ({ text: name(x) })), t(tier.bet ? 'potions.bet' : 'monsters.reward'))}
+    <div class="card potion-panel" role="tabpanel" id="bet-panel" aria-labelledby="bet-tab-${idx}">
+      <p class="potion-total">
+        <span>${esc(t('potions.total', { bet: name(tier) }))}</span>
+        ${total == null ? pendingText() : `<strong>${fmtGame(total)}</strong><span class="muted">${fmtFull(total)}</span>`}
+      </p>
+      ${tier.reward ? itemList(tier.reward) : ''}
       <div class="flag-grid">
         ${tier.flags
           .map((col, f) => `<section class="flag-col" data-flag="${f}" aria-label="${FLAG_LABELS[f]}">
-              <h3 class="flag-col__title">${flagMark(FLAG_LABELS[f])}</h3>
+              <header class="flag-col__head">
+                <h3 class="flag-col__title">${flagMark(FLAG_LABELS[f])}</h3>
+                <p class="flag-col__sub"><span>${esc(t('potions.subtotal'))}</span> ${figure(calc('potionSubtotal', col))}</p>
+              </header>
               <ol class="cells" role="list">
                 ${col
                   .map((v, i) => {
@@ -180,22 +256,16 @@ function renderPotions(zone) {
                   })
                   .join('')}
               </ol>
-              <p class="flag-col__sub"><span>${esc(t('potions.subtotal'))}</span>${figure(sum(col))}</p>
             </section>`)
           .join('')}
       </div>
       ${tier.cyclops ? `<p class="note note--cyclops">${esc(t('potions.cyclopsNote'))}</p>` : ''}
-      <p class="potion-total">
-        <span>${esc(t('potions.total', { bet: tier.bet }))}</span>
-        <strong>${fmtGame(total)}</strong>
-        <span class="muted">${fmtFull(total)}</span>
-      </p>
     </div>`;
 }
 
 /* ---------- 隱藏旅程 ---------- */
 
-function stepHtml(st) {
+function stepHtml(st, flagBet) {
   // 獎勵列：不耗藥水
   if (st.r) {
     return `<li class="step step--reward">
@@ -204,7 +274,7 @@ function stepHtml(st) {
     </li>`;
   }
   let label;
-  if (st.f) label = flagMark(`300K ${st.f}`);
+  if (st.f) label = flagMark(flagBet ? `${flagBet} ${st.f}` : st.f);
   else if (st.o) label = esc(t(`hidden.obstacles.${st.o}`));
   else if (st.x) label = `${esc(st.p)} <span class="muted">${esc(t(`hidden.extra.${st.x}`))}</span>`;
   else label = esc(st.p);
@@ -213,14 +283,14 @@ function stepHtml(st) {
     ? `<span class="muted">${esc(t('hidden.overlap', { name: t(`hidden.quests.${st.overlap}`) }))}</span>`
     : figure(st.c);
 
-  return `<li class="step${st.f ? ' step--flag' : ''}">
+  return `<li class="step${st.f ? ' step--flag' : ''}${st.overlap ? ' step--overlap' : ''}">
     <span class="step__label">${label}</span>
     ${st.areaTag ? `<span class="step__area">${esc(t('hidden.area', { n: st.areaTag }))}</span>` : ''}
     <span class="step__cost">${cost}</span>
   </li>`;
 }
 
-function questCard(q) {
+function questCard(q, flagBet) {
   // 區域標籤只在區域變化時顯示
   let area;
   const steps = q.steps.map((st) => {
@@ -234,16 +304,23 @@ function questCard(q) {
       <p class="quest__total"><span class="muted">${esc(t('hidden.questTotal'))}</span>${figure(q.total, 'num--lg')}</p>
     </header>
     ${q.noteKey ? `<p class="quest__note muted">${esc(t(q.noteKey))}</p>` : ''}
-    <ol class="steps" role="list">${steps.map(stepHtml).join('')}</ol>
-    <footer class="quest__reward"><span class="muted">${esc(t('hidden.questReward'))}</span>${itemList(q.reward)}</footer>
+    <div class="quest__reward"><span class="muted">${esc(t('hidden.questReward'))}</span>${itemList(q.reward)}</div>
+    ${fold(t('hidden.stepsFold'), `<ol class="steps" role="list">${steps.map((st) => stepHtml(st, flagBet)).join('')}</ol>`)}
   </article>`;
 }
 
 function renderHidden() {
-  const zones = ['zone4', 'zone5'];
-  const zone = zones[tabs.hidden.idx];
-  const data = HIDDEN_QUESTS[zone];
+  const islands = islandsWith(V, 'hidden');
+  const island = islands[ui().hidden];
 
+  $('#hidden-body').innerHTML = `
+    ${zoneTabs('hidden', islands)}
+    <div role="tabpanel" id="hidden-panel" aria-labelledby="hidden-tab-${ui().hidden}">
+      ${island.hidden ? hiddenPanel(island.hidden) : pendingCard(zoneName(island.no))}
+    </div>`;
+}
+
+function hiddenPanel(data) {
   const extras = data.extras
     ? `<div class="quest-extras">
         ${data.extras
@@ -258,21 +335,16 @@ function renderHidden() {
       </div>`
     : '';
 
-  $('#hidden-body').innerHTML = `
-    ${tabList('hidden', zones.map((z) => t(`hidden.${z}`)), t('hidden.title'))}
-    <div role="tabpanel" id="hidden-panel" aria-labelledby="hidden-tab-${tabs.hidden.idx}">
-      <div class="hidden-summary">
-        <p class="muted">${esc(t(`hidden.${zone}Note`))}</p>
-        <p class="hidden-summary__total">
-          <span>${esc(t('hidden.zoneTotal'))}</span>
-          <strong title="${esc(fmtFull(data.total))}">${fmtGame(data.total)}</strong>
-          ${zone === 'zone5' ? `<span class="muted">${esc(t('hidden.excludesMonsters'))}</span>` : ''}
-        </p>
-      </div>
-      <div class="quest-grid">${data.quests.map(questCard).join('')}</div>
-      ${extras}
-      <p class="note">${esc(t('hidden.tip'))}</p>
-    </div>`;
+  return `<div class="hidden-summary">
+      <p class="hidden-summary__total">
+        <span>${esc(t('hidden.zoneTotal'))}</span>
+        ${data.total == null ? pendingText() : `<strong title="${esc(fmtFull(data.total))}">${fmtGame(data.total)}</strong>`}
+        ${data.totalNoteKey ? `<span class="muted">${esc(t(data.totalNoteKey))}</span>` : ''}
+      </p>
+      ${data.noteKey ? `<p class="muted">${esc(t(data.noteKey))}</p>` : ''}
+    </div>
+    <div class="quest-grid">${data.quests.map((q) => questCard(q, data.flagBet)).join('')}</div>
+    ${extras}`;
 }
 
 /* ---------- 大門與鑰匙（只放各區域門檻獎勵） ---------- */
@@ -280,7 +352,7 @@ function renderHidden() {
 function renderGates() {
   const zoneCell = (zone, span) =>
     `<th scope="rowgroup" rowspan="${span}" class="zone-cell" data-zone="${zone}">
-      <span class="zone-dot" aria-hidden="true"></span>${esc(t('common.zone', { n: zone }))}</th>`;
+      <span class="zone-dot" aria-hidden="true"></span>${esc(zoneName(zone))}</th>`;
 
   $('#gates-body').innerHTML = `
     <article class="card table-card">
@@ -292,17 +364,17 @@ function renderGates() {
             <th scope="col">${esc(t('areas.place'))}</th>
             <th scope="col" class="end">${esc(t('areas.keys'))}</th>
           </tr></thead>
-          ${AREA_THRESHOLDS.map(
-            (z) => `<tbody>${z.rows
+          ${islandsWith(V, 'thresholds').map(({ no, thresholds: rows }) => (rows
+            ? `<tbody>${rows
               .map(
                 (r, i) => `<tr>
-                  ${i === 0 ? zoneCell(z.zone, z.rows.length) : ''}
+                  ${i === 0 ? zoneCell(no, rows.length) : ''}
                   <td>${esc(t(`areas.places.${r.place}`))}</td>
                   <td class="end">${itemList([r.keys])}</td>
                 </tr>`,
               )
-              .join('')}</tbody>`,
-          ).join('')}
+              .join('')}</tbody>`
+            : `<tbody><tr>${zoneCell(no, 1)}<td colspan="2">${pendingText()}</td></tr></tbody>`)).join('')}
         </table>
       </div>
     </article>`;
@@ -310,26 +382,34 @@ function renderGates() {
 
 /* ---------- 怪物 ---------- */
 
-let monsterZone = 'all';
-
 function renderMonsters() {
-  const zones = ['all', 2, 3, 4, 5];
-  const list = MONSTERS.filter((m) => monsterZone === 'all' || m.zone === monsterZone);
-  const grandTotal = sum(list.map((m) => m.total));
+  const islands = islandsWith(V, 'monsters');
+  const zone = ui().monsters;
+  const shown = islands.filter((i) => zone === 'all' || i.no === zone);
+  const list = shown.flatMap((i) => i.monsters || []);
+  // 部分區還沒有資料時，合計要說明哪些區沒算進去
+  const missing = shown.filter((i) => !i.monsters).map((i) => zoneName(i.no));
+  const options = [{ val: 'all', text: t('common.all') }]
+    .concat(islands.map((i) => ({ val: i.no, text: zoneName(i.no), pending: !i.monsters })));
 
   $('#monsters-body').innerHTML = `
     <div class="toolbar">
-      <div class="segmented" role="group" aria-label="${esc(t('monsters.filter'))}">
-        ${zones
+      <div class="segmented${options.length > 5 ? ' tabs--many' : ''}" role="group" aria-label="${esc(t('monsters.filter'))}">
+        ${options
           .map(
-            (z) => `<button type="button" class="segmented__btn" data-zone="${z}" aria-pressed="${z === monsterZone}">
-              ${esc(z === 'all' ? t('common.all') : t('common.zone', { n: z }))}</button>`,
+            (o) => `<button type="button" class="segmented__btn${o.pending ? ' is-pending' : ''}" data-zone="${o.val}" aria-pressed="${o.val === zone}">
+              ${esc(o.text)}</button>`,
           )
           .join('')}
       </div>
-      <p class="summary">${esc(t('monsters.summary', { count: list.length }))} ${figure(grandTotal, 'num--strong')}</p>
+      ${list.length
+        ? `<p class="summary">${esc(t('monsters.summary', { count: list.length }))} ${figure(calc('monsterTotal', list), 'num--strong')}
+            ${missing.length ? `<span class="muted">${esc(t('version.excluded', { zones: missing.join(/^(zh|ja)/.test(getLanguage()) ? '、' : ', ') }))}</span>` : ''}</p>`
+        : ''}
     </div>
-    <div class="monster-grid">${list.map(monsterCard).join('')}</div>`;
+    ${list.length
+      ? `<div class="monster-grid">${list.map(monsterCard).join('')}</div>`
+      : pendingCard(zone === 'all' ? '' : zoneName(zone))}`;
 }
 
 function monsterCard(m) {
@@ -340,19 +420,7 @@ function monsterCard(m) {
   ].filter(Boolean).join('');
   const final = m.finalKey ? `<p>${esc(t(m.finalKey))}</p>` : itemList(m.final);
 
-  return `<article class="card monster${m.priority ? ' monster--priority' : ''}" data-zone="${m.zone}">
-    <header class="monster__head">
-      <div class="monster__avatar">
-        ${icon(`m-${m.name}`, 'monster__art')}
-        <span class="monster__no">${m.no}</span>
-      </div>
-      <div>
-        <h3 class="monster__name">${esc(name)}</h3>
-        <p class="monster__zone"><span class="zone-dot" aria-hidden="true"></span>${esc(t('common.zone', { n: m.zone }))}</p>
-      </div>
-      <div class="monster__badges">${badges}</div>
-    </header>
-    <div class="table-wrap">
+  const stages = `<div class="table-wrap">
       <table class="stage-table">
         <caption class="visually-hidden">${esc(name)} #${m.no}</caption>
         <thead><tr>
@@ -372,16 +440,90 @@ function monsterCard(m) {
             .join('')}
         </tbody>
       </table>
-    </div>
-    <div class="monster__final">
+    </div>`;
+  const finalHtml = `<div class="monster__final">
       <h4>${esc(t('monsters.final'))}</h4>
       ${final}
-    </div>
-    <footer class="monster__total">
-      <span>${esc(t('monsters.total'))}</span>
-      ${figure(m.total, 'num--lg')}
-    </footer>
+    </div>`;
+
+  return `<article class="card monster${m.priority ? ' monster--priority' : ''}" data-zone="${m.zone}">
+    <header class="monster__head">
+      <div class="monster__avatar">
+        ${icon(`m-${m.name}`, 'monster__art')}
+        <span class="monster__no">${m.no}</span>
+      </div>
+      <div class="monster__id">
+        <h3 class="monster__name">${esc(name)}</h3>
+        <p class="monster__zone"><span class="zone-dot" aria-hidden="true"></span>${esc(zoneName(m.zone))}</p>
+        ${badges ? `<p class="monster__badges">${badges}</p>` : ''}
+      </div>
+      <p class="monster__total"><span class="muted">${esc(t('monsters.total'))}</span>${figure(m.total, 'num--lg')}</p>
+    </header>
+    ${smallScreen.matches ? finalHtml + fold(t('monsters.stagesFold'), stages) : stages + finalHtml}
   </article>`;
+}
+
+/* ---------- 版本切換與首頁 ---------- */
+
+/** 各區資料狀態表：版本還有待補欄位時，取代首頁路線圖 */
+function statusTable() {
+  const rows = [['potions', 'nav.potions'], ['hidden', 'nav.hidden'], ['thresholds', 'nav.gates'], ['monsters', 'nav.monsters']];
+  const cell = (v) => {
+    if (v === undefined) return '<td>–</td>';
+    return `<td><span class="dot${v ? ' dot--on' : ''}"></span><span class="visually-hidden">${esc(t(v ? 'version.ready' : 'version.pending'))}</span></td>`;
+  };
+  return `<div class="card status">
+    <h2 class="status__title">${esc(t('version.statusTitle'))}</h2>
+    <table class="status__table">
+      <thead><tr><td></td>${V.islands.map((i) => `<th scope="col"><span aria-hidden="true">${i.no}</span><span class="visually-hidden">${esc(zoneName(i.no))}</span></th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([f, key]) => `<tr><th scope="row">${esc(t(key))}</th>${V.islands.map((i) => cell(i[f])).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <p class="status__key muted" aria-hidden="true">
+      <span><span class="dot"></span> ${esc(t('version.pending'))}</span><span><span class="dot dot--on"></span> ${esc(t('version.ready'))}</span>
+    </p>
+  </div>`;
+}
+
+function renderVersion() {
+  $('#version-switch').innerHTML = VERSIONS.map(
+    (v) => `<button type="button" class="version-btn" data-version="${v.id}" aria-pressed="${v === V}">
+      <span class="version-btn__name">${esc(t('version.name', { n: v.islandCount }))}</span>
+      <span class="version-btn__date">${esc(t(v.dateKey))}</span></button>`,
+  ).join('');
+  $('#version-note').textContent = t(V.noteKey);
+
+  const hasPending = V.islands.some((i) => Object.values(i).includes(null));
+  $('#hero-aside').innerHTML = hasPending
+    ? statusTable()
+    : V.heroMap ? `<svg class="hero__map" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${V.heroMap}"/></svg>` : '';
+
+  // 各區塊的標題與說明文字也跟著版本走
+  for (const [id, sec] of Object.entries(V.sections)) {
+    if (sec.titleKey) $(`#${id}-title`).textContent = t(sec.titleKey);
+    for (const part of ['intro', 'note']) {
+      const el = $(`#${id}-${part}`);
+      const key = sec[`${part}Key`];
+      if (el) { el.hidden = !key; el.textContent = key ? t(key) : ''; }
+    }
+  }
+}
+
+/** 重新繪製後留在原本閱讀的區塊（兩個版本的頁面長度差很多） */
+function keepSection(render) {
+  const current = [...document.querySelectorAll('main > section')]
+    .filter((s) => s.getBoundingClientRect().top < innerHeight / 2).pop();
+  render();
+  if (current && current.id !== 'top') jumpTo(current);
+}
+const jumpTo = (el) => el.scrollIntoView({ behavior: 'instant', block: 'start' });
+
+function changeVersion(id) {
+  const next = VERSIONS.find((v) => v.id === id);
+  if (!next || next === V) return;
+  V = next;
+  rememberVersion(V);
+  keepSection(renderAll);
+  $(`[data-version="${id}"]`).focus({ preventScroll: true });
 }
 
 /* ---------- 語言選單 ---------- */
@@ -398,9 +540,9 @@ function renderLangMenu() {
 
 function renderAll() {
   renderLangMenu();
+  renderVersion();
   renderStrategy();
-  renderPotions('zone4');
-  renderPotions('zone5');
+  renderPotions();
   renderHidden();
   renderGates();
   renderMonsters();
@@ -428,11 +570,13 @@ document.addEventListener('click', (e) => {
     changeLanguage(langBtn.dataset.lang);
     return;
   }
+  const verBtn = e.target.closest('[data-version]');
+  if (verBtn) { changeVersion(verBtn.dataset.version); return; }
   const seg = e.target.closest('.segmented__btn[data-zone]');
   if (seg) {
-    monsterZone = seg.dataset.zone === 'all' ? 'all' : Number(seg.dataset.zone);
+    ui().monsters = seg.dataset.zone === 'all' ? 'all' : Number(seg.dataset.zone);
     renderMonsters();
-    $(`.segmented__btn[data-zone="${seg.dataset.zone}"]`)?.focus();
+    $(`.segmented__btn[data-zone="${seg.dataset.zone}"]`).focus({ preventScroll: true });
     return;
   }
   const tab = e.target.closest('.tab[data-group]');
@@ -444,7 +588,7 @@ document.addEventListener('keydown', (e) => {
   const tab = e.target.closest?.('.tab[data-group]');
   if (!tab) return;
   const group = tab.dataset.group;
-  const n = tabs[group].count();
+  const n = tab.parentElement.querySelectorAll('.tab').length;
   const i = Number(tab.dataset.idx);
   const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
   if (next !== undefined) { e.preventDefault(); selectTab(group, next); }
@@ -469,12 +613,54 @@ if (!('popover' in HTMLElement.prototype)) {
   langPopover.hidePopover = () => { langPopover.hidden = true; };
 }
 
+/* ---------- 螢幕寬度跨過手機斷點時，重新決定折疊或攤開 ---------- */
+
+const onBreakpoint = () => { renderHidden(); renderMonsters(); };
+if (smallScreen.addEventListener) smallScreen.addEventListener('change', onBreakpoint);
+else smallScreen.addListener(onBreakpoint); // Safari 13 以前
+
+/* ---------- 導覽列標示目前區塊 ---------- */
+
+function markCurrent(id) {
+  const nav = $('.site-nav');
+  for (const a of nav.querySelectorAll('a')) {
+    const on = a.hash === `#${id}`;
+    if (on) {
+      a.setAttribute('aria-current', 'true');
+      nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    } else a.removeAttribute('aria-current');
+  }
+}
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(
+    (entries) => entries.forEach((e) => { if (e.isIntersecting) markCurrent(e.target.id); }),
+    { rootMargin: '-30% 0px -69% 0px' },
+  );
+  document.querySelectorAll('main > section').forEach((s) => spy.observe(s));
+}
+
+/* ---------- 網址上的區塊 ---------- */
+
+/** #zone4、#zone5 是合併前的舊連結：開到藥水區塊的對應區 */
+function openHash() {
+  const id = location.hash.slice(1);
+  const zone = /^zone(\d)$/.exec(id);
+  if (zone) {
+    const idx = islandsWith(V, 'potions').findIndex((i) => i.no === Number(zone[1]));
+    if (idx >= 0) { ui().potions = idx; renderPotions(); }
+  }
+  const target = document.getElementById(zone ? 'potions' : id);
+  if (target) jumpTo(target);
+}
+addEventListener('hashchange', () => { if (/^#zone\d$/.test(location.hash)) openHash(); });
+
 /* ---------- 啟動 ---------- */
 
 // 不用 top-level await，讓 iOS 15 以前的 Safari / LINE 內建瀏覽器也能執行
 injectSprite();
 setLanguage(detectLanguage()).then(() => {
   renderAll();
-  // 內容是 JS 產生的，載入後再捲到網址上的區塊（#zone4 等）
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  rememberVersion(V);
+  // 內容是 JS 產生的，載入後再捲到網址上的區塊
+  if (location.hash) openHash();
 });

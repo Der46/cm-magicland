@@ -9,12 +9,11 @@
   "nav": {
     "label": "主選單",
     "skip": "跳到主要內容",
-    "gates": "大門與鑰匙",
-    "monsters": "怪物圖鑑",
-    "zone4": "第四區藥水",
-    "zone5": "第五區藥水",
     "strategy": "攻略重點",
-    "hidden": "隱藏旅程"
+    "potions": "藥水需求",
+    "hidden": "隱藏旅程",
+    "gates": "大門與鑰匙",
+    "monsters": "怪物圖鑑"
   },
   "common": {
     "island": "島嶼 {n}",
@@ -23,23 +22,36 @@
     "new": "NEW",
     "language": "語言"
   },
+  "version": {
+    "label": "選擇版本",
+    "name": "{n} 島版",
+    "v5Date": "12/14 以前",
+    "v7Date": "12/14 起",
+    "v5Note": "目前顯示 12/14 以前的 5 島版資料，不適用 7 島版。",
+    "v7Note": "目前顯示 12/14 起的 7 島版，資料陸續補上中。",
+    "pending": "尚未設定",
+    "pendingBody": "資料確認後會補上，這裡不會沿用 5 島版的數字。",
+    "ready": "已設定",
+    "statusTitle": "各區資料狀態",
+    "excluded": "（未計入尚未設定的{zones}）"
+  },
   "gates": {
     "title": "大門與鑰匙",
     "intro": "用生鏽鑰匙（銅鑰匙）與金鑰匙開啟各島嶼的大門，換取下列獎勵。"
   },
   "monsters": {
     "title": "怪物圖鑑",
-    "intro": "14 怪物版（兔子幣版本），不含第一區共 13 隻。每隻怪物有三段血量，打完每段都有獎勵。",
+    "intro": "14 怪物版（兔子幣版本），不含第一區共 13 隻。每隻有三段血量，每段都有獎勵。",
     "filter": "依區域篩選",
-    "summary": "目前顯示 {count} 隻，建議藥水總量：",
+    "summary": "共 {count} 隻，建議藥水合計",
     "hp": "血量",
     "reward": "獎勵內容",
     "cost": "花費藥水",
     "final": "最終獎勵",
-    "total": "建議藥水量（總計）",
+    "total": "建議藥水",
     "priority": "優先拿下",
     "mustPass": "必經之路",
-    "potionNote": "建議藥水量為通過該怪物所需的總藥水量，估算約等於血量 × 2。",
+    "potionNote": "建議藥水是通過該怪物需要的總量，約為血量 × 2。",
     "cyclopsFinal": "紅旗 300K（2/3）的必經之路",
     "names": {
       "chief": "部落酋長",
@@ -47,15 +59,17 @@
       "vineChucky": "被綠的恰吉",
       "lavaMonster": "熔岩怪",
       "cyclops": "獨眼怪"
-    }
+    },
+    "stagesFold": "各段血量與獎勵"
   },
   "potions": {
-    "zone4Title": "第四區・只走紅旗藥水需求",
-    "zone5Title": "第五區・只走紅旗藥水需求",
+    "title": "只走紅旗的藥水需求",
     "bet": "下注倍數",
     "subtotal": "小計",
     "total": "{bet} 總計",
-    "cyclopsNote": "紅色格子是獨眼怪（10 倍直走測試）。"
+    "cyclopsNote": "紅色格子是獨眼怪（10 倍直走測試）。",
+    "islandTotal": "{zone}總共需要",
+    "measuredNote": "數據為實測值，可能因地圖配置略有差異。"
   },
   "items": {
     "energy": "能量",
@@ -150,16 +164,14 @@
   "hidden": {
     "title": "隱藏旅程",
     "intro": "不解紅旗 300K、改破隱藏任務時，還是要走部分紅旗。標著紅旗的步驟是必經之路。",
-    "zone4": "第四區",
-    "zone5": "第五區",
     "zone4Note": "走完 70K 紅旗和小型炸彈之後，隱藏物需要的藥水",
     "zone5Note": "不解紅旗 300K",
-    "zoneTotal": "走完隱藏任務共需藥水",
+    "zoneTotal": "完成隱藏任務共需藥水",
     "questTotal": "藥水",
     "questReward": "任務獎勵",
     "stepReward": "獎勵",
     "hiddenReward": "隱藏獎勵",
-    "overlap": "與{name}的路線重疊",
+    "overlap": "與「{name}」路線重疊",
     "area": "區域{n}",
     "excludesMonsters": "不含打怪的藥水",
     "enemiesNote": "藥水見怪物圖鑑",
@@ -188,7 +200,8 @@
     },
     "extra": {
       "extraCrystal": "多出的水晶"
-    }
+    },
+    "stepsFold": "各步驟藥水"
   },
   "areas": {
     "thresholdTitle": "各區域門檻獎勵",

@@ -14,6 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600&family=Chiron+GoRound+TC:wght@400..800&display=swap">
   <link rel="modulepreload" href="assets/js/data.js">
+  <link rel="modulepreload" href="assets/js/versions/index.js">
+  <link rel="modulepreload" href="assets/js/versions/v5.js">
+  <link rel="modulepreload" href="assets/js/versions/v7.js">
   <link rel="modulepreload" href="assets/js/i18n.js">
   <link rel="modulepreload" href="assets/js/icons.js">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -35,8 +38,7 @@
       <nav class="site-nav" data-i18n-attr="aria-label:nav.label">
         <ul role="list">
           <li><a href="#strategy" data-i18n="nav.strategy">攻略重點</a></li>
-          <li><a href="#zone4" data-i18n="nav.zone4">第四區藥水</a></li>
-          <li><a href="#zone5" data-i18n="nav.zone5">第五區藥水</a></li>
+          <li><a href="#potions" data-i18n="nav.potions">藥水需求</a></li>
           <li><a href="#hidden" data-i18n="nav.hidden">隱藏旅程</a></li>
           <li><a href="#gates" data-i18n="nav.gates">大門與鑰匙</a></li>
           <li><a href="#monsters" data-i18n="nav.monsters">怪物圖鑑</a></li>
@@ -44,6 +46,8 @@
       </nav>
 
       <div class="header-actions">
+        <!-- 版本切換（5 島／7 島）：按鈕由 app.js 依 versions/index.js 產生 -->
+        <div id="version-switch" class="version-switch" role="group" data-i18n-attr="aria-label:version.label"></div>
         <button type="button" class="lang-btn" popovertarget="lang-popover"
           data-i18n-attr="aria-label:common.language;title:common.language">
           <svg class="ico ico--ui" aria-hidden="true"><use href="#u-globe" /></svg><span id="lang-current">中文</span>
@@ -69,18 +73,18 @@
             <span class="watermark__bottom">製作</span>
           </span>
         </div>
+        <p class="hero__version" id="version-note"></p>
         <!-- 首頁目錄：與導覽列相同順序 -->
         <ol class="hero__toc" role="list">
           <li><a href="#strategy"><span class="hero__toc-no">01</span><span data-i18n="nav.strategy">攻略重點</span></a></li>
-          <li><a href="#zone4"><span class="hero__toc-no">02</span><span data-i18n="nav.zone4">第四區藥水</span></a></li>
-          <li><a href="#zone5"><span class="hero__toc-no">03</span><span data-i18n="nav.zone5">第五區藥水</span></a></li>
-          <li><a href="#hidden"><span class="hero__toc-no">04</span><span data-i18n="nav.hidden">隱藏旅程</span></a></li>
-          <li><a href="#gates"><span class="hero__toc-no">05</span><span data-i18n="nav.gates">大門與鑰匙</span></a></li>
-          <li><a href="#monsters"><span class="hero__toc-no">06</span><span data-i18n="nav.monsters">怪物圖鑑</span></a></li>
+          <li><a href="#potions"><span class="hero__toc-no">02</span><span data-i18n="nav.potions">藥水需求</span></a></li>
+          <li><a href="#hidden"><span class="hero__toc-no">03</span><span data-i18n="nav.hidden">隱藏旅程</span></a></li>
+          <li><a href="#gates"><span class="hero__toc-no">04</span><span data-i18n="nav.gates">大門與鑰匙</span></a></li>
+          <li><a href="#monsters"><span class="hero__toc-no">05</span><span data-i18n="nav.monsters">怪物圖鑑</span></a></li>
         </ol>
         </div>
-        <!-- 首頁主視覺：夜晚島嶼的紅旗路線圖（SVG，見 icons.js #hero-map） -->
-        <svg class="hero__map" viewBox="0 0 560 400" aria-hidden="true"><use href="#hero-map" /></svg>
+        <!-- 首頁主視覺：路線圖（icons.js #hero-map），或各區資料狀態表（版本還有待補資料時） -->
+        <div class="hero__aside" id="hero-aside"></div>
       </div>
     </section>
 
@@ -93,53 +97,46 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="zone4" aria-labelledby="zone4-title">
+    <!-- 藥水需求：各區共用一個區塊，用分頁切換區與下注倍數 -->
+    <section class="section section--alt" id="potions" aria-labelledby="potions-title">
       <div class="container">
         <header class="section__head">
-          <h2 id="zone4-title" data-i18n="potions.zone4Title">第四區藥水需求</h2>
+          <h2 id="potions-title">藥水需求</h2>
         </header>
-        <div id="zone4-body"></div>
+        <div id="potions-body"></div>
       </div>
     </section>
 
-    <section class="section" id="zone5" aria-labelledby="zone5-title">
-      <div class="container">
-        <header class="section__head">
-          <h2 id="zone5-title" data-i18n="potions.zone5Title">第五區藥水需求</h2>
-        </header>
-        <div id="zone5-body"></div>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="hidden" aria-labelledby="hidden-title">
+    <section class="section" id="hidden" aria-labelledby="hidden-title">
       <div class="container">
         <header class="section__head">
           <h2 id="hidden-title" data-i18n="hidden.title">隱藏旅程</h2>
-          <p data-i18n="hidden.intro"></p>
+          <p id="hidden-intro"></p>
         </header>
         <div id="hidden-body"></div>
+        <p class="note" id="hidden-note"></p>
       </div>
     </section>
 
     <!-- 大門與鑰匙：只放各區域門檻獎勵表 -->
-    <section class="section" id="gates" aria-labelledby="gates-title">
+    <section class="section section--alt" id="gates" aria-labelledby="gates-title">
       <div class="container">
         <header class="section__head">
           <h2 id="gates-title" data-i18n="gates.title">大門與鑰匙</h2>
-          <p data-i18n="gates.intro"></p>
+          <p id="gates-intro"></p>
         </header>
         <div id="gates-body"></div>
       </div>
     </section>
 
-    <section class="section section--alt" id="monsters" aria-labelledby="monsters-title">
+    <section class="section" id="monsters" aria-labelledby="monsters-title">
       <div class="container">
         <header class="section__head">
           <h2 id="monsters-title" data-i18n="monsters.title">怪物圖鑑</h2>
-          <p data-i18n="monsters.intro"></p>
+          <p id="monsters-intro"></p>
         </header>
         <div id="monsters-body"></div>
-        <p class="note" data-i18n="monsters.potionNote"></p>
+        <p class="note" id="monsters-note"></p>
       </div>
     </section>
   </main>

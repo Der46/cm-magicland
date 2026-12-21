@@ -9,12 +9,11 @@
   "nav": {
     "label": "Menu chính",
     "skip": "Đến nội dung chính",
-    "gates": "Cổng & Chìa khóa",
-    "monsters": "Quái vật",
-    "zone4": "Thuốc Khu 4",
-    "zone5": "Thuốc Khu 5",
     "strategy": "Chiến thuật",
-    "hidden": "Hành trình ẩn"
+    "potions": "Thuốc",
+    "hidden": "Hành trình ẩn",
+    "gates": "Cổng & Chìa khóa",
+    "monsters": "Quái vật"
   },
   "common": {
     "island": "Đảo {n}",
@@ -23,23 +22,36 @@
     "new": "MỚI",
     "language": "Ngôn ngữ"
   },
+  "version": {
+    "label": "Chọn phiên bản",
+    "name": "{n} đảo",
+    "v5Date": "Trước 14/12",
+    "v7Date": "Từ 14/12",
+    "v5Note": "Đang xem bản 5 đảo (trước 14/12), không áp dụng cho bản 7 đảo.",
+    "v7Note": "Đang xem bản 7 đảo (từ 14/12), dữ liệu đang được bổ sung.",
+    "pending": "Chưa có dữ liệu",
+    "pendingBody": "Sẽ bổ sung khi xác nhận xong, không dùng số liệu của bản 5 đảo.",
+    "ready": "Đã có",
+    "statusTitle": "Dữ liệu theo khu",
+    "excluded": "(chưa tính {zones}: chưa có dữ liệu)"
+  },
   "gates": {
     "title": "Cổng & Chìa khóa",
-    "intro": "Dùng Chìa khóa đồng (gỉ sét) và Chìa khóa vàng để mở cổng mỗi đảo và nhận các phần thưởng sau."
+    "intro": "Dùng Chìa gỉ sét (đồng) và Chìa vàng để mở cổng mỗi đảo và nhận thưởng."
   },
   "monsters": {
     "title": "Quái vật",
-    "intro": "Bản 14 quái vật (phiên bản Xu Thỏ) — 13 con, không tính Khu 1. Mỗi quái có 3 nấc máu, mỗi nấc đều có thưởng.",
+    "intro": "Bản 14 quái (Xu Thỏ): 13 con, không tính Khu 1. Mỗi con có 3 nấc máu, nấc nào cũng có thưởng.",
     "filter": "Lọc theo khu",
-    "summary": "Đang hiển thị {count} con · Tổng thuốc đề xuất:",
+    "summary": "{count} con, thuốc đề xuất",
     "hp": "Máu",
     "reward": "Phần thưởng",
     "cost": "Thuốc",
     "final": "Thưởng cuối",
-    "total": "Thuốc đề xuất (tổng)",
+    "total": "Thuốc đề xuất",
     "priority": "Ưu tiên hạ",
-    "mustPass": "Bắt buộc qua",
-    "potionNote": "Thuốc đề xuất = tổng thuốc cần để hạ quái, ước tính khoảng Máu × 2.",
+    "mustPass": "Bắt buộc",
+    "potionNote": "Thuốc đề xuất là tổng lượng để hạ quái, khoảng Máu × 2.",
     "cyclopsFinal": "Bắt buộc đi qua trên lộ trình cờ đỏ 300K (2/3)",
     "names": {
       "chief": "Tù trưởng Bộ lạc",
@@ -47,15 +59,17 @@
       "vineChucky": "Chucky Dây leo",
       "lavaMonster": "Quái Dung nham",
       "cyclops": "Quái Một mắt"
-    }
+    },
+    "stagesFold": "Các nấc máu và thưởng"
   },
   "potions": {
-    "zone4Title": "Khu 4 · Thuốc khi chỉ đi cờ đỏ",
-    "zone5Title": "Khu 5 · Thuốc khi chỉ đi cờ đỏ",
+    "title": "Thuốc khi chỉ đi cờ đỏ",
     "bet": "Mức cược",
     "subtotal": "Tạm tính",
     "total": "Tổng {bet}",
-    "cyclopsNote": "Ô màu đỏ là Quái Một mắt (thử nghiệm đi thẳng 10×)."
+    "cyclopsNote": "Ô màu đỏ là Quái Một mắt (thử nghiệm đi thẳng 10×).",
+    "islandTotal": "Tổng {zone}",
+    "measuredNote": "Số liệu đo thực tế, có thể chênh nhẹ tùy bản đồ."
   },
   "items": {
     "energy": "Năng lượng",
@@ -92,11 +106,11 @@
     "title": "Chiến thuật",
     "routeTitle": "Lộ trình nhiệm vụ",
     "route1Title": "Đi cờ đỏ tuyến chính trước",
-    "route1Body": "Đi hết Khu 3 cộng chìa đồng từ quái là vừa đủ 5 chìa, đúng số cửa thuốc súng cần. Khi cây sắp lên cấp, nhặt luôn bom có ngưỡng thấp.",
+    "route1Body": "Đi hết Khu 3 cộng chìa gỉ sét từ quái là vừa đủ 5 chìa, đúng số cửa thuốc súng cần. Khi cây sắp lên cấp, nhặt luôn bom có ngưỡng thấp.",
     "route2Title": "Bỏ qua bom bị cửa hoặc quái chặn",
     "route2Body": "Loại bom này thường có ngưỡng cao, đợi cây lên cấp rồi quay lại lấy.",
-    "route3Title": "Ở Khu 3, xử lý quái và cửa thuốc súng trước",
-    "route3Body": "Bên trong có chìa đồng và bom. Nổ quái có chìa đồng và mở cửa thuốc súng trước, rồi tiếp tục tuyến chính.",
+    "route3Title": "Khu 3: quái và cửa thuốc súng trước",
+    "route3Body": "Bên trong có chìa gỉ sét và bom. Nổ quái có chìa gỉ sét và mở cửa thuốc súng trước, rồi tiếp tục tuyến chính.",
     "potionTitle": "Lộ trình thuốc",
     "potionNote": "Chọn theo lượng thuốc nhận được mỗi ngày",
     "richTitle": "Mỗi trận nhận nhiều thuốc",
@@ -105,7 +119,7 @@
     "rich3": "Phá nhiệm vụ ẩn (200K)",
     "rich4": "Đánh quái các khu (13/14), chừa con khó nhất",
     "rich5": "Chờ gói quà tiến độ",
-    "rich6": "Bắt đầu nhặt chìa vàng, chìa đồng để mở cửa",
+    "rich6": "Bắt đầu nhặt chìa vàng, chìa gỉ sét để mở cửa",
     "rich7": "Giữ bình hoa nhỏ cho nhiệm vụ leo",
     "poorTitle": "Mỗi trận nhận ít thuốc",
     "poor1": "Cờ đỏ tuyến chính",
@@ -114,21 +128,21 @@
     "poor4": "Xem bảng của cộng đồng theo nhóm của bạn để quyết định dùng thuốc cho chìa hay quái, làm năng lượng dự phòng",
     "tipsTitle": "Lưu ý",
     "tip1": "Bom và đại bác trong nhiệm vụ ẩn nên giải trước",
-    "tip2": "Mở cửa chìa vàng, chìa đồng theo nhu cầu và số chìa",
+    "tip2": "Mở cửa chìa vàng, chìa gỉ sét theo nhu cầu và số chìa",
     "tip3": "Thiếu thuốc thì tích thêm trong 2 tuần cuối, rồi quyết định đánh quái, mở cửa thế nào",
     "legendTitle": "Ký hiệu lộ trình",
     "legendFlag": "Cờ đỏ: ưu tiên tuyến chính",
     "legendBomb": "Bom: tùy đường mà quay lại lấy",
-    "legendKey": "Chìa đồng: quái Khu 3 giữ, nổ trước",
+    "legendKey": "Chìa gỉ sét: quái Khu 3 giữ, nổ trước",
     "legendTree": "Cây: có thể lên cấp, nhặt sau lợi hơn",
     "legendPotion": "Thuốc: chọn đường theo lượng mỗi ngày",
     "monsterTitle": "Lưu ý bản đánh quái",
     "monsterBody": "Ngưỡng chìa ở mọi nơi đều cao, không cần vội. Giải bom và cờ đỏ quan trọng hơn, nếu không cây sẽ thiếu ít nhất 2–4 cấp.",
-    "formulaTitle": "Năm chữ bí quyết",
+    "formulaTitle": "5 bí quyết",
     "formula1": "Mở cửa",
-    "formula2": "Nhặt báu",
+    "formula2": "Nhặt đồ",
     "formula3": "Lên cấp",
-    "formula4": "Lên kế hoạch",
+    "formula4": "Kế hoạch",
     "formula5": "Đánh quái",
     "more": "Chi tiết",
     "rich1s": "Cờ đỏ 300K",
@@ -149,17 +163,15 @@
   },
   "hidden": {
     "title": "Hành trình ẩn",
-    "intro": "Nếu không phá cờ đỏ 300K mà làm nhiệm vụ ẩn, bạn vẫn phải đi một phần cờ đỏ. Các bước có cờ đỏ là bắt buộc.",
-    "zone4": "Khu 4",
-    "zone5": "Khu 5",
+    "intro": "Bỏ cờ đỏ 300K để làm nhiệm vụ ẩn vẫn phải đi một phần cờ đỏ. Bước có cờ đỏ là bắt buộc.",
     "zone4Note": "Thuốc cho vật ẩn sau khi xong cờ đỏ 70K và bom nhỏ",
     "zone5Note": "Không phá cờ đỏ 300K",
-    "zoneTotal": "Tổng thuốc để xong nhiệm vụ ẩn",
+    "zoneTotal": "Tổng thuốc cho nhiệm vụ ẩn",
     "questTotal": "Thuốc",
     "questReward": "Thưởng nhiệm vụ",
     "stepReward": "Thưởng",
     "hiddenReward": "Thưởng ẩn",
-    "overlap": "Trùng đường với {name}",
+    "overlap": "Trùng đường “{name}”",
     "area": "Khu {n}",
     "excludesMonsters": "Chưa gồm thuốc đánh quái",
     "enemiesNote": "Thuốc xem ở mục Quái vật",
@@ -188,7 +200,8 @@
     },
     "extra": {
       "extraCrystal": "Pha lê dư"
-    }
+    },
+    "stepsFold": "Thuốc từng bước"
   },
   "areas": {
     "thresholdTitle": "Thưởng ngưỡng từng khu",
@@ -197,13 +210,13 @@
     "keys": "Chìa cần",
     "places": {
       "bomb": "Bom",
-      "thunderZone": "Khu xu sấm",
-      "seasonAlbum": "Khu album mùa",
-      "cannonZone": "Khu đại bác",
-      "jokerZone": "Khu thẻ Joker",
-      "purpleChestZone": "Khu rương tím",
-      "energyGoldKey": "Khu rương năng lượng + chìa vàng ×1",
-      "mysteryEnergy": "Khu năng lượng bí ẩn"
+      "thunderZone": "Xu Sấm sét",
+      "seasonAlbum": "Album mùa",
+      "cannonZone": "Đại bác",
+      "jokerZone": "Thẻ Joker",
+      "purpleChestZone": "Rương tím",
+      "energyGoldKey": "Rương năng lượng + Chìa vàng ×1",
+      "mysteryEnergy": "Năng lượng bí ẩn"
     }
   }
 }

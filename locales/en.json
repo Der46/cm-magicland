@@ -9,12 +9,11 @@
   "nav": {
     "label": "Main menu",
     "skip": "Skip to main content",
-    "gates": "Gates & Keys",
-    "monsters": "Monsters",
-    "zone4": "Zone 4 Potions",
-    "zone5": "Zone 5 Potions",
     "strategy": "Strategy",
-    "hidden": "Hidden journey"
+    "potions": "Potions",
+    "hidden": "Hidden Journey",
+    "gates": "Gates & Keys",
+    "monsters": "Monsters"
   },
   "common": {
     "island": "Island {n}",
@@ -23,23 +22,36 @@
     "new": "NEW",
     "language": "Language"
   },
+  "version": {
+    "label": "Choose version",
+    "name": "{n} islands",
+    "v5Date": "Before Dec 14",
+    "v7Date": "From Dec 14",
+    "v5Note": "Showing data from before Dec 14 (5 islands). It does not apply to the 7-island version.",
+    "v7Note": "Showing the 7-island version (from Dec 14). Data is still being added.",
+    "pending": "Not set yet",
+    "pendingBody": "Coming once confirmed. Numbers from the 5-island version are not used here.",
+    "ready": "Available",
+    "statusTitle": "Data by zone",
+    "excluded": "(not counting {zones}: not set yet)"
+  },
   "gates": {
     "title": "Gates & Keys",
-    "intro": "Open each island's gate with Bronze (rusty) Keys or Gold Keys to claim these rewards."
+    "intro": "Open each island's gate with Rusty (bronze) or Gold Keys to claim these rewards."
   },
   "monsters": {
     "title": "Monsters",
-    "intro": "14-monster edition (Bunny Coin version) — 13 monsters, Zone 1 excluded. Each monster has three HP stages, each with its own reward.",
+    "intro": "14-monster edition (Bunny Coins): 13 monsters, not counting Zone 1. Each has 3 HP stages, all with rewards.",
     "filter": "Filter by zone",
-    "summary": "Showing {count} monsters · Suggested potions in total:",
+    "summary": "{count} monsters, suggested potions",
     "hp": "HP",
     "reward": "Reward",
     "cost": "Potions",
     "final": "Final reward",
-    "total": "Suggested potions (total)",
+    "total": "Suggested potions",
     "priority": "Top priority",
     "mustPass": "Must pass",
-    "potionNote": "Suggested potions = total potions needed to clear the monster, roughly HP × 2.",
+    "potionNote": "Suggested potions are the total to clear a monster, roughly HP × 2.",
     "cyclopsFinal": "Unavoidable on the 300K red-flag route (2/3)",
     "names": {
       "chief": "Tribal Chief",
@@ -47,15 +59,17 @@
       "vineChucky": "Vine Chucky",
       "lavaMonster": "Lava Monster",
       "cyclops": "Cyclops"
-    }
+    },
+    "stagesFold": "HP stages and rewards"
   },
   "potions": {
-    "zone4Title": "Zone 4 · Red-Flag-Only Potion Needs",
-    "zone5Title": "Zone 5 · Red-Flag-Only Potion Needs",
+    "title": "Potions: Red Flags Only",
     "bet": "Bet",
     "subtotal": "Subtotal",
     "total": "{bet} total",
-    "cyclopsNote": "Red cells are the Cyclops (tested at 10× straight run)."
+    "cyclopsNote": "Red cells are the Cyclops (tested at 10× straight run).",
+    "islandTotal": "{zone} total",
+    "measuredNote": "Measured in play. May vary slightly with the map layout."
   },
   "items": {
     "energy": "Energy",
@@ -91,21 +105,21 @@
   "strategy": {
     "title": "Strategy",
     "routeTitle": "Quest route",
-    "route1Title": "Follow the main red flags first",
-    "route1Body": "Reaching the end of Zone 3 plus the bronze keys from monsters gives exactly 5 keys, which is what the powder door needs. When the tree is about to level up, grab the low-threshold bombs on the way.",
-    "route2Title": "Skip bombs blocked by a door or monster",
+    "route1Title": "Main red flags first",
+    "route1Body": "Reaching the end of Zone 3 plus the rusty keys from monsters gives exactly 5 keys, which is what the powder door needs. When the tree is about to level up, grab the low-threshold bombs on the way.",
+    "route2Title": "Skip bombs behind a door or monster",
     "route2Body": "Those usually have a high threshold. Come back for them after the tree levels up.",
-    "route3Title": "In Zone 3, clear monsters and the powder door first",
-    "route3Body": "They hold bronze keys and bombs. Blast the monsters that carry bronze keys and open the powder door, then keep pushing the main route.",
+    "route3Title": "Zone 3: monsters and powder door first",
+    "route3Body": "They hold rusty keys and bombs. Blast the monsters that carry rusty keys and open the powder door, then keep pushing the main route.",
     "potionTitle": "Potion route",
     "potionNote": "Choose by how many potions you collect each day",
     "richTitle": "Plenty of potions per run",
     "rich1": "Clear the main red flags (300K)",
     "rich2": "If the tree is close to leveling, go back for high-threshold bombs",
     "rich3": "Clear the hidden quests (200K)",
-    "rich4": "Fight the area monsters (13/14), leaving the hardest one",
+    "rich4": "Fight the zone monsters (13/14), leaving the hardest one",
     "rich5": "Wait for progress packs",
-    "rich6": "Start collecting gold and bronze keys to open doors",
+    "rich6": "Start collecting gold and rusty keys to open doors",
     "rich7": "Keep the small vase for the climbing quest",
     "poorTitle": "Few potions per run",
     "poor1": "Main red flags",
@@ -114,12 +128,12 @@
     "poor4": "Check the community tables for your group to decide whether potions go to keys or monsters, as backup energy",
     "tipsTitle": "Reminders",
     "tip1": "Clear bombs and cannons in hidden quests first",
-    "tip2": "Open gold and bronze key doors based on your needs and key count",
+    "tip2": "Open gold and rusty key doors based on your needs and key count",
     "tip3": "Short on potions? Stock up in the last two weeks, then decide how to fight monsters and open doors",
     "legendTitle": "Route icons",
     "legendFlag": "Red flag: main route first",
     "legendBomb": "Bomb: come back depending on the path",
-    "legendKey": "Bronze key: carried by Zone 3 monsters, blast them first",
+    "legendKey": "Rusty key: Zone 3 monsters carry it, blast them first",
     "legendTree": "Tree: may level up, collecting later is better value",
     "legendPotion": "Potions: pick a route by your daily amount",
     "monsterTitle": "Monster edition note",
@@ -134,7 +148,7 @@
     "rich1s": "Red flags 300K",
     "rich2s": "Go back for bombs",
     "rich3s": "Hidden quests 200K",
-    "rich4s": "Area monsters 13/14",
+    "rich4s": "Zone monsters 13/14",
     "rich5s": "Progress packs",
     "rich6s": "Keys and doors",
     "rich7s": "Keep the small vase",
@@ -148,19 +162,17 @@
     "monsterShort": "Key thresholds are high. Bombs and red flags first"
   },
   "hidden": {
-    "title": "Hidden journey",
-    "intro": "If you skip the 300K red flags and go for hidden quests, you still walk part of the red-flag route. Steps marked with a red flag cannot be avoided.",
-    "zone4": "Zone 4",
-    "zone5": "Zone 5",
+    "title": "Hidden Journey",
+    "intro": "Skipping the 300K red flags for hidden quests still takes you along part of that route. Steps with a red flag cannot be avoided.",
     "zone4Note": "Potions for hidden objects after the 70K red flags and small bombs",
     "zone5Note": "Without the 300K red flags",
-    "zoneTotal": "Potions to finish all hidden quests",
+    "zoneTotal": "Total for all hidden quests",
     "questTotal": "Potions",
     "questReward": "Quest reward",
     "stepReward": "Reward",
     "hiddenReward": "Hidden reward",
-    "overlap": "Shared with {name}",
-    "area": "Area {n}",
+    "overlap": "Same path as “{name}”",
+    "area": "Zone {n}",
     "excludesMonsters": "Excludes potions for monsters",
     "enemiesNote": "See Monsters for potions",
     "tip": "With limited potions, go for energy first. Energy comes from hidden rewards, quest rewards, helping the dragon and defeating enemies.",
@@ -188,22 +200,23 @@
     },
     "extra": {
       "extraCrystal": "Extra crystal"
-    }
+    },
+    "stepsFold": "Potions per step"
   },
   "areas": {
-    "thresholdTitle": "Area threshold rewards",
-    "zone": "Area",
-    "place": "Spot",
+    "thresholdTitle": "Zone threshold rewards",
+    "zone": "Zone",
+    "place": "Place",
     "keys": "Keys needed",
     "places": {
       "bomb": "Bomb",
-      "thunderZone": "Thunder coin area",
-      "seasonAlbum": "Season album area",
-      "cannonZone": "Cannon area",
-      "jokerZone": "Joker area",
-      "purpleChestZone": "Purple chest area",
-      "energyGoldKey": "Energy chest + gold key ×1 area",
-      "mysteryEnergy": "Mystery energy area"
+      "thunderZone": "Thunder Coins",
+      "seasonAlbum": "Season album",
+      "cannonZone": "Cannons",
+      "jokerZone": "Joker Cards",
+      "purpleChestZone": "Purple Chests",
+      "energyGoldKey": "Energy Chest + Gold Key ×1",
+      "mysteryEnergy": "Mystery energy"
     }
   }
 }
