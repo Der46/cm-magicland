@@ -257,13 +257,13 @@ function renderPotions() {
     </div>`;
 }
 
-/** 有自己風格的島（v7.js 的 scene、theme）：上方放場景與全島總計，下面沿用同一套表格 */
+/** 上方放全島總計，有自己風格的島（v7.js 的 scene、theme）再加場景；下面沿用同一套表格 */
 function isleFrame(island, html) {
-  if (!island.scene) return html;
   const total = calc('potionIslandTotal', island.potions);
-  return `<div class="isle isle--${island.theme}">
-    <div class="isle__banner">
-      <svg class="isle__scene" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${island.scene}"/></svg>
+  if (!island.scene && total == null) return html;
+  return `<div class="isle${island.theme ? ` isle--${island.theme}` : ''}">
+    <div class="isle__banner${island.scene ? '' : ' isle__banner--plain'}">
+      ${island.scene ? `<svg class="isle__scene" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${island.scene}"/></svg>` : ''}
       <div class="isle__info"><p class="potion-total">
         <span>${esc(t('potions.islandTotal', { zone: zoneName(island.no) }))}</span>
         ${total == null ? pendingText() : `<strong>${fmtGame(total)}</strong><span class="muted">${fmtFull(total)}</span>`}
