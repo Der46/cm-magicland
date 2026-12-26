@@ -124,3 +124,8 @@ python -m http.server 8000
 ## 部署
 
 推送到 `main` 分支即自動由 GitHub Pages（Deploy from branch: `main` / root）發佈。
+
+## 分享預覽圖與相關工具
+
+- `og.jpg`（1200×630）是貼到 LINE 時的預覽圖，由 `index.html` 的 `og:image` 引用；網址必須是完整網址。
+- 頁尾的「相關工具」由 coin-schedule 的 `tools.js` 產生（14 站共用）；要改顯示哪些工具，改那個檔案的 `related`。本機單獨預覽這個 repo 時不會出現。
