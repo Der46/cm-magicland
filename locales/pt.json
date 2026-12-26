@@ -71,8 +71,7 @@
     "subtotal": "Subtotal",
     "total": "Total {bet}",
     "cyclopsNote": "As casas vermelhas são o Ciclope (teste em linha reta a 10×).",
-    "islandTotal": "Total {zone}",
-    "measuredNote": "Valores medidos no jogo; podem variar um pouco conforme o mapa."
+    "islandTotal": "Total {zone}"
   },
   "items": {
     "energy": "Energia",

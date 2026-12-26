@@ -71,8 +71,7 @@
     "subtotal": "รวมย่อย",
     "total": "รวม {bet}",
     "cyclopsNote": "ช่องสีแดงคือไซคลอปส์ (ทดสอบเดินตรง 10 เท่า)",
-    "islandTotal": "รวม{zone}",
-    "measuredNote": "เป็นค่าที่วัดจริง อาจต่างเล็กน้อยตามผังแผนที่"
+    "islandTotal": "รวม{zone}"
   },
   "items": {
     "energy": "พลังงาน",

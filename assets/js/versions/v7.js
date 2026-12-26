@@ -164,7 +164,7 @@ export default {
     {
       no: 3,
       scene: 's-isle-sakura', theme: 'sakura',
-      potions: ISLAND_3_POTIONS, potionNoteKey: 'potions.measuredNote',
+      potions: ISLAND_3_POTIONS,
       hidden: null, thresholds: null, monsters: null,
     },
     {

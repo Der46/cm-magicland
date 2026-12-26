@@ -71,8 +71,7 @@
     "subtotal": "소계",
     "total": "{bet} 합계",
     "cyclopsNote": "빨간 칸은 외눈박이입니다(10배 직진 테스트).",
-    "islandTotal": "{zone} 합계",
-    "measuredNote": "실측값이며 맵 배치에 따라 조금 다를 수 있습니다."
+    "islandTotal": "{zone} 합계"
   },
   "items": {
     "energy": "에너지",

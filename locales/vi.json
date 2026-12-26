@@ -71,8 +71,7 @@
     "subtotal": "Tạm tính",
     "total": "Tổng {bet}",
     "cyclopsNote": "Ô màu đỏ là Quái Một mắt (thử nghiệm đi thẳng 10×).",
-    "islandTotal": "Tổng {zone}",
-    "measuredNote": "Số liệu đo thực tế, có thể chênh nhẹ tùy bản đồ."
+    "islandTotal": "Tổng {zone}"
   },
   "items": {
     "energy": "Năng lượng",

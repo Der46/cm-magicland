@@ -71,8 +71,7 @@
     "subtotal": "小計",
     "total": "{bet} 合計",
     "cyclopsNote": "赤いマスはサイクロプス（10倍直進テスト）。",
-    "islandTotal": "{zone} 合計",
-    "measuredNote": "実測値です。マップの配置により多少変わることがあります。"
+    "islandTotal": "{zone} 合計"
   },
   "items": {
     "energy": "エネルギー",

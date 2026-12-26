@@ -71,8 +71,7 @@
     "subtotal": "Subtotal",
     "total": "Total {bet}",
     "cyclopsNote": "Las casillas rojas son el Cíclope (prueba en línea recta a 10×).",
-    "islandTotal": "Total {zone}",
-    "measuredNote": "Valores medidos en el juego; pueden variar un poco según el mapa."
+    "islandTotal": "Total {zone}"
   },
   "items": {
     "energy": "Energía",

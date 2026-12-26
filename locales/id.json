@@ -71,8 +71,7 @@
     "subtotal": "Subtotal",
     "total": "Total {bet}",
     "cyclopsNote": "Sel merah adalah Cyclops (uji jalan lurus 10×).",
-    "islandTotal": "Total {zone}",
-    "measuredNote": "Hasil uji langsung, bisa sedikit berbeda sesuai tata letak peta."
+    "islandTotal": "Total {zone}"
   },
   "items": {
     "energy": "Energi",

@@ -71,8 +71,7 @@
     "subtotal": "小計",
     "total": "{bet} 總計",
     "cyclopsNote": "紅色格子是獨眼怪（10 倍直走測試）。",
-    "islandTotal": "{zone}總共需要",
-    "measuredNote": "數據為實測值，可能因地圖配置略有差異。"
+    "islandTotal": "{zone}總共需要"
   },
   "items": {
     "energy": "能量",

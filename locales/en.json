@@ -71,8 +71,7 @@
     "subtotal": "Subtotal",
     "total": "{bet} total",
     "cyclopsNote": "Red cells are the Cyclops (tested at 10× straight run).",
-    "islandTotal": "{zone} total",
-    "measuredNote": "Measured in play. May vary slightly with the map layout."
+    "islandTotal": "{zone} total"
   },
   "items": {
     "energy": "Energy",
