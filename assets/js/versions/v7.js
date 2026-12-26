@@ -59,6 +59,88 @@ const ISLAND_3_POTIONS = [
   },
 ];
 
+/** 第 4 島：來源「魔法王國第四區只走紅旗藥水需求（一般版）」（2026/12 版）。
+ *  每欄加總都和表上的小計一致，全島 3,226,400。 */
+const ISLAND_4_POTIONS = [
+  {
+    label: '5K',
+    reward: [{ id: 'energy', amount: 5000 }],
+    flags: [
+      [3000, 4000, 4100, 4500, 4900, 5400, 6000, 6600, 7200, 8500, 11000, 14000, 18500],
+      [7900, 10000, 12000, 16000, 20000, 25000, 27000],
+      [12500, 17000, 23000],
+    ],
+  },
+  {
+    label: '10K',
+    reward: [{ id: 'energyChest', note: '500–5K' }, { id: 'energy', amount: 10000 }],
+    flags: [
+      [4700, 5800, 6300],
+      [5300, 6300, 6800, 7800, 8300, 9500, 10500, 12000, 12500, 15000, 15500],
+      [15000, 15500, 18500, 20000, 21000, 24000, 26000, 30000, 32000, 35000, 40000, 42000],
+    ],
+  },
+  {
+    label: '25K',
+    reward: [{ id: 'energy', amount: 25000 }],
+    flags: [
+      [40000, 42000, 9000, 10000, 12000, 13000],
+      [11000, 13000, 14500, 15500, 18000, 19000, 22000, 24000, 27000, 29000, 33000, 35000, 38000],
+      [35000, 41000, 44000, 47000, 55000, 60000, 70000, 75000, 80000, 86000],
+    ],
+  },
+  {
+    label: '40K',
+    reward: [{ id: 'energyChest', note: '7K–11K' }, { id: 'energy', amount: 40000 }],
+    flags: [
+      [13000, 15000, 17000, 19000, 21000, 24000, 26000, 29000, 33000, 38000],
+      [35000, 40000, 45000, 50000, 55000, 65000, 65000, 75000, 85000, 90000, 100000, 110000, 120000, 130000],
+      [60000, 65000, 70000],
+    ],
+  },
+];
+
+/** 第 5 島：來源「魔法王國第五區只走紅旗藥水需求（一般版）」（2026/12 版）。
+ *  每欄加總都和表上的小計一致，全島 4,533,500。 */
+const ISLAND_5_POTIONS = [
+  {
+    label: '2.8K–28K',
+    reward: [{ id: 'bunnyCoin', amount: 150 }, { id: 'energyChest', note: '2.8K–28K' }],
+    flags: [
+      [10500, 11000, 12000, 13500, 14500],
+      [16000, 17000, 18500, 20000, 22000, 24000, 29000, 34000],
+      [31000, 37000, 41000],
+    ],
+  },
+  {
+    label: '20K',
+    reward: [{ id: 'energy', amount: 20000 }],
+    flags: [
+      [13000, 14500, 18000, 20000, 21000, 24000],
+      [22000, 26000, 28000, 31000, 34000, 38000, 42000, 55000],
+      [46000, 50000, 64000, 70000],
+    ],
+  },
+  {
+    label: '35K',
+    reward: [{ id: 'bunnyCoin', amount: 500 }, { id: 'energy', amount: 35000 }],
+    flags: [
+      [61000, 66000, 22000, 24000, 25000, 27000, 29000, 33000, 36000, 49000],
+      [40000, 44000, 54000, 60000, 77000, 95000],
+      [67000, 85000, 100000, 110000, 110000, 100000, 120000],
+    ],
+  },
+  {
+    label: '65K',
+    reward: [{ id: 'goldKey' }, { id: 'energy', amount: 65000 }],
+    flags: [
+      [30000, 31000, 32000, 33000, 38000, 46000],
+      [36000, 43000, 51000, 57000, 70000, 75000],
+      [65000, 75000, 90000, 95000, 100000, 120000, 135000, 150000, 170000, 200000, 180000, 210000],
+    ],
+  },
+];
+
 export default {
   id: '7',
   islandCount: 7,
@@ -85,8 +167,8 @@ export default {
       potions: ISLAND_3_POTIONS, potionNoteKey: 'potions.measuredNote',
       hidden: null, thresholds: null, monsters: null,
     },
-    { no: 4, potions: null, hidden: null, thresholds: null, monsters: null },
-    { no: 5, potions: null, hidden: null, thresholds: null, monsters: null },
+    { no: 4, potions: ISLAND_4_POTIONS, hidden: null, thresholds: null, monsters: null },
+    { no: 5, potions: ISLAND_5_POTIONS, hidden: null, thresholds: null, monsters: null },
     { no: 6, potions: null, hidden: null, thresholds: null, monsters: null },
     { no: 7, potions: null, hidden: null, thresholds: null, monsters: null },
   ],
