@@ -43,6 +43,11 @@
 
   <header class="site-header">
     <div class="site-header__bar container">
+      <!-- 回到活動時刻表（全站入口） -->
+      <a class="home-link" href="https://der46.github.io/coin-schedule/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span class="home-link__text" data-i18n="nav.home">首頁</span>
+      </a>
       <a class="brand" href="#top">
         <svg class="ico brand__logo" aria-hidden="true">
           <use href="#i-castle" />
@@ -60,12 +65,13 @@
         </ul>
       </nav>
 
+      <!-- 版本切換（5 島／7 島）：按鈕由 app.js 依 versions/index.js 產生 -->
+      <div id="version-switch" class="version-switch" role="group" data-i18n-attr="aria-label:version.label"></div>
+
       <div class="header-actions">
-        <!-- 版本切換（5 島／7 島）：按鈕由 app.js 依 versions/index.js 產生 -->
-        <div id="version-switch" class="version-switch" role="group" data-i18n-attr="aria-label:version.label"></div>
         <button type="button" class="lang-btn" popovertarget="lang-popover"
           data-i18n-attr="aria-label:common.language;title:common.language">
-          <svg class="ico ico--ui" aria-hidden="true"><use href="#u-globe" /></svg><span id="lang-current">中文</span>
+          <svg class="ico ico--ui" aria-hidden="true"><use href="#u-globe" /></svg><span id="lang-current">中文</span><span id="lang-short" aria-hidden="true">中文</span>
         </button>
         <div id="lang-popover" class="lang-popover" popover>
           <ul id="lang-menu" class="lang-menu" role="list"></ul>

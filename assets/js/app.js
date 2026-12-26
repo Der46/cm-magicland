@@ -2,7 +2,7 @@
 // 遊戲資料與計算規則一律從目前版本（V）取得，不要在這裡直接 import data.js 的遊戲資料。
 import { LANGUAGES } from './data.js';
 import { VERSIONS, detectVersion, rememberVersion, islandsWith } from './versions/index.js';
-import { t, detectLanguage, setLanguage, getLanguage } from './i18n.js';
+import { t, detectLanguage, setLanguage, getLanguage, rememberLanguage, sharedLanguage } from './i18n.js';
 import { injectSprite, icon } from './icons.js';
 import { initTeams } from './teams.js';
 
@@ -585,6 +585,7 @@ function renderLangMenu() {
       aria-current="${l.code === getLanguage()}">${esc(l.label)}</button></li>`,
   ).join('');
   $('#lang-current').textContent = LANGUAGES.find((l) => l.code === getLanguage())?.label ?? '';
+  $('#lang-short').textContent = getLanguage() === 'zh-TW' ? '中文' : getLanguage().toUpperCase();
 }
 
 /* ---------- 主繪製（順序與頁面區塊相同） ---------- */
@@ -618,6 +619,7 @@ document.addEventListener('click', (e) => {
   const langBtn = e.target.closest('[data-lang]');
   if (langBtn) {
     $('#lang-popover').hidePopover?.();
+    rememberLanguage(langBtn.dataset.lang);
     changeLanguage(langBtn.dataset.lang);
     return;
   }
@@ -726,6 +728,13 @@ function openHash() {
   if (target) jumpTo(target);
 }
 addEventListener('hashchange', () => { if (/^#zone\d$/.test(location.hash)) openHash(); });
+
+/* ---------- 按「上一頁」回來時，套用在其他攻略站改過的語言 ---------- */
+
+addEventListener('pageshow', (e) => {
+  const code = e.persisted && sharedLanguage();
+  if (code && code !== getLanguage()) changeLanguage(code);
+});
 
 /* ---------- 啟動 ---------- */
 

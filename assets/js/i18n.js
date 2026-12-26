@@ -2,7 +2,9 @@
 import { LANGUAGES } from './data.js';
 
 const FALLBACK = 'zh-TW';
-const STORAGE_KEY = 'magicland.lang';
+// 與其他攻略站共用的語言設定（同網域）。中文一律存 zh-Hant；只有使用者自己選語言時才寫入
+const STORAGE_KEY = 'coin999_lang';
+const OLD_STORAGE_KEY = 'magicland.lang'; // 只讀，保留舊使用者的選擇
 const cache = new Map();
 let current = FALLBACK;
 let dict = {};
@@ -10,15 +12,34 @@ let fallbackDict = {};
 
 const supported = new Set(LANGUAGES.map((l) => l.code));
 
-/** 依 ?lang= → localStorage → 瀏覽器語言 → 預設 的順序決定語言 */
-export function detectLanguage() {
-  const fromUrl = new URL(location.href).searchParams.get('lang');
-  if (fromUrl && supported.has(fromUrl)) return fromUrl;
+/** 語言代碼轉成本站支援的代碼（zh* → zh-TW、pt* → pt），不支援時回傳 undefined */
+function normalize(code) {
+  if (!code) return undefined;
+  if (/^zh/i.test(code)) return 'zh-TW';
+  if (/^pt/i.test(code)) return 'pt';
+  return supported.has(code) ? code : undefined;
+}
 
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && supported.has(saved)) return saved;
-  } catch { /* 隱私模式等情況可能無法存取 */ }
+function readStored(key) {
+  try { return normalize(localStorage.getItem(key)); } catch { return undefined; /* 隱私模式等情況可能無法存取 */ }
+}
+
+/** 各攻略站共用的語言選擇，沒選過時是 undefined */
+export const sharedLanguage = () => readStored(STORAGE_KEY);
+
+/** 記住使用者選的語言，並移除網址的 ?lang=，重新整理才不會變回去 */
+export function rememberLanguage(code) {
+  try { localStorage.setItem(STORAGE_KEY, code === 'zh-TW' ? 'zh-Hant' : code); } catch { /* ignore */ }
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');
+  history.replaceState(null, '', url);
+}
+
+/** 依 ?lang= → 共用 localStorage → 舊 localStorage → 瀏覽器語言 → 預設 的順序決定語言 */
+export function detectLanguage() {
+  const chosen = normalize(new URL(location.href).searchParams.get('lang'))
+    || sharedLanguage() || readStored(OLD_STORAGE_KEY);
+  if (chosen) return chosen;
 
   for (const tag of navigator.languages ?? [navigator.language]) {
     const lower = tag.toLowerCase();
@@ -60,12 +81,6 @@ export async function setLanguage(code) {
   current = code;
 
   document.documentElement.lang = code;
-  try { localStorage.setItem(STORAGE_KEY, code); } catch { /* ignore */ }
-
-  const url = new URL(location.href);
-  url.searchParams.set('lang', code);
-  history.replaceState(null, '', url);
-
   applyStatic();
   return true;
 }
