@@ -45,19 +45,19 @@ python -m http.server 8000
 
 ## 必須維持的需求（不可移除）
 
-1. **RWD**：手機（≥320px）到桌機都要正常；以手機為主要設計基準；導覽列在 1199px 以下變第二列可水平捲動，並標示目前區塊。
+1. **RWD**：手機（≥320px）到桌機都要正常；以手機為主要設計基準；導覽列在 1279px 以下變第二列可水平捲動，並標示目前區塊。頁首第一列固定是「首頁」連結（`.home-link`，回到 coin-schedule）｜站名｜語言按鈕；767px 以下版本切換移到第二列、導覽列左邊。
 2. **9 種語言**：`zh-TW`（預設 / fallback）、`en`、`vi`、`ja`、`ko`、`th`、`id`、`es`、`pt`。語言清單在 `data.js` 的 `LANGUAGES`，選單顯示母語名稱。
 3. **頁尾**：
    - 免責聲明分兩行（locale 字串內用 `\n`，CSS `white-space: pre-line`）。
    - 聯絡網頁開發者：LINE 社群邀請連結（`index.html` 內 `.site-footer__contact`），文字請使用者加入後標記 @CSL（`footer.contactLead / contactLink / contactAfter`）。
    - 署名 `Copyright © {year} 大佬群 製作`，「大佬群」是打開 Logo 視窗的按鈕（`.credit-btn`），`{year}` 由 `app.js` 以 `new Date().getFullYear()` 帶入（`#year`）。此文字**不翻譯**。
-4. **浮水印**：`#top` 區塊中 `h1` 右側的縮小版 `.watermark` 斜放圓形印章（`rotate(18deg)`，雙圈框線、半透明，56–68px），`.hero__title-wrap` 不換行讓印章固定貼在標題旁。文字固定為「大佬群 / 製作」（已依使用者要求移除 CSL），**不翻譯、不可刪除**。印章是按鈕，點下打開大佬群 Logo 視窗。不要改回緞帶造型。
+4. **浮水印**：`#top` 區塊中 `h1` 右側的縮小版 `.watermark` 斜放圓形印章（`rotate(18deg)`，雙圈框線、半透明，56–68px），`.hero__title-wrap` 不換行讓印章固定貼在標題旁。文字固定為「大佬群 / 製作」，**不翻譯、不可刪除**。印章是按鈕，點下打開大佬群 Logo 視窗。不要改回緞帶造型。
    - 網頁 `<title>`（`meta.title`）只放站名，**不要**加「大佬群製作」。
    - **開場動畫** `.splash`：每次開啟都播，寫在 `<body>` 最前面，由緊接的行內 script 移除（不等 `app.js`）。停留 1 秒後淡出，最晚 1.8 秒移除，點一下可跳過。
    - **大佬群 Logo 視窗** `#mk`（`teams.js`）：頁尾「大佬群」與印章（`data-open-teams`）共用。四個徽章熱區的百分比在 `style.css` 的 `.mk__spot--*`，換 logo 要重量。內容區必須是 `flex: 1 1 auto`，不可寫 `flex: 1`（iPhone Safari 會壓扁）。隊伍名稱與「大佬群」不翻譯。
    - 開場背景與視窗選中分頁的漸層、logo 與隊伍截圖（點陣圖）是使用者指定的例外，不要延伸到其他介面。
 5. **手機相容優先，現代寫法只當加分**（使用者會用 LINE 內建瀏覽器、舊版 iOS Safari 開）：
-   - **不要用** CSS 巢狀、`@layer`、`@media (width < X)` 範圍語法、JS top-level await——舊瀏覽器會整段忽略或整支程式不跑，RWD 就壞掉。media query 一律用 `max-width` / `min-width`（斷點 1199 / 959 / 767 / 479 / 359px）。
+   - **不要用** CSS 巢狀、`@layer`、`@media (width < X)` 範圍語法、JS top-level await——舊瀏覽器會整段忽略或整支程式不跑，RWD 就壞掉。media query 一律用 `max-width` / `min-width`（斷點 1279 / 959 / 767 / 600 / 479 / 359px）。
    - 核心顏色用 rgba，不依賴 `color-mix()`；排版不依賴 container queries、`:has()`。
    - 可以當加分：Popover API（`app.js` 有 `hidden` 屬性 fallback）、`@starting-style`、scroll-driven animation、View Transitions API（都包在 `@supports` 或功能偵測裡）。
    - 其他：原生 ES Modules、SVG sprite（`<use>` + CSS 自訂屬性換色）。不要引入框架或打包工具。
@@ -95,7 +95,7 @@ python -m http.server 8000
 - HTML 靜態文字：加 `data-i18n="section.key"`；屬性用 `data-i18n-attr="aria-label:key;title:key2"`。
 - JS 動態文字：`t('section.key', { param })`，字串內用 `{param}` 佔位。
 - **新增 key 時 9 個 locale 檔都要加**，key 結構必須完全一致（缺 key 會 fallback 到 zh-TW）。
-- 語言決定順序：`?lang=` → `localStorage['magicland.lang']` → `navigator.languages` → `zh-TW`。切換語言會更新 `<html lang>` 與網址參數。
+- 語言決定順序：`?lang=` → `localStorage['coin999_lang']`（所有攻略站共用，中文存 `zh-Hant`）→ 舊的 `localStorage['magicland.lang']`（只讀）→ `navigator.languages` → `zh-TW`。只有使用者按語言選單時才寫入 `coin999_lang`，並移除網址的 `?lang=`；進站時不可自動寫入。
 - 用詞統一：同一個東西全站用同一個詞（非中文語言的生鏽／銅鑰匙統一用 `items.rustyKey` 的說法，區域統一用 `common.zone` 的說法）。短標籤以手機兩行內為目標，但不可省略原意。
 - 數字：完整數字用 `Intl.NumberFormat(目前語言)`；遊戲單位（K / M）用 `fmtGame()`，**無條件捨去**（1,267,000 → 1.26M），與原始表格一致。
 

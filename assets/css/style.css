@@ -144,16 +144,25 @@ h4 { font-size: 15px; }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.site-header__bar { position: relative; min-height: var(--header-h); display: flex; align-items: center; gap: 24px; }
+.site-header__bar { position: relative; min-height: var(--header-h); display: flex; align-items: center; gap: 16px; }
+/* 回到活動時刻表 */
+.home-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex: none;
+  min-width: 44px; min-height: 44px; margin-left: -10px; padding: 0 10px; border-radius: var(--r-ctrl);
+  color: var(--text-2); text-decoration: none; font-size: 14px; white-space: nowrap;
+  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.home-link:hover { color: var(--text); background: var(--raised); }
+.home-link svg { width: 22px; height: 22px; flex: none; }
 .brand {
   display: flex; align-items: center; gap: 8px; flex: none;
   font-family: var(--font-display); font-weight: 600; font-size: 17px;
-  color: var(--text); text-decoration: none; white-space: nowrap;
+  min-height: 44px; color: var(--text); text-decoration: none; white-space: nowrap;
 }
 .brand__logo { width: 28px; height: 28px; }
-.site-nav { margin-left: auto; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.site-nav { position: relative; margin-left: auto; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .site-nav::-webkit-scrollbar { display: none; }
-.site-nav ul { display: flex; gap: 4px; width: max-content; }
+.site-nav ul { display: flex; width: max-content; }
 .site-nav a {
   display: block; padding: 6px 10px; border-radius: var(--r-ctrl);
   color: var(--text-2); text-decoration: none; font-size: 14px; white-space: nowrap;
@@ -238,11 +247,12 @@ h4 { font-size: 15px; }
 .lang-btn {
   display: inline-flex; align-items: center; gap: 8px;
   height: 46px; padding: 0 12px;
-  border: 1px solid var(--line); border-radius: var(--r-ctrl);
+  border: 1px solid var(--line-strong); border-radius: 999px;
   background: var(--surface); cursor: pointer; font-size: 14px; white-space: nowrap;
   transition: background-color var(--fast) var(--ease);
 }
 .lang-btn:hover { background: var(--raised); }
+#lang-short { display: none; }
 .lang-popover {
   position: fixed; top: 64px; right: 16px; bottom: auto; left: auto;
   margin: 0; padding: 4px; min-width: 192px; z-index: 60;
@@ -611,10 +621,10 @@ h4 { font-size: 15px; }
    ========================================================= */
 
 /* 平板：導覽移到第二列、可水平捲動 */
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   :root { --header-h: 112px; }
   .site-header__bar { flex-wrap: wrap; padding: 8px 0 4px; row-gap: 4px; }
-  .header-actions { margin-left: auto; }
+  .version-switch { margin-left: auto; }
   .site-nav { order: 3; flex-basis: 100%; margin: 0 -10px; }
   .site-nav a { padding: 10px; }
 }
@@ -716,16 +726,26 @@ h4 { font-size: 15px; }
   .site-footer { padding: 32px 0; }
 }
 
+/* 手機頁首：第一列是首頁、站名、語言；第二列是版本切換與可捲動的導覽 */
+@media (max-width: 767px) {
+  .site-header__bar { gap: 8px; row-gap: 2px; }
+  .site-header__bar::after { content: ''; order: 2; flex-basis: 100%; } /* 強制換到第二列 */
+  .brand { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.2; }
+  .brand__logo { display: none; }
+  .version-switch { order: 3; flex: none; margin-left: 0; }
+  .version-btn { padding: 2px 8px; }
+  .site-nav { order: 4; flex: 1 1 0; margin: 0 calc(-1 * var(--gutter)) 0 0; }
+}
+
+@media (max-width: 600px) {
+  .home-link__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
 /* 手機 */
 @media (max-width: 479px) {
-  .site-header__bar { gap: 8px; row-gap: 4px; }
-  /* 頁首只留 Logo、版本切換、語言圖示（站名在下方 h1） */
-  .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .brand { min-height: 44px; padding-right: 8px; }
-  .version-btn { padding: 2px 10px; }
   #lang-current { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .lang-btn { position: relative; width: 46px; padding: 0; justify-content: center; }
-  .lang-btn .ico { width: 20px; height: 20px; }
+  #lang-short { display: inline; }
+  .lang-btn { position: relative; gap: 6px; }
   .hero__title { font-size: 26px; }
   .watermark { width: 56px; height: 56px; }
   .watermark__main { font-size: 13px; }
@@ -746,12 +766,10 @@ h4 { font-size: 15px; }
   .monster__head { gap: 10px; }
   .monster__name { font-size: 15px; }
   .monster__total { max-width: 88px; }
-  .site-header__bar, .header-actions { gap: 4px; }
-  .brand { padding-right: 0; }
-  .brand__logo { width: 24px; height: 24px; }
+  .site-header__bar { gap: 4px; }
   .version-btn { padding: 2px 6px; }
   .version-btn__date { font-size: 11px; }
-  .lang-btn { width: 44px; }
+  .lang-btn { padding: 0 10px; }
   .data-table .item, .stage-table .item { font-size: 12px; gap: 4px; padding-right: 6px; }
   .data-table .item .ico, .stage-table .item .ico { width: 16px; height: 16px; }
   .data-table th, .data-table td, .data-table tbody th { padding: 8px 2px; }

@@ -7,6 +7,7 @@
     "title": "Guía de la Tierra Mágica"
   },
   "nav": {
+    "home": "Inicio",
     "label": "Menú principal",
     "skip": "Ir al contenido principal",
     "strategy": "Estrategia",

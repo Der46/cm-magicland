@@ -7,6 +7,7 @@
     "title": "Magical Land Guide"
   },
   "nav": {
+    "home": "Home",
     "label": "Main menu",
     "skip": "Skip to main content",
     "strategy": "Strategy",
