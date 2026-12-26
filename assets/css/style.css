@@ -543,6 +543,66 @@ h4 { font-size: 15px; }
   --flag-2: #e5484d;
 }
 
+/* 第 4 島：秋日農場（麥田金、南瓜橘、天空藍） */
+.isle--autumn {
+  --surface: #2b1d12;
+  --bg: #1f150d;
+  --raised: #3d2a1a;
+  --raised-2: #5c3d20;
+  --line: rgba(242, 182, 50, 0.16);
+  --line-strong: rgba(242, 182, 50, 0.34);
+  --muted: hsl(34, 22%, 68%);
+  --accent: #f6b73c;
+  --flag-0: #4fa3ab;
+  --flag-1: #f6b73c;
+  --flag-2: #e5562f;
+}
+
+/* 第 5 島：冰雪村莊（冰藍、雪白、毛帽紅） */
+.isle--snow {
+  --surface: #152838;
+  --bg: #0f1e2b;
+  --raised: #1f394d;
+  --raised-2: #2d5570;
+  --line: rgba(169, 224, 248, 0.16);
+  --line-strong: rgba(169, 224, 248, 0.34);
+  --muted: hsl(204, 24%, 70%);
+  --accent: #9adcf8;
+  --flag-0: #3f9fd0;
+  --flag-1: #cfeaf6;
+  --flag-2: #e5484d;
+}
+
+/* 第 6 島：蘑菇森林（苔綠、池塘青、蘑菇粉） */
+.isle--forest {
+  --surface: #1c2616;
+  --bg: #141c10;
+  --raised: #2a3920;
+  --raised-2: #41582d;
+  --line: rgba(160, 205, 90, 0.16);
+  --line-strong: rgba(160, 205, 90, 0.34);
+  --muted: hsl(88, 18%, 67%);
+  --accent: #b5d95e;
+  --flag-0: #2a98a0;
+  --flag-1: #b5d95e;
+  --flag-2: #d8447c;
+}
+
+/* 第 7 島：熔岩火山（熔岩橘、火光黃、岩石褐） */
+.isle--lava {
+  --surface: #2c1816;
+  --bg: #200f0e;
+  --raised: #402320;
+  --raised-2: #61322b;
+  --line: rgba(251, 150, 60, 0.16);
+  --line-strong: rgba(251, 150, 60, 0.34);
+  --muted: hsl(16, 22%, 69%);
+  --accent: #ff9a4a;
+  --flag-0: #a88a90;
+  --flag-1: #fbb034;
+  --flag-2: #ee4e2a;
+}
+
 /* ---------- 隱藏旅程 ---------- */
 .hidden-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; margin-bottom: 16px; }
 .hidden-summary__total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; color: var(--text-2); font-size: 14px; }

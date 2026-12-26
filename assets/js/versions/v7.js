@@ -167,10 +167,26 @@ export default {
       potions: ISLAND_3_POTIONS, potionNoteKey: 'potions.measuredNote',
       hidden: null, thresholds: null, monsters: null,
     },
-    { no: 4, potions: ISLAND_4_POTIONS, hidden: null, thresholds: null, monsters: null },
-    { no: 5, potions: ISLAND_5_POTIONS, hidden: null, thresholds: null, monsters: null },
-    { no: 6, potions: null, hidden: null, thresholds: null, monsters: null },
-    { no: 7, potions: null, hidden: null, thresholds: null, monsters: null },
+    {
+      no: 4,
+      scene: 's-isle-autumn', theme: 'autumn',
+      potions: ISLAND_4_POTIONS, hidden: null, thresholds: null, monsters: null,
+    },
+    {
+      no: 5,
+      scene: 's-isle-snow', theme: 'snow',
+      potions: ISLAND_5_POTIONS, hidden: null, thresholds: null, monsters: null,
+    },
+    {
+      no: 6,
+      scene: 's-isle-forest', theme: 'forest',
+      potions: null, hidden: null, thresholds: null, monsters: null,
+    },
+    {
+      no: 7,
+      scene: 's-isle-lava', theme: 'lava',
+      potions: null, hidden: null, thresholds: null, monsters: null,
+    },
   ],
 
   // 7 島自己的計算規則。null → 顯示「尚未設定」，不會產生數字。

@@ -459,6 +459,153 @@ const isleScenes = `
     <g transform="translate(196 150)"><path d="M-3 0h6v20h-6z" fill="#8b9a98"/><path d="M-9 20h18v4h-18z" fill="#6b7a79"/><path d="M-7-10h14v10h-14z" fill="#a9b6b3"/><path d="M-4-8h8v6h-8z" fill="#fde68a"/><path d="M-12-10Q0-14 0-19 0-14 12-10z" fill="#6b7a79"/></g><g transform="translate(396 112)"><path d="M-3 0h6v20h-6z" fill="#8b9a98"/><path d="M-9 20h18v4h-18z" fill="#6b7a79"/><path d="M-7-10h14v10h-14z" fill="#a9b6b3"/><path d="M-4-8h8v6h-8z" fill="#fde68a"/><path d="M-12-10Q0-14 0-19 0-14 12-10z" fill="#6b7a79"/></g><g transform="translate(492 160)"><path d="M-3 0h6v20h-6z" fill="#8b9a98"/><path d="M-9 20h18v4h-18z" fill="#6b7a79"/><path d="M-7-10h14v10h-14z" fill="#a9b6b3"/><path d="M-4-8h8v6h-8z" fill="#fde68a"/><path d="M-12-10Q0-14 0-19 0-14 12-10z" fill="#6b7a79"/></g>
     <use href="#sakura-bloom" x="70" y="160" width="14" height="14" color="#f9a8d4"/><use href="#sakura-bloom" x="180" y="172" width="12" height="12" color="#fbcfe8"/><use href="#sakura-bloom" x="238" y="122" width="12" height="12" color="#f9a8d4"/><use href="#sakura-bloom" x="396" y="64" width="12" height="12" color="#fbcfe8"/><use href="#sakura-bloom" x="340" y="60" width="14" height="14" color="#f9a8d4"/><use href="#sakura-bloom" x="306" y="76" width="10" height="10" color="#fbcfe8"/><use href="#sakura-bloom" x="470" y="166" width="12" height="12" color="#fbcfe8"/><use href="#sakura-bloom" x="586" y="160" width="14" height="14" color="#f9a8d4"/><use href="#sakura-bloom" x="60" y="112" width="12" height="12" color="#fbcfe8"/><use href="#sakura-bloom" x="250" y="180" width="12" height="12" color="#f9a8d4"/>
     <g fill="#f9b4d3" fill-opacity=".85"><ellipse cx="208" cy="22" rx="4" ry="2.4" transform="rotate(30 208 22)"/><ellipse cx="318" cy="24" rx="4" ry="2.4" transform="rotate(-25 318 24)"/><ellipse cx="384" cy="34" rx="4" ry="2.4" transform="rotate(20 384 34)"/><ellipse cx="500" cy="24" rx="4" ry="2.4" transform="rotate(-35 500 24)"/><ellipse cx="26" cy="90" rx="4" ry="2.4" transform="rotate(20 26 90)"/><ellipse cx="616" cy="92" rx="4" ry="2.4" transform="rotate(-20 616 92)"/></g>
+  </symbol>
+  <!-- 第 4 島：秋日農場（風車、麥田、稻草人、南瓜、蘿蔔推車） -->
+  <symbol id="s-isle-autumn" viewBox="0 0 640 200">
+    <rect width="640" height="200" fill="#1b6672"/>
+    <path d="M0 40q20-6 40 0M592 24q18-6 36 0M8 176q14-5 28 0M604 168q14-5 28 0" stroke="#4fa3ab" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M44 200Q18 130 62 84 150 34 300 46T560 60Q632 100 604 200z" fill="#8f5f1f"/>
+    <g fill="#a9752a"><ellipse cx="360" cy="120" rx="118" ry="17"/><ellipse cx="150" cy="180" rx="60" ry="14"/><ellipse cx="540" cy="180" rx="56" ry="14"/></g>
+    <g fill="#c2571f" fill-opacity=".75"><ellipse cx="270" cy="182" rx="34" ry="8"/><ellipse cx="450" cy="124" rx="30" ry="6"/><ellipse cx="190" cy="126" rx="22" ry="7"/></g>
+    <!-- 泥土路 -->
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#dcae62" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#fff4dc" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="12 14"/>
+    <!-- 金黃大樹 -->
+    <path d="M70 128q8-20 2-44M72 100q12-8 16-18" stroke="#6b4226" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g fill="#d99213"><circle cx="46" cy="66" r="21"/><circle cx="94" cy="64" r="21"/><circle cx="70" cy="44" r="25"/><circle cx="70" cy="74" r="18"/></g><g fill="#f2b632"><circle cx="60" cy="40" r="13"/><circle cx="88" cy="58" r="11"/><circle cx="42" cy="62" r="10"/></g>
+    <!-- 風車 -->
+    <path d="M124 156l9-66h34l9 66z" fill="#b83a2d"/><path d="M129 122h42l2 12h-46z" fill="#8f2a22"/><path d="M143 156v-18q7-8 14 0v18z" fill="#4b2318"/><circle cx="150" cy="108" r="5" fill="#fcd98a"/>
+    <path d="M129 92q4-26 21-28 17 2 21 28z" fill="#3b7396" stroke="#275470" stroke-width="2"/>
+    <g transform="rotate(20 150 78)" fill="#f3ead9" stroke="#b9a88c" stroke-width="1.5"><path d="M147 74V32h12v36z"/><path d="M153 75h42v12h-36z"/><path d="M153 82v42h-12V88z"/><path d="M147 81h-42V69h36z"/></g><circle cx="150" cy="78" r="5" fill="#8a5c1c"/>
+    <!-- 麥田與柵欄 -->
+    <g stroke="#c98f1c" stroke-width="3" stroke-linecap="round"><path d="M252 70V38M268 70V30M284 70V36M300 70V28M316 70V36M332 70V28M348 70V36M364 70V30M380 70V38M396 70V32M412 70V40"/></g>
+    <g fill="#f0c04a"><ellipse cx="252" cy="36" rx="5" ry="12"/><ellipse cx="268" cy="28" rx="5" ry="12"/><ellipse cx="284" cy="34" rx="5" ry="12"/><ellipse cx="300" cy="26" rx="5" ry="12"/><ellipse cx="316" cy="34" rx="5" ry="12"/><ellipse cx="332" cy="26" rx="5" ry="12"/><ellipse cx="348" cy="34" rx="5" ry="12"/><ellipse cx="364" cy="28" rx="5" ry="12"/><ellipse cx="380" cy="36" rx="5" ry="12"/><ellipse cx="396" cy="30" rx="5" ry="12"/><ellipse cx="412" cy="38" rx="5" ry="12"/></g>
+    <path d="M242 54h182M242 66h182" stroke="#e9dcc6" stroke-width="5" stroke-linecap="round"/><path d="M250 74V46M292 74V46M334 74V46M376 74V46M418 74V46" stroke="#cdbb9d" stroke-width="7" stroke-linecap="round"/>
+    <!-- 向日葵 -->
+    <path d="M448 80V48M468 80V56" stroke="#5f8a35" stroke-width="4" stroke-linecap="round"/><path d="M448 68l-10-6M468 72l10-6" stroke="#7aa845" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke="#fbc02d" stroke-width="7" stroke-dasharray="5 2.2"><circle cx="448" cy="42" r="9"/><circle cx="468" cy="54" r="8"/></g><circle cx="448" cy="42" r="6.5" fill="#6b3a16"/><circle cx="468" cy="54" r="5.5" fill="#6b3a16"/>
+    <!-- 稻草人與玉米 -->
+    <path d="M552 150V76M522 94h60" stroke="#7a4b24" stroke-width="5" stroke-linecap="round"/>
+    <path d="M538 84h28l3 40h-34z" fill="#3a72b0"/><path d="M526 86h52v13h-52z" fill="#d8622a"/><path d="M545 84h4v18h-4zM556 84h4v18h-4z" fill="#28527f"/>
+    <path d="M526 86l-12 4 5 3-6 5 13 1zM578 86l12 4-5 3 6 5-13 1zM538 124l2 10 5-6 5 9 5-9 6 7 6-11z" fill="#f0c04a"/>
+    <circle cx="552" cy="68" r="14" fill="#efcf8e"/><path d="M546 64l4 4M550 64l-4 4M555 64l4 4M559 64l-4 4M545 74q7 5 14 0" stroke="#5b3218" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M530 58q22-9 44 0l-1 4q-21-8-42 0z" fill="#6b3f8f"/><path d="M539 56q3-24 14-25 10 2 12 25-13-4-26 0z" fill="#7f50a6"/>
+    <path d="M598 158V104" stroke="#5f8a35" stroke-width="4" stroke-linecap="round"/><path d="M598 146q-15-3-17-20M598 134q14-4 15-20" stroke="#7aa845" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="598" cy="112" rx="6" ry="13" fill="#f6cf4b"/>
+    <!-- 南瓜 -->
+    <ellipse cx="300" cy="120" rx="25" ry="17" fill="#e07a16"/><ellipse cx="300" cy="120" rx="15" ry="17" fill="#f29a2e"/><ellipse cx="300" cy="120" rx="6" ry="17" fill="#f8b552"/><path d="M299 104q-1-8 6-11" stroke="#4f7a30" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M302 102q12-9 20 0-10 7-20 0z" fill="#6fa03f"/>
+    <!-- 蘿蔔田 -->
+    <ellipse cx="392" cy="126" rx="32" ry="7" fill="#5b3218"/><g fill="#c0265b"><circle cx="374" cy="121" r="7"/><circle cx="392" cy="123" r="7"/><circle cx="410" cy="121" r="7"/></g><path d="M374 115q-7-7-5-12M374 115q5-7 3-13M392 117q-7-7-5-12M392 117q5-7 3-13M410 115q-7-7-5-12M410 115q5-7 3-13" stroke="#6fa03f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <!-- 推車 -->
+    <path d="M346 180h62l-7 14h-48z" fill="#9a5a2a" stroke="#6b3a1a" stroke-width="2"/><path d="M406 182l24-8" stroke="#6b3a1a" stroke-width="5" stroke-linecap="round"/><circle cx="374" cy="172" r="16" fill="#d02c67"/><circle cx="369" cy="166" r="5" fill="#ee6f9c"/><path d="M388 168q22-18 46-4-22 14-46 4z" fill="#6fa03f"/><circle cx="360" cy="192" r="9" fill="#c58a4a" stroke="#6b3a1a" stroke-width="3"/>
+    <!-- 紅葉樹與落葉 -->
+    <path d="M500 190q5-12 0-22" stroke="#6b4226" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#c43f1c"><circle cx="486" cy="164" r="13"/><circle cx="514" cy="164" r="13"/><circle cx="500" cy="154" r="15"/></g><g fill="#e86a34"><circle cx="495" cy="151" r="8"/><circle cx="514" cy="161" r="6"/></g>
+    <g fill="#ef7f2f"><ellipse cx="232" cy="124" rx="5" ry="2.6" transform="rotate(25 232 124)"/><ellipse cx="258" cy="186" rx="5" ry="2.6" transform="rotate(-20 258 186)"/><ellipse cx="446" cy="172" rx="5" ry="2.6" transform="rotate(30 446 172)"/><ellipse cx="108" cy="176" rx="5" ry="2.6" transform="rotate(-25 108 176)"/><ellipse cx="560" cy="184" rx="5" ry="2.6" transform="rotate(15 560 184)"/></g>
+  </symbol>
+  <!-- 第 5 島：冰雪村莊（鐘塔、雪屋、結冰湖、滑雪企鵝） -->
+  <symbol id="s-isle-snow" viewBox="0 0 640 200">
+    <rect width="640" height="200" fill="#14567a"/>
+    <path d="M0 40q20-6 40 0M592 24q18-6 36 0M8 176q14-5 28 0M604 168q14-5 28 0" stroke="#4d9cc4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M44 200Q18 130 62 84 150 34 300 46T560 60Q632 100 604 200z" fill="#c3dcea"/>
+    <path d="M70 200Q46 134 84 98 170 52 300 60T548 74Q606 106 582 200z" fill="#dcebf4"/>
+    <!-- 結冰湖 -->
+    <path d="M256 200q-6-26 40-30t104 4q50 4 44 26z" fill="#7cc0e2"/><path d="M286 184l18 6 10-8M362 180l14 10 20-6M322 194l12-6" stroke="#d6f0fb" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- 石板路 -->
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#a08d7c" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="12 14"/>
+    <!-- 雪松 -->
+    <g><path d="M57 126h7v12h-7zM199 60h6v10h-6z" fill="#6b4a33"/><path d="M60 58l24 38H36zM60 84l28 44H32z" fill="#2f7a6c"/><path d="M60 58l13 21q-13-6-26 0zM60 84l15 24q-15-6-30 0z" fill="#f7fbfe"/><path d="M202 18l16 26h-32zM202 34l19 30h-38z" fill="#2f7a6c"/><path d="M202 18l9 15q-9-4-18 0zM202 34l10 16q-10-4-20 0z" fill="#f7fbfe"/></g>
+    <!-- 鐘塔 -->
+    <path d="M136 116h52v44h-52z" fill="#a9683a"/><path d="M130 118l12-24h44l12 24z" fill="#f7fbfe" stroke="#b4cfdf" stroke-width="2"/><path d="M148 130h11v16h-11zM168 130h11v16h-11z" fill="#fcd36a"/>
+    <path d="M100 64h38v96h-38z" fill="#bd7a45"/><path d="M100 64h7v96h-7z" fill="#99582e"/><path d="M92 68l27-44 27 44z" fill="#f7fbfe" stroke="#b4cfdf" stroke-width="2"/><path d="M119 24V8" stroke="#8a5c1c" stroke-width="3" stroke-linecap="round"/><path d="M120 8l14 5-14 5z" fill="#d8423a"/>
+    <circle cx="121" cy="86" r="12" fill="#fdf3d8" stroke="#e0a52f" stroke-width="3"/><path d="M121 79v7l5 3" stroke="#4b2f1c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 160v-22q8-9 16 0v22z" fill="#5b3218"/><path d="M88 158h108v7H88z" fill="#f7fbfe"/>
+    <!-- 路燈 -->
+    <path d="M238 78V44" stroke="#3b4657" stroke-width="4" stroke-linecap="round"/><path d="M231 28h14l-2 16h-10z" fill="#fde68a" stroke="#3b4657" stroke-width="2"/><path d="M228 29q10-9 20 0z" fill="#f7fbfe"/>
+    <!-- 小木屋 -->
+    <path d="M312 40h72v36h-72z" fill="#8a5230"/><path d="M312 52h72M312 64h72" stroke="#6d3e22" stroke-width="2"/><path d="M322 50h14v14h-14zM342 50h14v14h-14z" fill="#fcd36a"/><path d="M364 76V54h12v22z" fill="#4b2a18"/><path d="M362 22h11v-12h-11z" fill="#9a4a38"/><path d="M360 12q6-7 15 0z" fill="#f7fbfe"/><path d="M300 44l20-26h56l20 26q-10 6-20 1-11 6-22 0-12 6-22 0-16 6-32-1z" fill="#f7fbfe" stroke="#b4cfdf" stroke-width="2"/>
+    <!-- 冰晶 -->
+    <path d="M444 80l6-32 10 32zM456 80l12-42 8 42zM472 80l12-26 2 26z" fill="#58b7e6"/><path d="M450 48l1 32h9zM468 38l-1 42h9z" fill="#a9e0f8"/>
+    <!-- 噴泉 -->
+    <ellipse cx="300" cy="128" rx="34" ry="9" fill="#8fa9bb"/><ellipse cx="300" cy="125" rx="29" ry="6.5" fill="#62b6e0"/><path d="M296 106h8v18h-8z" fill="#8fa9bb"/><ellipse cx="300" cy="107" rx="15" ry="4.5" fill="#f7fbfe"/><path d="M294 104q6-14 12 0z" fill="#a9e0f8"/>
+    <!-- 積雪木頭 -->
+    <path d="M382 126l50-10" stroke="#8a5230" stroke-width="13" stroke-linecap="round"/><path d="M382 119l48-9" stroke="#f7fbfe" stroke-width="6" stroke-linecap="round"/><circle cx="381" cy="127" r="6" fill="#d9a56b"/><circle cx="381" cy="127" r="2.6" fill="#a9683a"/>
+    <!-- 滑雪企鵝 -->
+    <path d="M522 128l72 16q8 1 8-5" stroke="#d8423a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M533 92l-12 38M584 92l14 40" stroke="#4b5b70" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="558" cy="102" rx="24" ry="30" fill="#2b3445"/><ellipse cx="556" cy="108" rx="15" ry="22" fill="#f7fbfe"/><path d="M536 92q-10 2-6 10l10 2zM580 92q11 2 7 10l-10 2z" fill="#2b3445"/><path d="M544 130h11v6h-13zM562 132h11v6h-13z" fill="#f59e2b"/>
+    <circle cx="558" cy="72" r="19" fill="#2b3445"/><ellipse cx="550" cy="75" rx="8" ry="9" fill="#f7fbfe"/><ellipse cx="565" cy="75" rx="8" ry="9" fill="#f7fbfe"/><circle cx="552" cy="74" r="2.8" fill="#1b2230"/><circle cx="563" cy="74" r="2.8" fill="#1b2230"/><path d="M551 80h13l-7 8z" fill="#f59e2b"/>
+    <path d="M539 65q2-23 19-23t19 23z" fill="#d8423a"/><path d="M536 61h44v8h-44z" fill="#f7fbfe"/><circle cx="558" cy="40" r="6" fill="#f7fbfe"/>
+    <!-- 前景小樹與漿果 -->
+    <path d="M500 188h6v8h-6z" fill="#6b4a33"/><path d="M503 150l22 40h-44z" fill="#2f7a6c"/><path d="M503 150l12 22q-12-6-24 0z" fill="#f7fbfe"/><g fill="#d8423a"><circle cx="78" cy="176" r="4"/><circle cx="90" cy="170" r="4"/><circle cx="98" cy="180" r="4"/></g><path d="M70 188q18-10 40 0" stroke="#2f7a6c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#fff"><circle cx="30" cy="70" r="2.6"/><circle cx="270" cy="22" r="2.6"/><circle cx="420" cy="26" r="2.6"/><circle cx="508" cy="40" r="2.6"/><circle cx="614" cy="60" r="2.6"/><circle cx="160" cy="30" r="2.6"/></g>
+  </symbol>
+  <!-- 第 6 島：蘑菇森林（貓頭鷹、枯樹、池塘怪魚、青苔石像） -->
+  <symbol id="s-isle-forest" viewBox="0 0 640 200">
+    <rect width="640" height="200" fill="#12505a"/>
+    <path d="M0 40q20-6 40 0M592 24q18-6 36 0M8 176q14-5 28 0M604 168q14-5 28 0" stroke="#3f8f97" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M44 200Q18 130 62 84 150 34 300 46T560 60Q632 100 604 200z" fill="#4c6b28"/>
+    <g fill="#5f8232"><ellipse cx="360" cy="121" rx="122" ry="18"/><ellipse cx="140" cy="182" rx="56" ry="13"/><ellipse cx="540" cy="184" rx="56" ry="13"/><ellipse cx="300" cy="64" rx="60" ry="10"/></g>
+    <!-- 泥土路 -->
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#6a443b" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#d8bfa3" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="12 14"/>
+    <!-- 枯樹與貓頭鷹 -->
+    <path d="M84 158q10-40 2-72M86 104q-20-10-26-36M86 90q4-26-4-46M88 96q26-10 36-46M108 76q16-2 26-16M64 82q-12 0-20-10" stroke="#6b4b3a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M66 160q12-18 18-20t24 20z" fill="#6b4b3a"/>
+    <g fill="#f0a52e"><path d="M48 98q12-10 26 0zM92 128q14-10 28 0zM112 60q10-9 22 0z"/></g><path d="M62 134q12-10 24 0z" fill="#d8569a"/>
+    <path d="M118 142h76" stroke="#7a4b30" stroke-width="9" stroke-linecap="round"/><path d="M188 140q-2-12 4-16 8 6 2 16z" fill="#e0452f"/>
+    <ellipse cx="156" cy="110" rx="26" ry="31" fill="#c8602a"/><path d="M132 88l0-22 16 10h16l16-10v22z" fill="#c8602a"/><ellipse cx="156" cy="117" rx="16" ry="21" fill="#f3dfbf"/><path d="M149 112l3 4 4-4 4 4 3-4M149 122l3 4 4-4 4 4 3-4" stroke="#b98a5a" stroke-width="2" fill="none"/>
+    <path d="M131 104q-8 20 4 32 6-16 4-32zM181 104q8 20-4 32-6-16-4-32z" fill="#9c4319"/><circle cx="146" cy="89" r="10" fill="#f3dfbf"/><circle cx="166" cy="89" r="10" fill="#f3dfbf"/><path d="M140 90q6 5 12 0M160 90q6 5 12 0" stroke="#4b2a18" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M152 93h8l-4 8z" fill="#4b3a34"/><path d="M146 140v5M152 141v5M161 141v5M167 140v5" stroke="#4b3a34" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- 小船 -->
+    <path d="M238 58h76l-12 18h-52z" fill="#7a5a2c"/><path d="M234 56h84v6h-84z" fill="#9a7a3c"/><path d="M262 40l28 34" stroke="#b8924e" stroke-width="4" stroke-linecap="round"/><path d="M240 58q12-12 24 0M296 58q8-9 18 0" fill="#7fb03f"/>
+    <!-- 青苔石像 -->
+    <path d="M388 78q-6-42 36-44 44 0 38 44z" fill="#8d9a86"/><path d="M388 58q2-24 36-26 36 0 38 26-10 8-18 0-9 9-20 0-10 9-18 0-9 7-18 0z" fill="#79a93c"/><path d="M400 44l-5-34 13 1 6 34zM438 44l8-36 13 4-6 36z" fill="#8d9a86"/><path d="M404 60l14 5M446 60l-14 5" stroke="#4d5a49" stroke-width="4" stroke-linecap="round"/><path d="M410 73q15-6 30 0" stroke="#4d5a49" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M420 64h10l3 6h-16z" fill="#a9b6a1"/>
+    <path d="M466 78V64" stroke="#e9d6bd" stroke-width="5" stroke-linecap="round"/><path d="M455 66q11-14 22 0z" fill="#a45cc4"/>
+    <!-- 池塘與怪魚 -->
+    <ellipse cx="318" cy="122" rx="66" ry="13" fill="#8b9a7a"/><ellipse cx="318" cy="121" rx="61" ry="10.5" fill="#2a98a0"/><g fill="#8fc04a"><ellipse cx="272" cy="121" rx="8" ry="3"/><ellipse cx="288" cy="126" rx="7" ry="2.6"/><ellipse cx="366" cy="122" rx="7" ry="2.6"/></g><circle cx="272" cy="118" r="3" fill="#fbc6dc"/>
+    <path d="M300 123q0-20 22-21 14 0 24 9l10-5-2 17z" fill="#1f7a62"/><path d="M314 104l8-9 8 8z" fill="#2f9c7c"/><path d="M302 116q12 9 26 2l-3 7h-22z" fill="#c8323c"/><path d="M304 117l3 5 4-3 3 5 4-4 3 4 4-6z" fill="#fff"/><circle cx="312" cy="109" r="4.6" fill="#fff"/><circle cx="311" cy="109" r="2.2" fill="#1b2230"/>
+    <!-- 木板 -->
+    <path d="M396 118l44-7M400 128l40-6" stroke="#8a5a2c" stroke-width="8" stroke-linecap="round"/>
+    <!-- 大蘑菇 -->
+    <path d="M568 152q5-30-2-62h22q-5 30 4 62z" fill="#e2c7a4"/><path d="M544 96q4-56 34-58 32 4 36 58-34 12-70 0z" fill="#a8432a"/><path d="M556 82q4-28 18-34" stroke="#d0714c" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M530 154q4-16 0-30h16q-3 14 3 30z" fill="#e2c7a4"/><path d="M508 128q6-28 30-28t30 28q-30 9-60 0z" fill="#b8522f"/><g fill="#f0c9a0"><circle cx="528" cy="116" r="4"/><circle cx="544" cy="110" r="4"/></g>
+    <path d="M596 162v-14M610 160v-10" stroke="#e9d6bd" stroke-width="5" stroke-linecap="round"/><path d="M584 150q12-18 24 0z" fill="#d8447c"/><path d="M601 151q9-13 18 0z" fill="#a45cc4"/>
+    <!-- 倒木 -->
+    <path d="M338 186l90-14" stroke="#7a4b30" stroke-width="20" stroke-linecap="round"/><path d="M350 176l72-11" stroke="#86ab3e" stroke-width="6" stroke-linecap="round"/><circle cx="337" cy="186" r="9" fill="#c89a66"/><circle cx="337" cy="186" r="4" fill="#8a5a3a"/><path d="M362 190q12-12 24 0zM398 184q11-11 22 0z" fill="#e0719c"/>
+    <!-- 香蒲與葉子 -->
+    <path d="M58 194v-34M68 196v-42M78 196v-32M482 194v-28M492 196v-36" stroke="#6fa03f" stroke-width="3.5" stroke-linecap="round"/><path d="M68 164v-12M58 168v-10M492 170v-12M482 174v-10" stroke="#8a4a26" stroke-width="7" stroke-linecap="round"/>
+    <path d="M272 190q-6-14-18-14 4 12 18 14 0-16 8-20 6 10-8 20 12-10 22-6-6 8-22 6z" fill="#3f8a44"/><g fill="#f4e27a"><circle cx="236" cy="124" r="2.6"/><circle cx="452" cy="126" r="2.6"/><circle cx="462" cy="120" r="2.6"/><circle cx="536" cy="184" r="2.6"/><circle cx="556" cy="178" r="2.6"/><circle cx="126" cy="184" r="2.6"/></g>
+  </symbol>
+  <!-- 第 7 島：熔岩火山（火山、紅龍、寶藏、礦車） -->
+  <symbol id="s-isle-lava" viewBox="0 0 640 200">
+    <rect width="640" height="200" fill="#12505a"/>
+    <path d="M0 40q20-6 40 0M592 24q18-6 36 0M8 176q14-5 28 0M604 168q14-5 28 0" stroke="#3f8f97" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M44 200Q18 130 62 84 150 34 300 46T560 60Q632 100 604 200z" fill="#4a2320"/>
+    <!-- 熔岩 -->
+    <path d="M150 200q-20-40 30-62t170-36 170-22 60 44-50 76z" fill="#e2571c"/>
+    <g fill="none" stroke="#fbb034" stroke-width="4" stroke-linecap="round"><path d="M250 126q16-8 30 0t28 0M420 122q14-7 28 0t24-2M296 182q16-8 30 0t28 0M424 184q14-7 28 0t26-2M534 112q12-6 24 0M526 150q14-7 28 0M166 176q8-8 18-4"/></g>
+    <path d="M330 128q8-16 38-16t44 14q-40 10-82 2zM244 196q8-16 30-14t24 18h-54zM372 198q12-20 34-16t18 18z" fill="#5f2f29"/>
+    <!-- 火山岩路 -->
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#8d6f73" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M210 200C190 160 250 146 330 150S500 150 506 118 440 92 372 92 236 108 214 82" stroke="#f0dcd6" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="12 14"/>
+    <!-- 火山 -->
+    <g fill="#7d8790" fill-opacity=".55"><circle cx="122" cy="26" r="7"/><circle cx="134" cy="18" r="9"/><circle cx="152" cy="12" r="7"/></g>
+    <path d="M42 160Q84 118 96 40h48q12 78 58 120z" fill="#6e322a"/><path d="M42 160Q84 118 96 40h14q-6 78-26 120z" fill="#582620"/><ellipse cx="120" cy="40" rx="24" ry="6" fill="#fbb034"/>
+    <path d="M102 41q18 6 36 0 2 24 8 38t2 36q-7 6-9-6t-7-26q-5 10-4 32 2 26-5 28-8-2-5-30 0-22-6-30-2 16-8 24-6-4-3-20 3-24 1-46z" fill="#f0641e"/><path d="M116 46q0 34 4 52M132 48q2 20 6 30" stroke="#fbb034" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M40 162q10-20 24-14t18 14zM168 162q8-18 20-12t14 12z" fill="#8a453a"/>
+    <!-- 紅龍 -->
+    <g transform="translate(38 14) scale(.88)">
+    <path d="M330 78q-30 8-54-6-14-10-28-4 10 14 30 20 28 8 54 0z" fill="#b8392c"/><path d="M250 74l-14-10 4 16z" fill="#7c2018"/>
+    <path d="M318 48q-14-34-46-36 6 8 4 16 10-2 14 6 10-2 12 8 8-2 16 6z" fill="#6b2a3c"/><path d="M318 48Q300 26 272 12M316 46q-12-8-26-12" stroke="#96405a" stroke-width="2.5" fill="none"/>
+    <path d="M296 84q-6-36 30-42 24-2 32-18l20 10q-4 18-14 26t-8 24z" fill="#cc4433"/><path d="M340 84q2-22 18-32l10 6q-10 10-8 26z" fill="#f0b98a"/><path d="M343 74h15M346 65h15" stroke="#d8955f" stroke-width="2"/>
+    <path d="M300 86q-2-18 12-20t18 20zM342 86l2-14h12l2 14z" fill="#b8392c"/><path d="M298 82h34v6h-34zM340 82h22v6h-22z" fill="#a02f24"/>
+    <path d="M354 26q2-16 20-16 12 0 16 8 16 2 18 12-2 10-20 10-26 2-34-14z" fill="#cc4433"/><path d="M372 34q18 2 36-4-2 10-20 10-10 0-16-6z" fill="#f0b98a"/><path d="M384 34l3 5 3-5 3 5 3-6z" fill="#fff"/><path d="M360 14Q352 6 354-2q10 4 14 13zM374 10q-2-8 4-14 6 6 4 15z" fill="#4b3a4a"/><circle cx="378" cy="19" r="5" fill="#fff"/><circle cx="380" cy="19" r="2.4" fill="#1b2230"/><circle cx="402" cy="27" r="1.8" fill="#7c2018"/>
+    <path d="M350 32l-8-4 3 10-9-1 5 9-10 1 6 7M326 42l-6-7-2 10-8-4v10" fill="#7c2018"/>
+    </g>
+    <!-- 寶藏 -->
+    <path d="M500 88q10-30 46-32t52 32q-48 12-98 0z" fill="#e8a820"/><path d="M516 80q14-16 32-16" stroke="#fbdc6a" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M536 40h46v28h-46z" fill="#8a4f24"/><path d="M536 40q2-20 23-20t23 20z" fill="#a5642e"/><path d="M534 38h50v6h-50zM555 22h8v44h-8z" fill="#f2c24a"/><circle cx="559" cy="48" r="4" fill="#7a4b10"/>
+    <path d="M522 82l5-7 5 7-5 6z" fill="#d946b0"/><path d="M574 82l5-7 5 7-5 6z" fill="#38bdf8"/><path d="M548 86l5-7 5 7-5 6z" fill="#34d399"/><path d="M598 52l-14 34M590 60l14 6" stroke="#dfe6ee" stroke-width="4" stroke-linecap="round"/>
+    <!-- 礦車 -->
+    <path d="M334 131h70" stroke="#a9b0b8" stroke-width="3" stroke-linecap="round"/><path d="M350 108h38l-5 18h-28z" fill="#8f99a3" stroke="#566069" stroke-width="2"/><path d="M352 108q6-10 12-5 6-8 12 0 8-4 10 5z" fill="#33292e"/><circle cx="360" cy="128" r="4.5" fill="#33292e"/><circle cx="378" cy="128" r="4.5" fill="#33292e"/>
+    <!-- 岩石與寶石 -->
+    <path d="M556 196l8-40 22-8 14 48zM66 196l10-24 22 4 8 20zM470 196q6-18 20-14t14 14z" fill="#6e322a"/><path d="M564 156l22-8-6 22z" fill="#8a453a"/>
+    <path d="M536 176l5-8 5 8-5 7z" fill="#d946b0"/><path d="M116 182l5-8 5 8-5 7z" fill="#38bdf8"/><path d="M270 178l5-8 5 8-5 7z" fill="#d946b0"/><path d="M398 178l5-8 5 8-5 7z" fill="#fbbf24"/><path d="M488 178l4-7 4 7-4 6z" fill="#38bdf8"/>
   </symbol>`;
 
 /** 把 sprite 注入到 <body> 最前面（只執行一次） */

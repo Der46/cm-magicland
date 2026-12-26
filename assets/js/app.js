@@ -253,22 +253,27 @@ function renderPotions() {
   $('#potions-body').innerHTML = `
     ${zoneTabs('potions', islands)}
     <div role="tabpanel" id="potions-panel" aria-labelledby="potions-tab-${ui().potions}">
-      ${tiers ? isleFrame(island, potionPanel(tiers)) : pendingCard(zoneName(island.no))}
+      ${tiers || island.scene ? isleFrame(island, tiers ? potionPanel(tiers) : '') : pendingCard(zoneName(island.no))}
     </div>`;
 }
 
-/** 上方放全島總計，有自己風格的島（v7.js 的 scene、theme）再加場景；下面沿用同一套表格 */
+/** 上方放全島總計，有自己風格的島（v7.js 的 scene、theme）再加場景；下面沿用同一套表格。
+ *  藥水資料還沒有的島只放場景與待補說明 */
 function isleFrame(island, html) {
-  const total = calc('potionIslandTotal', island.potions);
+  const total = island.potions && calc('potionIslandTotal', island.potions);
   if (!island.scene && total == null) return html;
-  return `<div class="isle${island.theme ? ` isle--${island.theme}` : ''}">
-    <div class="isle__banner${island.scene ? '' : ' isle__banner--plain'}">
-      ${island.scene ? `<svg class="isle__scene" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${island.scene}"/></svg>` : ''}
-      <div class="isle__info"><p class="potion-total">
+  const info = island.potions
+    ? `<p class="potion-total">
         <span>${esc(t('potions.islandTotal', { zone: zoneName(island.no) }))}</span>
         ${total == null ? pendingText() : `<strong>${fmtGame(total)}</strong><span class="muted">${fmtFull(total)}</span>`}
       </p>
-      ${island.potionNoteKey ? `<p class="muted isle__note">${esc(t(island.potionNoteKey))}</p>` : ''}</div>
+      ${island.potionNoteKey ? `<p class="muted isle__note">${esc(t(island.potionNoteKey))}</p>` : ''}`
+    : `<p class="pending__title">${esc(zoneName(island.no))} · ${esc(t('version.pending'))}</p>
+      <p class="muted isle__note">${esc(t('version.pendingBody'))}</p>`;
+  return `<div class="isle${island.theme ? ` isle--${island.theme}` : ''}">
+    <div class="isle__banner${island.scene ? '' : ' isle__banner--plain'}">
+      ${island.scene ? `<svg class="isle__scene" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${island.scene}"/></svg>` : ''}
+      <div class="isle__info">${info}</div>
     </div>
     ${html}
   </div>`;
